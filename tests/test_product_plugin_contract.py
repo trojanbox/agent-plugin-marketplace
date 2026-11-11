@@ -106,6 +106,16 @@ class ProductDiscoveryTests(unittest.TestCase):
 
 
 class ProductQualityContractTests(unittest.TestCase):
+    def test_discussion_decision_tree_and_actionable_queue_contract(self):
+        ledger = text('shared/references/product-decision-ledger.md')
+        for concept in ('决策树', 'Mermaid', '当前可讨论项', '前置依赖', 'pruned',
+                        '部分确认', '独立讨论', '重新计算', '遗漏节点', '已确认决定'):
+            self.assertIn(concept, ledger)
+        for name in ('product-discussion', 'product-new-product-discussion'):
+            skill = text(f'skills/{name}/SKILL.md')
+            self.assertIn('决策树', skill)
+            self.assertIn('当前可讨论项', skill)
+
     def test_discussion_records_preserve_context_choices_and_evidence(self):
         ledger = text('shared/references/product-decision-ledger.md')
         for concept in ('决策背景', '备选方案', '各自取舍', '用户原话', '证据边界',
