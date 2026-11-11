@@ -106,6 +106,16 @@ class ProductDiscoveryTests(unittest.TestCase):
 
 
 class ProductQualityContractTests(unittest.TestCase):
+    def test_discussion_records_preserve_context_choices_and_evidence(self):
+        ledger = text('shared/references/product-decision-ledger.md')
+        for concept in ('决策背景', '备选方案', '各自取舍', '用户原话', '证据边界',
+                        '未提供理由', '不得编造', '正文与评论', '可独立理解'):
+            self.assertIn(concept, ledger)
+        for name in ('product-discussion', 'product-new-product-discussion'):
+            skill = text(f'skills/{name}/SKILL.md')
+            self.assertIn('讨论过程', skill)
+            self.assertIn('product-decision-ledger.md', skill)
+
     def test_all_skills_have_full_lifecycle_and_native_shared_fallback(self):
         for name in PUBLIC:
             s = text(f'skills/{name}/SKILL.md')
