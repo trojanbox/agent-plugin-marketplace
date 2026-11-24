@@ -28,10 +28,10 @@ optional_uses: "github/github-issue-manager,development/github-incidental-bug-ca
 1. 用户明确要业务测试方案/业务用例；已有方案只需审计时转 `github-test-plan-audit`；核心产品决定仍未确认时先回讨论。
 2. **Spec Gate 与权威输入（强制）**：
    - `required` + 有有效【开发·结论】 → 记录 `spec_source` 后继续；
-   - `required` + 无结论 → `ready_for_spec`，不创建最终业务测试方案；
+   - `required` + 无结论 → 双重收口已通过才进入 `ready_for_spec` 并征求创建授权，否则返回讨论收敛；不创建最终业务测试方案；
    - `not_required` → 记录 `spec_not_required` 与具体理由；
    - `undetermined` → 返回调研/讨论；
-   - 用户明确跳过 required 结论 → 记录 `spec_skipped_by_user` 与风险，未决关键合同仍阻塞。
+   - 用户明确跳过 required 结论 → 记录 `spec_skipped_by_user` 与风险，未决关键合同或阻塞技术缺口仍阻塞。
 3. **Business Alignment**：Spec Gate 负责“合同是否冻结”，Alignment 负责“AI 是否理解正确”，两者分别执行。没有可靠已确认来源且业务预期存在歧义时，先回显理解并取得确认。
 4. 必须区分 Expected Business Contract 与 Current Implementation；`pending_alignment` 时可给 `DRAFT / UNCONFIRMED`，不能创建最终方案 Issue。
 

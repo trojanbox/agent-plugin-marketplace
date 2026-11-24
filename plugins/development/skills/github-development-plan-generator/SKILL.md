@@ -26,11 +26,11 @@ optional_uses: "github/github-issue-manager,development/github-incidental-bug-ca
 
 ## 前置 Gate
 
-1. **目标成熟度**：重大产品/架构决定未确认 → 返回讨论；当前实现事实不足 → 先调研/API/缺陷调查。
+1. **目标成熟度**：按共享双重收口要求检查用户决策及技术方案；重大产品/架构决定未确认或阻塞技术合同缺口 → 返回讨论收敛；当前实现事实不足 → 先调研/API/缺陷调查。已有成熟合同或局部既有合同内任务不强制重新讨论。
 2. **Spec Gate**：
    - 有当前有效【开发·结论】 → 记录 `spec_source` 并继续；
    - 上游明确 `spec_not_required` + 理由 → 可继续；
-   - `ready_for_spec` 且无结论 → 不静默跳过，先进入 Spec 或由用户明确记录 `spec_skipped_by_user`；
+   - `ready_for_spec` 且无结论 → 不静默跳过，先征得明确创建授权再进入 Spec，或由用户明确记录 `spec_skipped_by_user`；跳过规格不豁免关键合同就绪；
    - 无法判断是否需要 Spec → 返回调研/讨论。
 3. **最低输入**：目标/非目标、当前源码/工作区、已确认上游来源、适用 `AGENTS.md`；GitHub 持久化时确认目标仓库。
 

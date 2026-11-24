@@ -24,10 +24,10 @@ optional_uses: "github/github-issue-manager,development/github-incidental-bug-ca
 1. 用户明确要技术测试/自动化/回归/可回测环境；已有计划仅需审计时转 `github-test-plan-audit`。
 2. **Spec Gate 与权威输入（强制）**：
    - `required` + 有有效【开发·结论】 → 记录 `spec_source` 后继续；
-   - `required` + 无结论 → `ready_for_spec`，不创建最终技术测试方案；
+   - `required` + 无结论 → 双重收口已通过才进入 `ready_for_spec` 并征求创建授权，否则返回讨论收敛；不创建最终技术测试方案；
    - `not_required` → 记录 `spec_not_required` 与具体理由；
    - `undetermined` → 返回调研/讨论，不能把源码现状/测试断言当目标合同；
-   - 用户明确跳过 required 结论 → 记录 `spec_skipped_by_user` 与风险，未决关键合同仍阻塞。
+   - 用户明确跳过 required 结论 → 记录 `spec_skipped_by_user` 与风险，未决关键合同或阻塞技术缺口仍阻塞。
    测试任务本身不会自动要求 Spec，判断依据仍是合同传播范围。
 3. **启动输入**：测试范围、当前源码/结构证据、适用 `AGENTS.md`、目标合同来源、现有测试与入口；若写 GitHub，还要确认目标仓库。
 4. 目标业务合同不足时输出可设计部分与 `CONTRACT_CONFLICT / DECISION_REQUIRED`，不能从当前实现反推 Expected Behavior。
