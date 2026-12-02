@@ -18,10 +18,10 @@ class DevelopmentPlanningExecutionTest(unittest.TestCase):
     def test_internal_design_does_not_reopen_frozen_spec(self):
         policy = read(POLICY)
         skill = read(PLAN / "SKILL.md")
-        self.assertIn("计划阶段的内部实现细化", policy)
+        self.assertIn("规划与实施的职责边界", policy)
         self.assertIn("不改变已冻结合同", policy)
         self.assertIn("DECISION_REQUIRED", policy)
-        self.assertIn("内部实现细化", skill)
+        self.assertIn("最低充分", skill)
         self.assertIn("Spec Gate", skill)
 
     def test_execution_reference_and_terminal_conditions(self):
@@ -35,22 +35,38 @@ class DevelopmentPlanningExecutionTest(unittest.TestCase):
     def test_delegation_and_versioned_draft(self):
         execution = read(PLAN / "references/planning-execution.md")
         for marker in ("信息调查", "计划编写", "独立审查", "主代理",
-                       "完整 Issue URL", "已核实测试命令",
+                       "完整 Issue URL", "已有测试入口",
                        "临时工作草稿", "不可执行", "只更新受影响",
                        "非权威", "禁止派工"):
             self.assertIn(marker, execution)
 
-    def test_task_split_before_authoring_and_real_commands(self):
+    def test_minimum_sufficient_plan_and_downstream_verification(self):
+        skill = read(PLAN / "SKILL.md")
         construction = read(PLAN / "references/plan-construction.md")
         task = read(PLAN / "references/task-contract.md")
-        self.assertIn("详细 Task 正文前", construction)
-        self.assertIn("Split Exception", construction)
-        for marker in ("拟新增", "路径占用", "现有测试入口", "局部 MySQL"):
-            self.assertIn(marker, task)
+        template = read(DEV / "shared/github-core/references/plan-authoring.md")
+        self.assertIn("完整功能单元", construction)
+        self.assertIn("不设文件数、LOC", construction)
+        self.assertIn("不执行构建、测试、依赖安装或技术实验", skill)
+        self.assertIn("具体实现与验证由实施代理负责", skill)
+        self.assertIn("引用有效开发结论", task)
+        self.assertIn("真实命令由实施代理核实", task)
+        self.assertIn("不逐 Task 独立审查", task)
+        self.assertNotIn("300 LOC", construction)
+        self.assertNotIn("Expected Diff Shape", template)
+
+    def test_batch_review_preserves_tdd_and_delivery(self):
+        delivery = read(PLAN / "references/delivery-and-audit.md")
+        task = read(PLAN / "references/task-contract.md")
+        self.assertIn("默认一轮完整计划审查", delivery)
+        self.assertIn("普通实现细节不阻塞", delivery)
+        self.assertIn("按功能批次独立代码审查", delivery)
+        self.assertIn("每个 Task 的 TDD 与本地提交", task)
+        self.assertIn("全部批次已审查", delivery)
 
     def test_review_and_publication_are_separate(self):
         delivery = read(PLAN / "references/delivery-and-audit.md")
-        for marker in ("先自检", "真实完整产出", "定向复审",
+        for marker in ("先自检", "完整计划", "定向复审",
                        "DRAFT", "READY", "写后核验", "禁止派工"):
             self.assertIn(marker, delivery)
 

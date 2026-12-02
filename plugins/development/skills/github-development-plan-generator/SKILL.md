@@ -1,79 +1,42 @@
 ---
 name: github-development-plan-generator
-description: "当用户说生成开发计划、开发实施计划、TDD 计划、把结论拆成 Coding Agent Task 或创建【开发·实施计划】Issue 时使用。主任务是代码开发派工：基于当前源码和已确认合同生成自包含 Task、依赖 DAG、Red/Green/Refactor/Regression、Unit/Integration/Contract/Component 局部回归，不包含业务测试、Browser/System E2E 或系统验收工作。执行 Spec Gate；纯 Issue 代发由 GitHub Issue Manager 处理。只生成计划，不修改源码。"
+description: "用户明确要求开发计划、开发实施计划、TDD 开发派工或创建【开发·实施计划】Issue 时使用。基于已确认合同和最低充分源码调查，按完整功能单元组织任务、关键合同、依赖及测试验收目标。只规划，不执行技术实验、构建、测试或代码修改；不包含业务测试、Browser/System E2E。执行 Spec Gate；现成 Issue 正文代发归 GitHub Issue Manager。"
 phase: planning
 optional_uses: "github/github-issue-manager,development/github-incidental-bug-capture"
 ---
 
-# GitHub Development Plan Generator / 开发计划生成器
+# 开发计划生成器
 
-## 唯一目标
+## 目标与边界
 
-把**已经明确的目标**转换成一套可直接交给小模型/Coding Agent 执行、审计和验收的 GitHub 实施计划。计划必须基于当前源码，提前消除实现歧义，并把每个可测试代码 Task 写成明确的 **TDD 执行合同：Red → Green → Refactor → Regression**。
+以最低充分的源码调查和技术设计生成可实施的开发计划。重点是需求覆盖、模块边界、关键合同、任务依赖、测试目标和验收标准；具体实现与验证由实施代理负责。
 
-计划只负责规划，不修改生产代码；计划完整也不等于代码或测试已经完成。
+- 不执行构建、测试、依赖安装或技术实验；只读当前源码、配置、项目规范及必要已有测试资产。影响路线且无法从现有证据确定的假设，写入对应 Task 的验证目标与停止条件。
+- 不穷举所有文件、符号、传播关系，不提前冻结全部内部函数、Schema、算法、异常分支、测试文件及命令；只明确关键共享合同和主要修改范围。已有有效合同直接引用，不重复重写。
+- 本 Skill 在用户需要独立开发计划时使用。明确授权且已有成熟合同的 Coding Agent 可以直接开发，不强制先创建独立计划 Issue。当前 Runtime 仍只规划，不接管 M/L 实施。
+- 开发计划只服务 Coding Agent 的生产实现与 TDD；已有独立测试方案时，不得把其 Scenario、E2E、Harness、Fixture、Reset、Fresh Run 或测试 Campaign 作为开发派工。不将业务测试、E2E、系统环境启动作为代码级验收门槛。
 
-共享规则：`../../shared/github-core/references/collaboration-policy.md`、`../../shared/github-core/references/plan-authoring.md`；GitHub 不可写时使用 handoff protocol。
-
-## Skill Composition
-
-- 需要 GitHub 持久化时组合 `github/github-issue-manager`，使用其查重、写入恢复与 handoff 协议；本 Skill 保留研发内容与阶段 Gate，不复制通用远端操作。
-
-- 规划期间发现独立生产缺陷，可按现有条件组合 `development/github-incidental-bug-capture`；主任务仍是实施计划。
-- **开发计划只服务 Coding Agent 的生产实现与 TDD**。Task 以 Unit、模块级 Integration、API/Schema Contract 或 UI Component 测试证明当前代码行为，不能追加业务测试、Browser/System E2E、真实环境联调或跨系统验收任务。
-- 即使已有独立业务/技术测试方案，也不得把其 Scenario、E2E、Harness、Fixture、Reset、Fresh Run 或测试 Campaign 复制进开发计划的 Task、Acceptance 或完成门。已有已确认业务预期只作为代码合同输入，不变成业务测试派工。
-- 业务验收和系统/E2E 验收由独立测试流程管理；其环境复杂或尚未启动，不阻塞仅要求 TDD 的开发 Task 完成。不因为缺独立测试方案而自动创建它。
+共享决策和范围规则：`../../shared/github-core/references/collaboration-policy.md`。
 
 ## 前置 Gate
 
-1. **目标成熟度**：按共享双重收口要求检查用户决策及技术方案；重大产品/架构决定未确认或上游阻塞技术合同缺口 → 返回讨论收敛；事实不足先定向补证。已有成熟合同或局部既有合同内任务不强制重新讨论。按共享决策门自主完成内部实现细化；缺少具体文件、函数、内部 Schema 或局部接线本身不阻塞规划、不要求重写结论。
-2. **Spec Gate**：
-   - 有当前有效【开发·结论】 → 记录 `spec_source` 并继续；
-   - 上游明确 `spec_not_required` + 理由 → 可继续；
-   - `ready_for_spec` 且无结论 → 不静默跳过，先征得明确创建授权再进入 Spec，或由用户明确记录 `spec_skipped_by_user`；跳过规格不豁免关键合同就绪；
-   - 无法判断是否需要 Spec → 返回调研/讨论。
-3. **最低输入**：目标/非目标、当前源码/工作区、已确认上游来源、适用 `AGENTS.md`；GitHub 持久化时确认目标仓库。
+- 读取用户目标/非目标、有效结论及相关决定、当前源码基线、适用 AGENTS.md；GitHub 写入前确认仓库。
+- 检查双重收口：重大产品/架构决定未确认或上游阻塞技术合同缺口，返回讨论；既有合同内的普通实现选择、未来技术验证、未运行测试均不阻塞计划。
+- Spec Gate 不变：有效【开发·结论】记录 `spec_source`；低传播可记录 `spec_not_required` 与理由；required 无结论且双重收口通过时停 `ready_for_spec`，明确授权后才创建结论，或用户明确跳过并记录 `spec_skipped_by_user`；undetermined 返回调查/讨论。跳过结论不豁免关键合同就绪。
 
-证据不足时先继续定向调查或设计；仅真实不可自主解除的阻塞才暂停受影响范围，不能用占位符伪装完整计划。
+## 工作流
 
-## 不可妥协的计划边界
+1. Gate 通过后读取 `references/plan-construction.md`，确定范围、主要模块、关键接口、功能 Task 与依赖。只调查足以支持计划的现状。
+2. 读取 `references/task-contract.md`，按功能单元编写 Task，继承上游合同及必要风险。独立分区可并行编写；长任务、委派或恢复时读取 `references/planning-execution.md`。
+3. 主体完成后读取 `references/delivery-and-audit.md`：先自检，默认一轮完整计划审查，实质阻塞才定向复审。复杂计划按大功能批次审查；不逐 Task 或逐微型合同反复审查。达到交付条件即发布。
+## Skill Composition
 
-- 当前源码、测试、配置和适用 `AGENTS.md` 是实现事实源；历史 Issue/文档只补背景。
-- 每个 Task 一条自包含派工评论；小模型只读该 Task、`Read Before Edit` 和当前源码即可开始，不依赖规划者脑内上下文。
-- 跨 Task Contract 在消费者 Task 中展开签名、Schema、Invariant、错误语义和兼容要求。
-- Bug 计划解决根因；功能计划冻结最终合同。禁止吞错、无依据 retry、隐藏状态或“后面再补”。
-- 正式交付仅 GitHub 主 Issue + 规划评论 + Task 评论；不生成 `plan.json`、本地权威计划镜像或实施状态 JSON。复杂规划可按 `references/planning-execution.md` 使用临时工作草稿，禁止作为派工合同。
-- 用户没有在当前规划请求中明确要求 Patch 时，计划不为了 Patch 人为新增 Task 或验收步骤。
+GitHub 持久化时组合 `github/github-issue-manager`，查重、写入并核验；已确认独立生产缺陷按条件组合 `development/github-incidental-bug-capture`。不可写按 handoff 协议。
 
-## TDD Gate（强制）
+## 开发交付要求
 
-所有能够通过自动测试表达目标行为的生产代码 Task，默认 `TDD: REQUIRED`：
+所有可测试的生产 Task 默认 TDD: REQUIRED：Red → Green → Refactor → Regression，由实施代理先真实运行目标失败测试、做根因级最小实现、再回归；环境/命令错误不算 Red，直接 Green 须核实目标行为。纯文案等确无行为 Red 的任务才允许 TDD: N/A，写清替代验证。
 
-```text
-Red      → 先写/修改最小测试并真实运行，确认因目标能力缺失而失败
-Green    → 做根因级最小完整实现，使该 Red 变 Green
-Refactor → 在测试保护下整理，不扩大已冻结范围
-Regression → 跑当前 Task 的局部自动化回归（Unit/Integration/Contract/Component）与类型/构建检查（适用时）
-```
+每个 Task 完成且当前 Task 的 Regression / Acceptance 满足后，必须创建只含本 Task 修改的本地 Git commit。独立代码审查在一组相关 Task 完成后按功能批次进行，不要求每 Task 等待独立审查才继续；最终交付须完成所有批次的审查与必要整改。未授权不 push/merge/release/deploy。
 
-- 环境错误、命令不存在、依赖缺失不能冒充 Red。
-- 新测试若直接 Green，必须先判断功能是否已存在或测试是否没有命中目标；不能直接进入实现。
-- 纯文案、纯静态资源、无法形成有意义行为 Red 的 Task 才允许 `TDD: N/A`，并写清证据和替代验证。
-- 每个 Task 完成且当前 Task 的 Regression / Acceptance 满足后，必须创建一个本地 Git commit，再进入后续 Task；commit 只包含当前 Task 的变更。该要求不授权 push/merge/release/deploy。
-
-详细字段读取 `references/task-contract.md`。
-
-## 计划流程
-
-1. 开始规划或恢复时读取 `references/planning-execution.md`：明确唯一负责人、事实基线、委派边界、草稿累积、变更影响及终态；复杂任务按独立范围分批推进。
-2. Gate 通过后读取 `references/plan-construction.md`：建立源码快照、Source/Fact、搜索覆盖、传播图、持久化/架构边界、File Structure、Contract Catalog 与 Task DAG。先检查拆分预算、共享合同和写集冲突，再编写详细 Task。
-3. 分批编写自包含 Task，读取 `references/task-contract.md`；真实依赖决定 DAG，共享合同先于消费者，冲突写集/资源串行。每批立即自检并合入工作草稿，局部缺口定向补齐。
-4. 各 Task 只设置实现所需的 TDD 与局部回归通过门槛；不将业务测试、E2E、系统环境启动或测试方案准备写成开发完成的前置条件。若另有独立验收需求，可在开发计划之外由测试流程处理。
-5. 主体完成后读取 `references/delivery-and-audit.md`：先自检，再独立审查、定向整改、GitHub 发布与写后核验及下游 Coding Agent Goal。进度汇报不结束任务；可自主解决的缺口继续处理，直至真实交付或明确阻塞。
-
-## 真实性边界
-
-- 现有文件、symbol、命令和测试入口必须来自真实仓库证据；拟新增路径和符号是经过占用、归属和合同核查的目标设计，不冒充现有事实；
-- 未实际运行的测试命令只能写成下游义务，不得声称已通过；
-- 规划阶段不写生产代码或测试代码；
-- GitHub 写入只有工具真实成功后才能声明完成。
+只记录真实源码事实；不虚构路径、测试命令或验证结果。未实际运行的验证属于下游义务。规划完成不代表代码实现或产品验收完成。
