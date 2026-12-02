@@ -152,7 +152,7 @@ Exclusive Resources: ...
 
 # 四、小模型执行边界
 
-- `Read Before Edit` 防止重新全仓漫游；
+- `Read Before Edit` 防止重新全仓漫游；现有路径/symbol 要有当前源码证据；拟新增路径/symbol 必须在规划阶段确定并完成路径占用、归属及项目命名检查，列明为目标设计。不得用“开发时定位 owner/路径、确认命令或自行设计合同”替代派工内容；执行前只需复核漂移，发现冲突按 Stop Conditions 回报。
 - `Entry Preconditions` 防止依赖未满足提前改码；
 - `Allowed/Forbidden/Write Set` 防止顺手重构；
 - `Stop Conditions` 遇到计划外事实就停，不自行设计；
@@ -167,7 +167,7 @@ Exclusive Resources: ...
 
 # 六、命令与证据真实性
 
-命令必须来自 `AGENTS.md`、package scripts、Makefile、测试配置或当前源码证据。当前规划环境无法真实执行时写成下游义务：
+命令必须来自 `AGENTS.md`、package scripts、Makefile、测试配置或当前源码证据。规划者先核对实际 CWD、runner、脚本、参数、现有测试入口及适用配置；新增测试可指定尚不存在但已检查占用的目标文件和确定断言，不虚构现有测试文件或不存在的 script。数据库特定语义所需的隔离局部 MySQL/Postgres 自动测试属于代码级 Integration/Contract，可作为对应 Task 验证义务，不要求已部署外部系统。当前规划环境无法真实执行时写成下游义务：
 
 `在 <环境/CWD> 执行 <真实命令>，预期证明 <合同/断言>`。
 

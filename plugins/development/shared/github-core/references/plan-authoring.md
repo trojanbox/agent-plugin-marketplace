@@ -10,7 +10,7 @@
 - 规划评论：来源索引、当前实现事实、搜索/传播、File Structure、风险；
 - Task 评论：每个 Task 一条自包含派工合同。
 
-禁止把本地 `plan.json`、`DEVELOPMENT-PLAN.md`、实施状态 JSON 当权威事实源。GitHub 不可写时使用 handoff 协议。
+禁止把本地 `plan.json`、`DEVELOPMENT-PLAN.md`、实施状态 JSON 当权威事实源。规划中允许临时工作草稿，非正式交付且禁止派工；完成后以有效 GitHub 计划为准。GitHub 不可写时使用 handoff 协议。
 
 ## 2. 稳定 ID
 
@@ -32,6 +32,7 @@
 # 【开发·实施计划】<交付目标>
 
 - 计划修订: r1
+- Planning status: DRAFT（禁止派工；写后核验完整发布后设为 READY）
 - 源码快照: <branch/head/hash>
 
 ## 目标 / 非目标
