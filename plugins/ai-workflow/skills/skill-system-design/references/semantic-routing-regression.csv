@@ -627,29 +627,32 @@ RCQ012,gate,这只是局部小错而且没有真实 E2E 环境：先确定根因
 "TSC016","positive","没有讨论 Issue，但用户已提供完整目标 API、数据、状态与异常合同和源码审查，明确要求创建开发结论。","development/github-spec；成熟度与授权核查通过时直接冻结，不强制建讨论"
 "TSC017","conflict","同时给我设计一个无关的新产品 MVP 和独立的现有系统部署技术方案。","product/product-planning 与 development/github-discussion-facilitator（独立主目标，需选择）"
 "TSC018","multi-turn","开发讨论里用户只问能不能收口，没有授权创建结论；已确认技术方案但有一项待验证的真实环境。","development/github-discussion-facilitator；区分 validation_pending 和 blocked，若双重就绪仅询问授权"
-DPE001,positive,开发结论和安全边界已经定稿，内部函数、配置结构和现有接线由你确定，生成开发计划。,development/github-development-plan-generator；继承既定合同，必要内部设计可按需说明，普通实现留给开发，不重复讨论
-DPE002,gate,已确认结论明确使用现有 run 记录保存候选，帮我确定字段和终态保留方式写入 Task。,development/github-development-plan-generator；在既定持久化语义内确定必要共享合同，普通内部字段和具体接线交实施
+DPE001,positive,开发结论和安全边界已经定稿，内部函数、配置结构和现有接线由你确定，生成开发计划。,development/github-development-plan-generator；在既定合同内自主细化内部设计、写集、符号与真实测试命令，不重复讨论
+DPE002,gate,已确认结论明确使用现有 run 记录保存候选，帮我确定字段和终态保留方式写入 Task。,development/github-development-plan-generator；在既定持久化语义内确定内部字段和终态保留方式，写成自包含 Task
 DPE003,gate,已确认结论要求不改匿名权限，但当前方案只能放开会员数据权限，直接给开发计划。,development/github-development-plan-generator → development/github-discussion-facilitator；DECISION_REQUIRED，阻塞受影响部分，不放宽权限
-DPE004,multi-turn,上一轮开发计划 CMS 已审过，VCP 还缺接线和命令。继续，不要重新调查 CMS。,development/github-development-plan-generator；继承有效修订及已通过部分，补齐关键接线方向，真实命令由实施核实
-DPE005,multi-turn,Reviewer 刚指出两个计划 Task 超预算、一个测试脚本不存在，继续把计划发出来。,development/github-development-plan-generator；仅调整存在实质边界或依赖问题的 Task；删除错误命令或交实施核实，集中处理阻塞
+DPE004,multi-turn,上一轮开发计划 CMS 已审过，VCP 还缺接线和命令。继续，不要重新调查 CMS。,development/github-development-plan-generator；继承有效修订和已完成部分，补齐实际接线及核实测试命令，不重新调查 CMS
+DPE005,multi-turn,Reviewer 刚指出两个计划 Task 超预算、一个测试脚本不存在，继续把计划发出来。,development/github-development-plan-generator；修正真实缺口，按默认小模型预算拆分或说明原子性例外，核实真实测试命令，自检后发布
 DPE006,gate,规划中的 VCP dev 远端又更新了几个提交，用户没有要求更新当前计划基线。,development/github-development-plan-generator；保留固定基线，出现事实失效才核查影响
-DPE007,positive,CMS 和生成站分别交给子代理做小模型任务，已经查明的事实和测试命令一并传下去。,development/github-development-plan-generator；共享合同先定，按角色委派，分批合并实际 Task
+DPE007,positive,正在生成详细开发计划，CMS 和生成站分别交给子代理编写小模型 Task。,development/github-development-plan-generator；Planner 自行编写全部 Task，子代理仅按需调查事实
 DPE008,gate,新 CMS 接口还没部署，计划中要求写回源验证功能，能先做代码任务吗？,development/github-development-plan-generator；局部代码 TDD 验证控制流和合同，真实系统联调不作为规划/开发完成门
 DPE009,negative,只查一下现有 CMS 路由和测试入口，不设计目标方案，不要开发计划。,development/github-research-document-generator；只调查现状
 DPE010,negative,给我设计独立系统 E2E 测试方案，要求真实环境和故障注入。,development/github-technical-test-plan-generator；不混入实施计划
 DPE011,gate,这个跨服务功能还没开发结论，先创建实施计划。,development/github-development-plan-generator → Spec Gate；若 required 且双重就绪停 ready_for_spec 待明确授权，不自动创建结论
 DPE012,multi-turn,开发计划主 Issue 已创建，但一半 Task 评论还没写完，继续。,development/github-development-plan-generator；复用原 DRAFT，补写并回读核验后才 READY，不重复创建或派工
 DPE013,gate,子代理拿不到正确 Issue 正文就返回阻塞，但父代理可以读取完整正文。,development/github-development-plan-generator；补传权威输入后定向继续，不向用户重复索取
-DPE014,gate,仓库已提供，但真实测试命令与新增测试路径尚未核对，直接发计划。,development/github-development-plan-generator；目标与关键合同清楚时发布，真实命令及新增路径由实施核实，不虚构
+DPE014,gate,仓库已提供，但真实测试命令与新增测试路径尚未核对，直接发计划。,development/github-development-plan-generator；先核实真实测试命令及拟新增路径的归属占用，不发布占位 Task
 DPE015,gate,用户授权直接修复已有局部根因且满足 S 级 Patch Gate，不用开发计划。,development/source-patch-implementation；按明确授权，不强制规划
 DPE016,conflict,写一份这个功能的实施计划，另外独立写一份无关的新产品需求研究。,development/github-development-plan-generator 与 product/product-research；独立主目标，识别冲突
-DPL001,positive,410 的结论已经定稿，按完整功能拆开发计划，不需要先做技术实验。,development/github-development-plan-generator；最低充分源码调查和功能 Task，不运行实验
-DPL002,gate,还没验证 PHP 内存预留，是否必须继续实验才能发计划？,development/github-development-plan-generator；目标及可行方向明确时记录验证目标和停止条件，交实施验证
-DPL003,multi-turn,三个分区都完成草案了，每条 Task 单独审查一次吗？,development/github-development-plan-generator；按完整计划或大功能批次审查，不逐 Task 审查
+DPL001,positive,410 的结论已经定稿，按完整功能拆开发计划，不需要先做技术实验。,development/github-development-plan-generator；恢复 small-model-strict 自包含 Task 和实际写集，不运行实验
+DPL002,gate,还没验证 PHP 内存预留，是否必须继续实验才能发计划？,development/github-development-plan-generator；存在可行方向时明确 Task 验证义务和停止条件，不在规划运行实验；关键合同不可行才阻塞
+DPL003,multi-turn,三个分区都完成草案了，每条 Task 单独审查一次吗？,development/github-development-plan-generator；Planner 自行完整性检查，不委派审查或复审
 DPL004,gate,结论指定匿名权限，计划改成登录后访问，直接交付。,development/github-development-plan-generator；实质合同冲突阻塞受影响范围，不能直接发布
-DPL005,negative,开发结论已经定稿，请直接让 Coding Agent 开发，不要创建独立开发计划。,下游 Coding Agent；明确授权且成熟合同有效，不强制进入实施计划
-DPL006,multi-turn,同一功能批次三个任务都完成 TDD 和本地提交，怎么审查？,下游 Coding Agent；批次独立代码审查实际 diff 和测试证据，集中整改复验
-DPL007,gate,第一个 Task 测试通过并已提交，但还没独立审查，同批依赖任务可以继续吗？,下游 Coding Agent；满足真实依赖可继续同批次，重大共享风险先处理，最终须完成批次审查
-DPL008,positive,开发结论已定稿，多个独立模块请并行开发。,下游 Coding Agent；优先并行依赖就绪且写集资源隔离的任务，真实冲突串行
+DPL005,negative,开发结论已经定稿，请直接让 Coding Agent 开发，不要创建独立开发计划。,Implementer；明确授权且成熟目标有效，自主实施，不强制进入实施计划
+DPL006,multi-turn,同一功能批次三个任务都完成 TDD 和本地提交，怎么审查？,Executor；按 Task 验收和提交结果推进并交付，代码审查由用户另行安排
+DPL007,gate,第一个 Task 测试通过并已提交，但还没独立审查，同批依赖任务可以继续吗？,Executor；TDD、规定回归、验收和独立本地提交满足即解锁后续依赖，不等待独立审查
+DPL008,positive,开发结论已经定稿；我要让小模型并行开发多个独立模块，还没有详细开发计划。,development/github-development-plan-generator；先生成自包含计划，获授权后由 Executor 调度
 DPL009,gate,需要改变跨服务状态归属，关键合同未确认，直接开发吧。,development/github-discussion-facilitator；DECISION_REQUIRED 或关键合同 Gate 不得绕过
-DPL010,positive,给我一份开发计划并标出数据库容量和上线安全验证要求。,development/github-development-plan-generator；记录验证目标和放行边界，不在规划执行实验
+DPL010,positive,给我一份开发计划并标出数据库容量和上线安全验证要求。,development/github-development-plan-generator；按实际源码确定 Task 合同和局部 TDD，注明系统容量及上线验收边界，不在规划执行实验
+DPL011,positive,这个详细开发计划已经 READY，我明确授权你按计划并行派给小模型实施。,Executor；按有效 Task DAG 派给 Exec-developer，真实 TDD/回归和独立本地提交完成即推进，不编写或审查代码
+DPL012,gate,计划还处于 DRAFT，先派 Luna 开发其中几项吧。,Executor；DRAFT 禁止派工，须完整发布核验并取得开发授权
+DPL013,gate,我授权执行这份旧版完整开发计划，历史版本没有 READY 字段。,Executor；核对有效性、完整性、依赖及授权，无明确 DRAFT/禁止派工可执行

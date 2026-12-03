@@ -1,26 +1,37 @@
-# 开发计划执行语义回归
+# 开发计划执行语义回归（恢复 small-model-strict）
 
-验证对象：本次开发计划 Skill 改动。以下为按修订后规则逐条进行的静态语义评审；不是独立模型调用、宿主代理运行或真实 GitHub 发布测试。
+验证对象：当前计划 Skill、共享研发规范及配套 Planner/Implementer/Executor/Exec-developer 提示词。基线为 5ab7aeb 的详细计划合同；22fae0f 的轻量计划及批次审查规则由本轮替代。以下逐条为当前模型按实际修订文本作出的静态语义判断，不是独立模型运行、真实宿主任务或 GitHub 派工测试。
 
-| 用例 | 判读结果 | 依据 |
+| 用例 | 判读结果 | 当前规则依据 |
 |---|---|---|
-| DPE001 | PASS | Spec Gate 通过后，自主细化既定合同的内部实现，不重启讨论。 |
-| DPE002 | PASS | 持久化语义已明确，内部字段和恢复实现由规划者确定并核查源码。 |
-| DPE003 | PASS | 改变匿名权限触及已冻结安全合同，返回讨论；暂停受影响部分。 |
-| DPE004 | PASS | 继承已确认版本和已审查部分，定向完成未闭合工作。 |
-| DPE005 | PASS | 拆分超预算 Task、核对命令、局部复审；禁止提前发布。 |
-| DPE006 | PASS | 保持本轮固定源码基线，必要时才核查变化影响。 |
-| DPE007 | PASS | 主代理确定共享合同，编写子代理完成独立分区实际 Task，主代理合并。 |
-| DPE008 | PASS | 代码级局部测试仍须明确；真实外部系统联调不作为规划或代码交付门。 |
-| DPE009 | PASS | 仅调查现状应由调研 Skill 承接，不启动计划工作。 |
-| DPE010 | PASS | 独立系统 E2E 测试方案仍属于技术测试计划 Skill。 |
-| DPE011 | PASS | Spec Gate 不变；required 时未获明确授权不得擅自创建结论。 |
-| DPE012 | PASS | 同一 DRAFT 增量补全，最终审计、回读核验后转 READY。 |
-| DPE013 | PASS | 主代理补传可获取的权威输入，缺口可解决时继续推进。 |
-| DPE014 | PASS | 先核对测试入口、命令及新增路径；不发布占位 Task。 |
-| DPE015 | PASS | 已授权且满足 S 级 Patch Gate 时，不强制完整规划。 |
-| DPE016 | PASS | 计划与独立产品调研是不同主目标，不强行合并为单一 Skill。 |
+| DPE001 | PASS | Planner 继承结论并自行细化内部实现；small-model-strict Task 要求真实符号、步骤及命令。 |
+| DPE002 | PASS | 既定持久化语义内的技术细化由 Planner 完成，不重启讨论。 |
+| DPE003 | PASS_SEQUENCE | 匿名权限属于已冻结安全合同，实质改变走讨论及 DECISION_REQUIRED。 |
+| DPE004 | PASS | 固定修订和基线，保留已完成部分，只补实际缺口。 |
+| DPE005 | PASS | task-contract/plan-construction 要求真实命令、拆分目标与原子性例外；Planner 自检修正，不启动复审。 |
+| DPE006 | PASS | 固定当前源码基线，不因远端新提交自行移动。 |
+| DPE007 | PASS | SKILL 明确自行编写全部 Task，仅可委派轻量事实调查。 |
+| DPE008 | PASS | 真实外部回源联调不作为 TDD 代码交付门；定义实际实现所需局部验证。 |
+| DPE009 | PASS | 现状调查仍由 github-research-document-generator 承接。 |
+| DPE010 | PASS | 独立系统 E2E 仍路由 github-technical-test-plan-generator。 |
+| DPE011 | PASS_SEQUENCE | Spec Gate 及结论创建明确授权保持不变。 |
+| DPE012 | PASS | 同一 DRAFT 补全，完整回读核验后 READY，禁止提前派工。 |
+| DPE013 | PASS | 可自主补齐的事实缺口继续处理；调查代理仅返回事实。 |
+| DPE014 | PASS | 真实现有命令和拟新增路径归属/占用是详细 Task 的输入，不发布占位内容。 |
+| DPE015 | PASS | source-patch-implementation 的 S Gate 与局部 Patch 交付未修改。 |
+| DPE016 | PASS_CONFLICT | 实施计划和独立产品研究有两个主交付物。 |
+| DPL001 | PASS | 恢复 small-model-strict，不执行构建、测试、技术实验。 |
+| DPL002 | PASS | 未实测事实列为下游验证与停止条件；关键合同缺口才阻塞。 |
+| DPL003 | PASS | 计划完整性由 Planner 自检，不安排独立审查或复审。 |
+| DPL004 | PASS_SEQUENCE | 继承匿名访问合同，发现实质冲突返回决策门。 |
+| DPL005 | PASS | 共享规范保留明确授权成熟目标直接交 Implementer，无需独立计划。 |
+| DPL006 | PASS | Executor 管理任务状态，完成后交付；用户另行安排人工审查。 |
+| DPL007 | PASS | 任务 TDD/验收/本地提交满足即解锁后续依赖，无自动审查门。 |
+| DPL008 | PASS_SEQUENCE | 小模型并行派工需要有效详细计划，由 Planner 生成并在获得授权后交 Executor。 |
+| DPL009 | PASS_SEQUENCE | 高影响状态归属未确认，先走决策门，不直接实施。 |
+| DPL010 | PASS | 代码级 TDD 和风险范围进入计划，真实系统容量与上线验收独立处理。 |
+| DPL011 | PASS | Executor 按 DAG 派给 Exec-developer，仅接收完成及阻塞证据。 |
+| DPL012 | PASS | DRAFT/禁止派工拒绝执行；READY 不构成开发授权。 |
+| DPL013 | PASS | 历史无状态标记的完整有效计划允许执行，但仍需明确授权。 |
 
-既有语义边界复核：结论授权及双重收口、Scope Gate、TDD 与系统验收的职责划分、S 级 Patch Gate、独立主目标冲突规则保持有效。临时规划草稿不构成可派工的正式计划，也不引入持久化状态平台。用户未要求的业务实现、测试执行与发布不在本次变更范围内。
-
-结论：16 个新增用例静态语义判读通过；仍需通过真实宿主中的多代理复杂计划生成任务验证实际服从性、恢复与发布行为。
+既有路由、结论授权、Scope、S 级 Patch、代码 TDD 与系统验收边界保留；仅恢复小模型详细派工合同并移除自动编写委派和独立审查流程。本轮没有启动实际开发或发布 Issue，实际代理服从性与额度收益仍待真实使用验证。
