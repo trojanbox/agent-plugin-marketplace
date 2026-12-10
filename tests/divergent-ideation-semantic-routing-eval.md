@@ -1,5 +1,8 @@
 # Divergent Ideation / Reasoning 语义路由回归（首版）
 
+> 历史评估记录；其中 Development v2 / GitHub v1 的旧名称、路由和结果仅描述当时版本，不作为 v3 的当前合同或测试结果。
+
+
 2026-10-08。对新 Skill frontmatter、`reasoning` Plugin description、`SKILL_COMPOSITION.md` 与相邻 Writing/Reasoning/Development/Research Skill 职责进行**单次人工语义判读**。下表记录的是当前规则能否明确给出预期 Owner；这是规则一致性评估，没有运行独立的模型分类器，不能作为实际命中率统计。
 
 独立目标判断：`reasoning/scientific-reasoning` 为真实机制与证据推理，`writing/fiction-discussion` 为选定作品的创作决策；它们不能稳定承担“持续输出跨领域、未定稿的奇想候选并依据好奇心反馈变异”这一独立任务。因此增加 `divergent-ideation`，并明确前后阶段边界。

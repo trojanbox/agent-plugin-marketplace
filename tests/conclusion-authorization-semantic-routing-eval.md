@@ -1,5 +1,8 @@
 # 结论创建需明确授权：规则层语义回归（2026-10-26）
 
+> 历史评估记录；其中 Development v2 / GitHub v1 的旧名称、路由和结果仅描述当时版本，不作为 v3 的当前合同或测试结果。
+
+
 ## 目标
 
 为 `development/github-discussion-facilitator` / `development/github-spec` 和小说的 `writing/fiction-discussion` / `writing/fiction-conclusion` 加入同一条高优先级约束：**收口就绪≠用户已授权创建结论**。

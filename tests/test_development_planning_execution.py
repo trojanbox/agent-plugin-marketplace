@@ -5,8 +5,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 DEV = ROOT / "plugins/development"
-PLAN = DEV / "skills/github-development-plan-generator"
-POLICY = DEV / "shared/github-core/references/collaboration-policy.md"
+PLAN = DEV / "skills/implementation-plan"
+POLICY = DEV / "shared/references/engineering-principles.md"
 EVAL = ROOT / "plugins/ai-workflow/skills/skill-system-design/references/semantic-routing-regression.csv"
 
 
@@ -15,49 +15,40 @@ def read(path):
 
 
 class DevelopmentPlanningExecutionTest(unittest.TestCase):
-    def test_small_model_contract_is_restored(self):
-        skill = read(PLAN / "SKILL.md")
-        construction = read(PLAN / "references/plan-construction.md")
-        task = read(PLAN / "references/task-contract.md")
-        for marker in ("small-model-strict", "300 LOC", "16K tokens", "Split Exception"):
-            self.assertIn(marker, construction)
-        for marker in ("Read Before Edit", "Entry Preconditions", "Write Set",
-                       "Expected Diff Shape", "Expected old failure",
-                       "Behavior Cases", "### Git Commit"):
-            self.assertIn(marker, task)
-        self.assertIn("自包含派工评论", skill)
+    def test_small_model_contract_remains_opt_in_and_self_contained(self):
+        skill=read(PLAN/"SKILL.md")
+        task=read(PLAN/"references/small-model-dispatch.md")
+        self.assertIn("明确要求低成本模型",skill)
+        for marker in ("Read Before Edit","Write Set","DAG","TDD Red → Green → Refactor → Regression","真实验证命令","停止条件","Git 提交","自包含"):
+            self.assertIn(marker,task)
 
-    def test_planner_owns_authoring_and_delegates_only_facts(self):
-        skill = read(PLAN / "SKILL.md")
-        self.assertIn("自行编写", skill)
-        self.assertIn("仅按需委派轻量事实调查", skill)
-        self.assertIn("不委派计划编写", skill)
-        self.assertNotIn("references/planning-execution.md", skill)
-        self.assertFalse((PLAN / "references/planning-execution.md").exists())
+    def test_planner_preserves_contract_and_real_dependencies(self):
+        task=read(PLAN/"references/small-model-dispatch.md")
+        self.assertIn("跨 Task 合同由 Planner 先确定",task)
+        self.assertIn("按需委派轻量事实调查",task)
+        self.assertIn("DAG 只表达真实依赖",task)
+        self.assertIn("共享文件",task)
+        self.assertIn("串行",task)
 
-    def test_direct_and_plan_execution_are_separate(self):
-        policy = read(POLICY)
-        self.assertIn("不改变已冻结合同", policy)
-        self.assertIn("DECISION_REQUIRED", policy)
-        self.assertIn("不强制先建计划", policy)
-        self.assertIn("Executor", policy)
-        self.assertIn("small-model-strict", policy)
+    def test_direct_execution_does_not_require_a_plan(self):
+        policy=read(POLICY)
+        impl=read(DEV/"skills/implementation/SKILL.md")
+        self.assertIn("不要求先创建独立规格、计划或 Issue",policy)
+        self.assertIn("复杂度只决定",impl)
+        self.assertIn("普通细节自主处理",impl)
 
-    def test_executor_does_not_code_or_review(self):
-        delivery = read(PLAN / "references/delivery-and-audit.md")
-        for marker in ("Executor", "Exec-developer", "DAG ready task",
-                       "不编写代码", "不审查代码", "不重复运行",
-                       "全部 Task", "人工审查"):
-            self.assertIn(marker, delivery)
-        self.assertNotIn("实施完成后安排独立 Review", delivery)
-        self.assertNotIn("按功能批次独立代码审查", delivery)
-        self.assertNotIn("全部批次已审查", delivery)
+    def test_explicit_dispatch_mode_preserves_lightweight_executor(self):
+        task=read(PLAN/"references/small-model-dispatch.md")
+        self.assertIn("Executor 仅在明确需要派工时",task)
+        self.assertIn("开发者负责实现、测试和独立 Git commit",task)
+        self.assertIn("主代理不默认写代码或重复 Review",task)
+        self.assertIn("局部阻塞继续无依赖任务",task)
 
     def test_plan_publication_is_not_execution_authorization(self):
-        delivery = read(PLAN / "references/delivery-and-audit.md")
-        for marker in ("先自检", "DRAFT", "READY", "写后核验", "禁止派工",
-                       "不构成开发授权"):
-            self.assertIn(marker, delivery)
+        task=read(PLAN/"references/small-model-dispatch.md")
+        self.assertIn("未写完标草稿",task)
+        self.assertIn("回读确认完整",task)
+        self.assertIn("已发布计划不等于获得执行授权",task)
 
     def test_semantic_cases_cover_ownership_and_resume(self):
         with EVAL.open(encoding="utf-8", newline="") as fp:

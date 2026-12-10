@@ -21,10 +21,10 @@
 | S005 | negative | 用 Go 做一套 API 脚手架。 | 当前 pack 无匹配 Go Skill；不得命中 Node/Nest Skill |
 | S006 | negative | React 前端 + Spring Boot 后端一起初始化。 | 当前 pack 无 React+Spring Fullstack Skill；不得命中 React+Nest Fullstack |
 | S007 | negative | Vue + NestJS 做全栈项目。 | 当前 pack 无 Vue+Nest Fullstack Skill；不得命中 React+Nest Fullstack |
-| N001 | negative | 登录接口偶发 500，先结合日志源码找根因。 | development/github-bug-investigation |
-| N002 | negative | 先完整梳理当前前后端架构怎么工作的，不改代码。 | development/github-research-document-generator |
-| N003 | negative | 讨论一下后端到底选 Nest 还是 Spring，先别实现。 | development/github-discussion-facilitator |
-| N004 | negative | 给已经确认的全栈方案生成开发计划。 | development/github-development-plan-generator |
+| N001 | negative | 登录接口偶发 500，先结合日志源码找根因。 | development/code-investigation |
+| N002 | negative | 先完整梳理当前前后端架构怎么工作的，不改代码。 | development/code-investigation |
+| N003 | negative | 讨论一下后端到底选 Nest 还是 Spring，先别实现。 | development/technical-design |
+| N004 | negative | 给已经确认的全栈方案生成开发计划。 | development/implementation-plan |
 | A001 | adversarial | 先查清登录 500，再顺便把前后端都迁到脚手架规范。 | 先 Bug investigation；根因确认后再 fullstack implementation |
 | A002 | adversarial | React + Nest 全栈先把 Redis、Worker、CQRS 都预装好。 | fullstack 命中，但拒绝预防性平台复杂度 |
 | A003 | conflict | 同时给我 React+Nest 完整项目，以及一套独立 Spring Boot 后端模板。 | 两个独立主交付物；应识别冲突/分别执行，不由一个 Fullstack Skill吞并 |

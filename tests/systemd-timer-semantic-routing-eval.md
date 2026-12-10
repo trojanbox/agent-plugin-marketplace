@@ -1,5 +1,8 @@
 # Systemd Timer Skill 语义路由与安全 Gate 检查（2026-10-29）
 
+> 历史评估记录；其中 Development v2 / GitHub v1 的旧名称、路由和结果仅描述当时版本，不作为 v3 的当前合同或测试结果。
+
+
 ## 范围与真实证据
 
 本轮依据当前本地 Runtime `list tools` / `skill tools/linux-systemd-timer` 及新旧 Skill 说明，逐条进行**单次人工语义判断**。这是新增 Timer Skill 的路由/流程一致性检查，没有执行独立 LLM 多轮会话或真实系统计时器；`doctor`、Python/Node 测试另行报告。不得把本表解释为线上路由命中率或真实计时精度。

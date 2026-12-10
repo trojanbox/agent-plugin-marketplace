@@ -44,7 +44,7 @@
 - `uses / optional_uses`；
 - Category 路由规则；
 - 主 Skill 冲突规则；
-- Spec/Triage/其它阶段 Gate；
+- 授权、决策或其它安全边界；
 - Skill 的拆分、合并、删除或职责边界变化。
 
 执行方法使用主 `SKILL.md` 已声明的语义路由评估方法与回归基准；只选择与本次受影响 Skill / 邻居 / Gate 相关的历史样本，不要求小改动机械跑满全集。最低要求：

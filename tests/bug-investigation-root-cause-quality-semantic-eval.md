@@ -1,5 +1,8 @@
 # Bug 根因质量门禁 · 语义路由与行为边界回归（2026-10-30）
 
+> 历史评估记录；其中 Development v2 / GitHub v1 的旧名称、路由和结果仅描述当时版本，不作为 v3 的当前合同或测试结果。
+
+
 ## 范围及评估方式
 
 - 变更类型：`WORKFLOW_GAP`，原 `development/github-bug-investigation` 的 root-cause quality 缺口；保留 Stable Skill ID、`phase: investigation`、`optional_uses` 与默认 `analysis_only` / 正式 `.md` / Issue / Patch Fast Lane 的授权边界。

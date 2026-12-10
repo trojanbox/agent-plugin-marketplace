@@ -1,6 +1,6 @@
 # Semantic Routing Eval / 语义路由回归协议
 
-本协议用于验证 Skill Runtime 的**自然语言路由、组合和阶段 Gate**。它补充 `doctor`，不替代结构检查。
+本协议用于验证 Skill Runtime 的**自然语言路由、组合和实际授权/决策边界**。它补充 `doctor`，不替代结构检查。
 
 ## 1. 用例桶
 

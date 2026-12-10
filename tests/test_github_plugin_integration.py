@@ -21,7 +21,7 @@ def load_tests(loader, tests, pattern):
     # Shared CLI tests must run under the repository's normal CI entrypoint.
     for name, path in [
         ('handoff_tests', GITHUB / 'shared/tests/test_github_workflow.py'),
-        ('workspace_tests', DEVELOPMENT / 'shared/github-core/tests/test_workspace_workflow.py'),
+        ('workspace_tests', DEVELOPMENT / 'shared/tests/test_workspace_workflow.py'),
     ]:
         spec = importlib.util.spec_from_file_location(name, path)
         module = importlib.util.module_from_spec(spec)
@@ -34,7 +34,7 @@ class GitHubPluginIntegrationTests(unittest.TestCase):
     def test_public_ids_and_composition_resolve_to_single_implementation(self):
         catalog = json.loads(run('node', 'skill-runtime.js', 'doctor').stdout)
         by_id = {s['plugin'] + '/' + s['name']: s for s in catalog['skills']}
-        for name in ('github-issue-manager', 'github-issue-triage', 'github-issue-handoff-sync'):
+        for name in ('github-issue-manager', 'github-issue-handoff-sync'):
             self.assertIn('github/' + name, by_id)
             self.assertNotIn('development/' + name, by_id)
             self.assertFalse((DEVELOPMENT / 'skills' / name).exists())
@@ -70,7 +70,7 @@ class GitHubPluginIntegrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             cli = root / 'workspace_workflow.py'
-            shutil.copy2(DEVELOPMENT / 'shared/github-core/scripts/workspace_workflow.py', cli)
+            shutil.copy2(DEVELOPMENT / 'shared/scripts/workspace_workflow.py', cli)
             repo = root / 'repo'
             repo.mkdir()
             run('git', 'init', cwd=repo)

@@ -2,7 +2,7 @@
 name: github-issue-handoff-sync
 description: "在当前模型具备目标 GitHub Issues 读写权限后使用。校验 github-handoff 目录，先查重，再按依赖顺序幂等创建、复用、补充、重开、评论、加标签和建立关联，并回写 manifest 与同步日志。"
 phase: operations
-optional_uses: "github/github-issue-triage,github/github-issue-manager"
+optional_uses: "github/github-issue-manager"
 ---
 
 # GitHub Issue Handoff Sync
@@ -15,7 +15,7 @@ optional_uses: "github/github-issue-triage,github/github-issue-manager"
 
 ## Skill Composition
 
-- 待查重条目加载 `github/github-issue-triage`；实际远端写入加载 `github/github-issue-manager`，继承其标题、授权与回读核验规则。
+- 查重和实际远端写入均组合 `github/github-issue-manager`，继承其标题、授权与回读核验规则。
 - 本 Skill 保留批次依赖、幂等映射与同步日志所有权。
 
 ## 必需能力
@@ -59,7 +59,7 @@ python3 "$CORE" handoff next-actions --bundle <bundle>
 
 ### 1. 查重
 
-所有 `dedupe_status: pending` 的 Issue 先执行 `github-issue-triage`。根据证据选择：复用开放、补充、重开、新建或跳过。`intended_operation: create` 不能覆盖查重结论。
+所有 `dedupe_status: pending` 的 Issue 先按 Issue Manager 的查重模式处理。根据证据选择：复用开放、补充、重开、新建或跳过。`intended_operation: create` 不能覆盖查重结论。
 
 ### 2. 建立本地到远端映射
 

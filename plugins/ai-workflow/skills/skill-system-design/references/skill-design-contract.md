@@ -136,7 +136,7 @@ Group 写在 `plugin.json`：
 ```json
 {
   "groups": {
-    "testing": ["github-business-test-plan-generator", "github-technical-test-plan-generator"]
+    "engineering": ["implementation", "verification"]
   }
 }
 ```
@@ -162,13 +162,13 @@ Skill 的稳定逻辑 ID 始终是：
 例如物理文件：
 
 ```text
-plugins/development/skills/github-test-plan-audit/SKILL.md
+plugins/development/skills/verification/SKILL.md
 ```
 
 逻辑 ID：
 
 ```text
-development/github-test-plan-audit
+development/verification
 ```
 
 因此：

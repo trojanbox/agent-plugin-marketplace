@@ -42,4 +42,4 @@ optional_uses: "reasoning/scientific-reasoning,research/deep-research,github/git
 - 攻防需要竞争性假设、机制、可区分预测或证伪设计时，按需组合 `reasoning/scientific-reasoning`，不复制其完整方法；本 Skill 继续拥有命题攻防和版本账本。
 - 需要系统检索外部证据时组合 `research/deep-research`；证据是否击中命题仍由本 Skill 判断。
 - 用户明确要求保存到 GitHub 时，组合 `github/github-issue-manager`。正式辩论 Issue 标题必须为 `【辩论】<主题>`，不能用 `【讨论】`。同一轮续写原 Issue，保留原始命题与修订历史；只完成本地草稿不代表远端留档成功。
-- 研发方案比较（如 Kafka / RabbitMQ 选型并形成研发决定）以 `development/github-discussion-facilitator` 为主；不能因为最终写 Issue，就把通用辩论归入 Development。
+- 研发方案比较（如 Kafka / RabbitMQ 选型并形成研发决定）以 `development/technical-design` 为主；不能因为最终写 Issue，就把通用辩论归入 Development。

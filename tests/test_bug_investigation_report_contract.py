@@ -9,8 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEVELOPMENT = ROOT / "plugins/development"
-BUG = DEVELOPMENT / "skills/github-bug-investigation"
-RESEARCH = DEVELOPMENT / "skills/github-research-document-generator"
+BUG = DEVELOPMENT / "skills/code-investigation"
+RESEARCH = DEVELOPMENT / "skills/code-investigation"
 REPORT = BUG / "references/markdown-investigation-report.md"
 BASELINE = (
     ROOT / "plugins/ai-workflow/skills/skill-system-design/"
@@ -24,21 +24,19 @@ def read(path: Path) -> str:
 
 class BugInvestigationReportContractTest(unittest.TestCase):
     def test_default_analysis_does_not_create_file_or_issue(self) -> None:
-        skill = read(BUG / "SKILL.md")
-        self.assertIn("`analysis_only`（默认）", skill)
-        self.assertIn("不因普通“分析一下”“查查 Bug”自动建文件", skill)
-        self.assertIn("默认**不自动创建 GitHub Issue**", skill)
-        self.assertIn("只要求 `.md` 时不做 GitHub 写入", skill)
-        self.assertIn("formal_markdown_report", skill)
+        skill=read(BUG/"SKILL.md")
+        self.assertIn("默认只读",skill)
+        self.assertIn("不自动修改代码或创建文档、Issue",skill)
+        self.assertIn("已有用户/项目授权",skill)
 
     def test_only_explicit_report_loads_its_reference(self) -> None:
-        skill = read(BUG / "SKILL.md")
-        reference = read(REPORT)
-        self.assertIn("**仅此模式**读取 `references/markdown-investigation-report.md`", skill)
-        self.assertIn("仅当 `github-bug-investigation` 的 `formal_markdown_report` 模式", reference)
-        self.assertIn("默认分析模式不得加载本文件", reference)
-        self.assertLessEqual(len(skill), 5000)
-        self.assertLessEqual(len(reference), 6000)
+        skill,reference=read(BUG/"SKILL.md"),read(REPORT)
+        self.assertIn("用户明确要求正式缺陷 Markdown 文件时读",skill)
+        self.assertIn("references/markdown-investigation-report.md",skill)
+        self.assertIn("仅当用户明确要求正式缺陷 Markdown 文件时使用",reference)
+        self.assertIn("默认分析模式不得加载本文件",reference)
+        self.assertLessEqual(len(skill),5000)
+        self.assertLessEqual(len(reference),6000)
 
     def test_report_is_self_contained_grounded_and_download_verified(self) -> None:
         reference = read(REPORT)
@@ -68,47 +66,39 @@ class BugInvestigationReportContractTest(unittest.TestCase):
             with self.subTest(requirement=requirement):
                 self.assertIn(requirement, reference)
 
-    def test_neighboring_research_and_github_stay_independent(self) -> None:
-        skill = read(BUG / "SKILL.md")
-        plugin = json.loads(read(DEVELOPMENT / "plugin.json"))
-        research = read(RESEARCH / "SKILL.md")
-        self.assertEqual(plugin["version"], "2.0.4")
-        self.assertIn("github-bug-investigation", plugin["description"])
-        self.assertIn(".md 问题报告", plugin["description"])
-        self.assertIn("纯源码现状盘点归 github-research-document-generator", skill.split("---", 2)[1])
-        self.assertIn("系统性盘点当前实现", skill)
-        self.assertIn("独立故障转 `github-bug-investigation`", research)
-        self.assertIn("github/github-issue-manager", skill)
-        self.assertIn("文件交付**不自动触发 Issue", read(REPORT))
+    def test_investigation_modes_share_one_owner_and_keep_issue_authorization(self) -> None:
+        skill=read(BUG/"SKILL.md")
+        plugin=json.loads(read(DEVELOPMENT/"plugin.json"))
+        self.assertEqual(plugin["version"],"3.0.0")
+        self.assertIn("根因定位",plugin["description"])
+        self.assertIn("正式源码调研报告",skill)
+        self.assertIn("正式缺陷 Markdown 文件",skill)
+        self.assertIn("github/github-issue-manager",skill)
+        self.assertIn("已有用户/项目授权",skill)
+        self.assertIn("未触发未经授权的 Issue",read(REPORT))
 
-    def test_runtime_discovers_same_logical_skill_and_formal_mode(self) -> None:
-        proc = subprocess.run(
-            ["node", "skill-runtime.js", "skill", "development/github-bug-investigation", "--json"],
-            cwd=ROOT,
-            check=True,
-            text=True,
-            capture_output=True,
-        )
-        discovered = json.loads(proc.stdout)["skill"]
-        self.assertEqual(discovered["name"], "github-bug-investigation")
-        self.assertEqual(discovered["phase"], "investigation")
-        self.assertIn("Markdown/.md", discovered["description"])
-        self.assertIn("formal_markdown_report", read(BUG / "SKILL.md"))
+    def test_runtime_discovers_merged_investigation_and_report_mode(self) -> None:
+        proc=subprocess.run(["node","skill-runtime.js","skill","development/code-investigation","--json"],cwd=ROOT,check=True,text=True,capture_output=True)
+        discovered=json.loads(proc.stdout)["skill"]
+        self.assertEqual(discovered["name"],"code-investigation")
+        self.assertEqual(discovered["phase"],"research")
+        self.assertIn("缺陷/调研报告",discovered["description"])
+        self.assertIn("正式缺陷 Markdown 文件",read(BUG/"SKILL.md"))
 
     def test_semantic_regression_has_report_and_neighbor_cases(self) -> None:
         with BASELINE.open(encoding="utf-8", newline="") as handle:
             rows = {row["id"]: row for row in csv.DictReader(handle)}
         cases = {
-            "MDIR001": "development/github-bug-investigation",
-            "MDIR002": "development/github-bug-investigation",
-            "MDIR003": "development/github-bug-investigation",
-            "MDIR004": "development/github-bug-investigation",
-            "MDIR005": "development/github-research-document-generator",
+            "MDIR001": "development/code-investigation",
+            "MDIR002": "development/code-investigation",
+            "MDIR003": "development/code-investigation",
+            "MDIR004": "development/code-investigation",
+            "MDIR005": "development/code-investigation",
             "MDIR006": "github/github-issue-manager",
-            "MDIR007": "development/github-bug-investigation",
-            "MDIR008": "development/github-bug-investigation",
+            "MDIR007": "development/code-investigation",
+            "MDIR008": "development/implementation",
             "MDIR009": "writing/clear-writing",
-            "MDIR010": "development/github-bug-investigation",
+            "MDIR010": "development/code-investigation",
         }
         for case_id, expected in cases.items():
             with self.subTest(case_id=case_id):

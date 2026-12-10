@@ -2,7 +2,7 @@
   "name": "research",
   "displayName": "Research",
   "version": "1.0.2",
-  "description": "用于外部资料、互联网、论文、行业、社区的系统检索、多份已有材料的证据综合和领域认知。源码实现/完整调用链调研归 development/github-research-document-generator；围绕具体产品用户问题、能力与机会的独立研究归 product/product-research；普通事实查询无需完整研究。",
+  "description": "用于外部资料、互联网、论文、行业、社区的系统检索、多份已有材料的证据综合和领域认知。源码实现/完整调用链调研归 development/code-investigation；围绕具体产品用户问题、能力与机会的独立研究归 product/product-research；普通事实查询无需完整研究。",
   "author": {
     "name": "trojanbox",
     "url": "https://github.com/trojanbox"

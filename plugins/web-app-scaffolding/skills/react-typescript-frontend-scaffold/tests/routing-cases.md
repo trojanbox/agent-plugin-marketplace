@@ -33,19 +33,19 @@
 - 用户主目标是“在代码里实现/审查通用前端脚手架及其 Design Token/CSS/UI” → web-app-scaffolding/react-typescript-frontend-scaffold。
 - 已有视觉规范需要落到 React/CSS 工程时可组合，本 Skill 承担实现合同。
 
-### 与 github-bug-investigation
+### 与 code-investigation
 
-- 用户报告具体前端 Bug、要找根因 → github-bug-investigation 主路由。
+- 用户报告具体前端 Bug、要找根因 → code-investigation 主路由。
 - 根因已确认，实施代码时可用本 Skill 作为前端实现约束，但它不替代 Bug 调查流程。
 
-### 与 github-development-plan-generator
+### 与 implementation-plan
 
 - 用户要“开发计划/实施计划” → development plan 主路由。
 - 计划中的前端实现约束可以引用本 Skill，但本 Skill 不替代计划输出。
 
-### 与 source-patch-implementation
+### 与 implementation
 
-- 用户明确要 S 级 `.patch` → source-patch-implementation 主路由，并把本 Skill 当作前端编码规范。
+- 用户明确要 S 级 `.patch` → implementation 主路由，并把本 Skill 当作前端编码规范。
 - 大范围前端重构不因本 Skill 存在而绕过既有 Fast Lane Gate。
 
 ## 停止样例

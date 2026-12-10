@@ -73,7 +73,7 @@ Canonical `plugins/<plugin>/plugin.json`：
   "internalSkills": "./internal-skills",
   "shared": "./shared",
   "groups": {
-    "testing": ["github-business-test-plan-generator"]
+    "engineering": ["verification"]
   }
 }
 ```
@@ -94,7 +94,7 @@ Canonical `plugins/<plugin>/plugin.json`：
 node skill-runtime.js list
 node skill-runtime.js list development
 node skill-runtime.js catalog
-node skill-runtime.js skill development/github-incidental-bug-capture
+node skill-runtime.js skill product/product-context-discovery
 node skill-runtime.js doctor
 ```
 

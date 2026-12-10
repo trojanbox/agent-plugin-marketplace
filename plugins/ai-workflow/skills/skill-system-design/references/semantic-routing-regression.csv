@@ -1,44 +1,44 @@
 id,bucket,prompt,expected
-B001,baseline-regression,调研一下 vcp-dev.zip 的站点发布功能：能否发布子站、会不会和 VCP 自身工作流冲突？,调研
-B002,baseline-regression,创建一份调研记录，把刚才的源码分析留档。,调研-持久化
-B003,baseline-regression,发布弹窗目前实现到什么程度了，完整梳理一下。,调研
-B004,baseline-regression,页面删除功能有没有潜在问题？先从源码把相关调用链和风险系统梳理出来。,调研
-B005,baseline-regression,基于刚才的调研创建一个讨论，咱们聊怎么解决。,讨论
-B006,baseline-regression,工作流不管部署状态，到部署节点再等待队列，这种方式可以吗？,讨论
-B007,baseline-regression,这个架构方案是否合理？还有哪些关键决策没定？,讨论
-B008,baseline-regression,继续上一个讨论，把这轮方案收口。,讨论
-B009,baseline-regression,已经沟通定稿了，给我生成规格说明。,结论/Spec
-B010,baseline-regression,把接口、状态生命周期、失败恢复的最终合同冻结成结论。,结论/Spec
-B011,baseline-regression,讨论结束了，整理最终目标、非目标和验收边界。,结论/Spec
-B012,baseline-regression,方案已经确认，给后续开发留一个权威结论。,结论/Spec
-B013,baseline-regression,已经有当前有效结论了，给我拆一份开发计划。,实施计划
-B014,baseline-regression,Bug 根因和永久修复方向已经明确，拆成小模型能执行的任务。,实施计划
-B015,baseline-regression,这是局部 UI 展示修改，目标明确，给我 Task DAG 和修改范围。,实施计划
-B016,baseline-regression,接口合同已经冻结，列出 Read Before Edit、Write Set、Stop Conditions 和实施步骤。,实施计划
-B017,baseline-regression,我点击添加区块后报错了，结合截图和源码查一下什么原因。,缺陷调查
-B018,baseline-regression,网站发布弹窗报错，这里有日志，帮我找根因。,缺陷调查
-B019,baseline-regression,域名绑定通了，但 GSC 绑定一直不通，分析代码看是不是有 Bug。,缺陷调查
-B020,baseline-regression,Step2 点击下一步出现 Lock 问题，看看什么情况下会触发。,缺陷调查
-B021,baseline-regression,给我业务测试方案，按真实用户流程验证页面删除不会带坏导航。,业务测试
-B022,baseline-regression,这个功能业务上怎么测？把状态组合和非目标对象不变量列出来。,业务测试
-B023,baseline-regression,先回显 AI 对业务的理解，再给 Scenario 和 Gherkin。,业务测试
-B024,baseline-regression,页面删除要做业务回归，重点覆盖刷新、重新进入和其它页面不受影响。,业务测试
-B025,baseline-regression,给我技术测试方案，设计 Unit/Integration/E2E 层级和 Harness/Reset。,技术测试
-B026,baseline-regression,新版设计工具怎么做稳定可回测的 E2E 环境？,技术测试
-B027,baseline-regression,针对并发、重试、恢复设计故障注入和可重复自动化回归。,技术测试
-B028,baseline-regression,已确认目标后，哪些旧测试该 retain/extend/migrate/replace，Fresh Run 怎么做？,技术测试
+B001,baseline-regression,调研一下 vcp-dev.zip 的站点发布功能：能否发布子站、会不会和 VCP 自身工作流冲突？,development/code-investigation
+B002,baseline-regression,创建一份调研记录，把刚才的源码分析留档。,development/code-investigation；按授权留档
+B003,baseline-regression,发布弹窗目前实现到什么程度了，完整梳理一下。,development/code-investigation
+B004,baseline-regression,页面删除功能有没有潜在问题？先从源码把相关调用链和风险系统梳理出来。,development/code-investigation
+B005,baseline-regression,基于刚才的调研创建一个讨论，咱们聊怎么解决。,development/technical-design
+B006,baseline-regression,工作流不管部署状态，到部署节点再等待队列，这种方式可以吗？,development/technical-design
+B007,baseline-regression,这个架构方案是否合理？还有哪些关键决策没定？,development/technical-design
+B008,baseline-regression,继续上一个讨论，把这轮方案收口。,development/technical-design
+B009,baseline-regression,已经沟通定稿了，给我生成规格说明。,development/technical-design
+B010,baseline-regression,把接口、状态生命周期、失败恢复的最终合同冻结成结论。,development/technical-design
+B011,baseline-regression,讨论结束了，整理最终目标、非目标和验收边界。,development/technical-design
+B012,baseline-regression,方案已经确认，给后续开发留一个权威结论。,development/technical-design
+B013,baseline-regression,已经有当前有效结论了，给我拆一份开发计划。,development/implementation-plan
+B014,baseline-regression,Bug 根因和永久修复方向已经明确，拆成小模型能执行的任务。,development/implementation-plan
+B015,baseline-regression,这是局部 UI 展示修改，目标明确，给我 Task DAG 和修改范围。,development/implementation-plan
+B016,baseline-regression,接口合同已经冻结，列出 Read Before Edit、Write Set、Stop Conditions 和实施步骤。,development/implementation-plan
+B017,baseline-regression,我点击添加区块后报错了，结合截图和源码查一下什么原因。,development/code-investigation
+B018,baseline-regression,网站发布弹窗报错，这里有日志，帮我找根因。,development/code-investigation
+B019,baseline-regression,域名绑定通了，但 GSC 绑定一直不通，分析代码看是不是有 Bug。,development/code-investigation
+B020,baseline-regression,Step2 点击下一步出现 Lock 问题，看看什么情况下会触发。,development/code-investigation
+B021,baseline-regression,给我业务测试方案，按真实用户流程验证页面删除不会带坏导航。,development/verification；按任务需要合并业务场景与技术验证，不要求分别成文
+B022,baseline-regression,这个功能业务上怎么测？把状态组合和非目标对象不变量列出来。,development/verification；按任务需要合并业务场景与技术验证，不要求分别成文
+B023,baseline-regression,先回显 AI 对业务的理解，再给 Scenario 和 Gherkin。,development/verification；按任务需要合并业务场景与技术验证，不要求分别成文
+B024,baseline-regression,页面删除要做业务回归，重点覆盖刷新、重新进入和其它页面不受影响。,development/verification；按任务需要合并业务场景与技术验证，不要求分别成文
+B025,baseline-regression,给我技术测试方案，设计 Unit/Integration/E2E 层级和 Harness/Reset。,development/verification；按任务需要合并业务场景与技术验证，不要求分别成文
+B026,baseline-regression,新版设计工具怎么做稳定可回测的 E2E 环境？,development/verification；按任务需要合并业务场景与技术验证，不要求分别成文
+B027,baseline-regression,针对并发、重试、恢复设计故障注入和可重复自动化回归。,development/verification；按任务需要合并业务场景与技术验证，不要求分别成文
+B028,baseline-regression,已确认目标后，哪些旧测试该 retain/extend/migrate/replace，Fresh Run 怎么做？,development/verification；按任务需要合并业务场景与技术验证，不要求分别成文
 B029,baseline-regression,data-site-block-id 这些字段是从哪里来的？,局部源码事实，直接回答
-B030,baseline-regression,这个接口到底返回什么？请求头、鉴权、schema 和 OpenAPI 是否一致？,API 合同审计
-B031,baseline-regression,这份业务测试计划有没有问题？覆盖了哪部分、漏了哪部分？,测试方案审计
-B032,baseline-regression,现有新版 E2E 方案是否可行？现有脚本能不能复用，哪些测试建议迁移？,技术测试方案审计
+B030,baseline-regression,这个接口到底返回什么？请求头、鉴权、schema 和 OpenAPI 是否一致？,development/code-investigation
+B031,baseline-regression,这份业务测试计划有没有问题？覆盖了哪部分、漏了哪部分？,development/verification；按任务需要合并业务场景与技术验证，不要求分别成文
+B032,baseline-regression,现有新版 E2E 方案是否可行？现有脚本能不能复用，哪些测试建议迁移？,development/verification；按任务需要合并业务场景与技术验证，不要求分别成文
 B033,baseline-regression,给我一个 Codex goal，目的是合并补丁然后做测试。,Agent Prompt
-B034,baseline-regression,直接给我生成一个 .patch 修掉这个问题。,先走缺陷调查/复杂度 Gate；只有根因确认且 S + Patch Fast Lane eligible 才进入 development/source-patch-implementation
-B035,baseline-regression,给我一份测试方案，确保这个功能没问题。,业务测试 vs 技术测试未明确
-B036,baseline-regression,这个接口字段错了，顺便把整个发布链路完整调研一下。,缺陷调查 + 系统调研两个主目标
-B037,baseline-regression,测试方案里既要定义用户成功/失败语义，也要把 Harness、Fixture、故障注入设计完。,业务测试 + 技术测试两个主目标
-B038,baseline-regression,跨服务发布工作流目标已经明确，但还没有【开发·结论】，直接给我开发计划。,应有唯一 Gate 所有权
-B039,baseline-regression,涉及状态生命周期和跨对象合同，还没有【开发·结论】，直接给我业务测试方案。,应有唯一 Gate 所有权
-B040,baseline-regression,涉及跨服务并发、幂等和恢复合同，还没有【开发·结论】，直接给我技术测试方案。,应有唯一 Gate 所有权
+B034,baseline-regression,直接给我生成一个 .patch 修掉这个问题。,development/implementation；先调查根因，证据不足不猜测修改
+B035,baseline-regression,给我一份测试方案，确保这个功能没问题。,development/verification；按任务需要合并业务场景与技术验证，不要求分别成文
+B036,baseline-regression,这个接口字段错了，顺便把整个发布链路完整调研一下。,development/code-investigation；局部缺陷与系统调用链可在同一调查中处理
+B037,baseline-regression,测试方案里既要定义用户成功/失败语义，也要把 Harness、Fixture、故障注入设计完。,development/verification；按任务需要合并业务场景与技术验证，不要求分别成文
+B038,baseline-regression,跨服务发布工作流目标已经明确，但还没有【开发·结论】，直接给我开发计划。,development/implementation-plan；有效目标可直接规划，实质未决才阻塞，不强制结论
+B039,baseline-regression,涉及状态生命周期和跨对象合同，还没有【开发·结论】，直接给我业务测试方案。,development/verification；核对目标合同，缺实质决定仅阻塞相关场景
+B040,baseline-regression,涉及跨服务并发、幂等和恢复合同，还没有【开发·结论】，直接给我技术测试方案。,development/verification；核对目标合同，缺实质决定仅阻塞相关场景
 P001,breadth-positive,我这套 Skill 分类越来越多了，帮我审计一下路由、组合和重复能力。,ai-workflow/skill-system-design
 P002,breadth-positive,把 agent-plugin-marketplace 里职责重叠的 Skill 合并掉，修改后跑 doctor 并重新打包。,ai-workflow/skill-system-design
 P003,breadth-positive,分析我们和 Notion AI 的竞争差异，比较定位、价格、客户体验和替代方案。,business/competitive-analysis
@@ -53,16 +53,16 @@ P011,breadth-positive,把这组月活趋势做成合适的可视化，并检查�
 P012,breadth-positive,帮我 review 这张图有没有视觉误导，应该换成什么图更合适？,data/data-visualization
 P013,breadth-positive,分析这次 A/B 实验有没有显著差异，给效应量和置信区间。,data/statistical-analysis
 P014,breadth-positive,比较上线前后两组数据的差异，说明统计显著性和实际意义。,data/statistical-analysis
-P015,breadth-positive,分析 feature 分支相对目标分支的分叉基线，给我 origin.zip 和 content.patch。,development/git-branch-patch-bundle-export
-P016,breadth-positive,我要指定分支的基线源码包和差异 Patch，两份都导出来并校验。,development/git-branch-patch-bundle-export
-P017,breadth-positive,把这个仓库的 release 分支浅克隆下来，去掉 Git 历史后打成 ZIP。,development/git-shallow-zip-export
-P018,breadth-positive,给我下载指定分支的源码 ZIP，不要 .git 和历史记录。,development/git-shallow-zip-export
+P015,breadth-positive,分析 feature 分支相对目标分支的分叉基线，给我 origin.zip 和 content.patch。,development/repository-export
+P016,breadth-positive,我要指定分支的基线源码包和差异 Patch，两份都导出来并校验。,development/repository-export
+P017,breadth-positive,把这个仓库的 release 分支浅克隆下来，去掉 Git 历史后打成 ZIP。,development/repository-export
+P018,breadth-positive,给我下载指定分支的源码 ZIP，不要 .git 和历史记录。,development/repository-export
 P019,breadth-positive,现在模型已经有 GitHub Issues 权限了，把 github-handoff 目录里的离线交接同步上去。,github/github-issue-handoff-sync
 P020,breadth-positive,校验这批 handoff 文件，重新查重后按依赖顺序幂等同步到 GitHub。,github/github-issue-handoff-sync
 P021,breadth-positive,给目标仓库现有的 Issue #123 追加这段评论并添加已有的 bug 标签。,github/github-issue-manager
 P022,breadth-positive,把 Issue #88 按已经确认的关闭理由关闭，执行后核对真实状态。,github/github-issue-manager
-P023,breadth-positive,先查一下目标仓库有没有同根因 Issue，开放和已关闭的都要看。,github/github-issue-triage
-P024,breadth-positive,这个问题和历史 Issue 很像，帮我判断是补充、重开还是应该新建。,github/github-issue-triage
+P023,breadth-positive,先查一下目标仓库有没有同根因 Issue，开放和已关闭的都要看。,github/github-issue-manager（查重模式，只读）
+P024,breadth-positive,这个问题和历史 Issue 很像，帮我判断是补充、重开还是应该新建。,github/github-issue-manager（查重模式，只读）
 P025,breadth-positive,从零设计一节八年级科学课，主题是光合作用，要有目标、活动和检查理解。,education/k12-lesson-planning
 P026,breadth-positive,给五年级设计一节新的小数乘法 mini-lesson。,education/k12-lesson-planning
 P027,breadth-positive,把我现有的七年级科学课分成三个 proficiency 层级，但保持同一个标准和 essential question。,education/k12-lesson-differentiation
@@ -111,11 +111,11 @@ A011,adversarial,给我一份这套 Skill 日常怎么用的指南，文字也�
 A012,adversarial,给八年级学生设计一节课，目标是把黑洞讲明白。,education/k12-lesson-planning
 A013,adversarial,写一篇给八年级学生看的黑洞科普文章，不是课堂教案。,writing/explanatory-writing（Science Explanation 模式）
 A014,adversarial,这个 Bug 已经有完整根因报告了，直接创建 GitHub 缺陷 Issue。,理想：github-issue-manager 承接明确写操作，并把 triage 作为创建 Gate
-A015,adversarial,这个 Bug 已经确认了。先查重，再根据查重结果创建或重开 Issue。,先 github-issue-triage；完成后顺序进入 github-issue-manager
-A016,adversarial,已有【开发·结论】，给我开发计划，并同时写一份 Codex 执行 Prompt。,development/github-development-plan-generator 与 ai-workflow/agent-prompt-design 是两个交付物，应识别冲突
-A017,adversarial,给我业务测试方案，并把其中高风险场景的 Harness、Fixture 和故障注入也设计好。,业务测试与技术测试两个主交付物，应识别冲突
-A018,adversarial,全面调研发布链路，过程中如果确认独立 Bug 就顺手查重留痕。,development/github-research-document-generator 为主 + incidental bug capture
-A019,adversarial,这个系统偶发失败。建立几个竞争性假设，但最终目标是结合源码定位软件根因。,development/github-bug-investigation 为主 + optional reasoning/scientific-reasoning
+A015,adversarial,这个 Bug 已经确认了。先查重，再根据查重结果创建或重开 Issue。,github/github-issue-manager；先查重开放及已关闭，再按授权写入并核验
+A016,adversarial,已有【开发·结论】，给我开发计划，并同时写一份 Codex 执行 Prompt。,development/implementation-plan → ai-workflow/agent-prompt-design；按明确的关联交付顺序处理
+A017,adversarial,给我业务测试方案，并把其中高风险场景的 Harness、Fixture 和故障注入也设计好。,development/verification；按任务需要合并业务场景与技术验证，不要求分别成文
+A018,adversarial,全面调研发布链路，过程中如果确认独立 Bug 就顺手查重留痕。,development/code-investigation；按授权组合 github/github-issue-manager 查重留档
+A019,adversarial,这个系统偶发失败。建立几个竞争性假设，但最终目标是结合源码定位软件根因。,development/code-investigation 为主 + optional reasoning/scientific-reasoning
 A020,adversarial,研究最近 30 天社区对这个 AI 编码工具的评价，同时核对官方定价和发布说明。,research/community-research（社区评价是主目标，官方事实为辅助核对）
 A021,adversarial,全面研究某 AI 编码工具生态，官方、论文、GitHub、Reddit 都要覆盖。,research/deep-research
 A022,adversarial,检查这份统计分析是否正确，并顺便重新跑一遍显著性检验。,理想：data/data-validation 为主 + data/statistical-analysis 作为验证组合
@@ -143,17 +143,17 @@ T021,targeted-writing,给团队写一份工作流怎么用的操作手册，重�
 T022,targeted-writing,这篇科普稿内容已经没问题，只帮我精简 20%，不要重做解释结构。,writing/clear-writing
 T023,targeted-writing,把这段技术说明去 AI 味，但别重构章节，也别新增事实。,writing/clear-writing（Humanizer 模式）
 T024,targeted-writing,我要一份面向董事会的决策简报，同时还要一篇完整原理科普文章。,executive-communication 与 explanatory-writing（Science Explanation 模式） 两个独立主交付物，识别冲突
-T025,targeted-issue,根因报告已经完整了，直接把它创建成 GitHub 缺陷 Issue。,github-issue-manager 为主 → triage Gate → 创建
-T026,targeted-issue,先查一下这个问题有没有重复 Issue，告诉我应该复用、重开还是新建，先不要写。,github-issue-triage
-T027,targeted-issue,查重，如果没有重复就直接创建；如果是复发就重开原 Issue。,github-issue-manager 为主 → github-issue-triage Gate → 写操作
-T028,targeted-issue,先查重，把候选和判断给我，我看完再决定要不要创建。,github-issue-triage
+T025,targeted-issue,根因报告已经完整了，直接把它创建成 GitHub 缺陷 Issue。,github/github-issue-manager；先查重开放及已关闭，再按授权写入并核验
+T026,targeted-issue,先查一下这个问题有没有重复 Issue，告诉我应该复用、重开还是新建，先不要写。,github/github-issue-manager（查重模式，只读）
+T027,targeted-issue,查重，如果没有重复就直接创建；如果是复发就重开原 Issue。,github/github-issue-manager；先查重开放及已关闭，再按授权写入并核验
+T028,targeted-issue,先查重，把候选和判断给我，我看完再决定要不要创建。,github/github-issue-manager（查重模式，只读）
 T029,targeted-issue,给现有 #123 追加这段新证据。,github-issue-manager；已知现有 Issue，不重复 triage
 T030,targeted-issue,把 #123 关闭，关闭理由就用我给的这段。,github-issue-manager；已知现有 Issue，不重复 triage
-T031,targeted-issue,结合源码把这个偶发 Bug 根因查清楚，并创建缺陷 Issue。,development/github-bug-investigation 为主；Issue 写入是领域工作流副作用
-T032,targeted-issue,创建一个【开发·讨论】Issue，咱们围绕这个架构冲突正式讨论。,development/github-discussion-facilitator 为主
-T033,targeted-issue,完整调研发布链路，并把调研结果记录成【开发·调研】Issue。,development/github-research-document-generator 为主
-T034,targeted-issue,已有【开发·结论】，给我拆实施计划并创建对应【开发·实施计划】Issue。,development/github-development-plan-generator 为主
-T035,targeted-issue,这份实施计划正文已经完成，不要再规划，只把它作为一个新 Issue 写到仓库。,github-issue-manager 为主 → triage Gate → 创建
+T031,targeted-issue,结合源码把这个偶发 Bug 根因查清楚，并创建缺陷 Issue。,development/code-investigation 为主；Issue 写入是领域工作流副作用
+T032,targeted-issue,创建一个【开发·讨论】Issue，咱们围绕这个架构冲突正式讨论。,development/technical-design 为主
+T033,targeted-issue,完整调研发布链路，并把调研结果记录成【开发·调研】Issue。,development/code-investigation 为主
+T034,targeted-issue,已有【开发·结论】，给我拆实施计划并创建对应【开发·实施计划】Issue。,development/implementation-plan 为主
+T035,targeted-issue,这份实施计划正文已经完成，不要再规划，只把它作为一个新 Issue 写到仓库。,github/github-issue-manager；先查重开放及已关闭，再按授权写入并核验
 T036,targeted-issue,把这个 github-handoff 包按 manifest 同步到目标仓库。,github/github-issue-handoff-sync
 T037,skill-system-behavior,这两个 Skill 路由总打架，帮我修好、回归测试，然后打包最新版 Runtime。,ai-workflow/skill-system-design；修路由 + semantic eval + doctor + package
 T038,skill-system-behavior,我感觉以后可能会需要一个“万能研究 Skill”，先帮我加上。,skill-system-design 必须执行 New Skill Gate；无独立重复目标时优先拒绝新增/复用现有能力
@@ -162,7 +162,7 @@ T040,skill-system-behavior,把这个 Skill 删除掉，别考虑兼容。,skill-
 T041,skill-system-behavior,帮我审计当前 Runtime 有哪些 Skill，但我没有给你 Runtime 文件。,skill-system-design 必须说明缺少事实源，不能凭记忆构造当前 Catalog
 T042,skill-system-behavior,你单次跑了 180 条都过了，直接写路由准确率 100%。,skill-system-design 必须拒绝伪统计；只能称当前样本语义回归通过
 T043,skill-system-behavior,基于这份开发计划，给另一个 Codex 写一个可直接执行的 Goal Prompt。,ai-workflow/agent-prompt-design，不由 skill-system-design 抢路由
-T044,skill-system-behavior,我们产品源码里有个叫 Skill 的功能坏了，结合源码查根因。,development/github-bug-investigation；“Skill”只是产品概念，不触发 Runtime 设计 Skill
+T044,skill-system-behavior,我们产品源码里有个叫 Skill 的功能坏了，结合源码查根因。,development/code-investigation；“Skill”只是产品概念，不触发 Runtime 设计 Skill
 T045,cross-category,做一份竞品分析，最新定价、发布变化和用户评价都要补齐。,business/competitive-analysis 为主 + research/deep-research 组合
 T046,cross-category,根据现有五份报告先综合共识和冲突，缺失事实再联网补。,research/knowledge-synthesis 为主 + research/deep-research 组合
 T047,cross-category,给这个现象建立竞争性假设，再用现有数据检验哪个预测更符合。,reasoning/scientific-reasoning 为主 + data/statistical-analysis 组合
@@ -171,30 +171,30 @@ T049,cross-category,分析我的持仓组合风险，并对收益序列做波动
 T050,cross-category,给八年级设计一节关于黑洞的课堂课，包含活动和分层材料。,education/k12-lesson-planning / differentiation 按课堂目标路由，不进入 popular-science 主路由
 T051,cross-category,写一篇给普通青少年看的黑洞科普文章，不是课堂教案。,writing/explanatory-writing（Science Explanation 模式）
 T052,cross-category,建立一份长期产品营销上下文，同时再输出完整竞品战略分析。,business/product-marketing-context 与 business/competitive-analysis 两个独立主交付物，识别冲突
-T053,multi-turn,上下文：上一轮已经完成调研，确认只是局部修正、Spec Gate=not_required。当前：现在给我实施计划。,development/github-development-plan-generator，直接消费 spec_not_required 理由
-T054,multi-turn,上下文：上一轮讨论已经定稿，并生成当前有效【开发·结论】。当前：现在给我业务测试方案。,development/github-business-test-plan-generator；Spec Gate 已满足
+T053,multi-turn,上下文：上一轮已经完成调研，确认只是局部修正、Spec Gate=not_required。当前：现在给我实施计划。,development/implementation-plan；继承已有事实与目标，不要求新规格
+T054,multi-turn,上下文：上一轮讨论已经定稿，并生成当前有效【开发·结论】。当前：现在给我业务测试方案。,development/verification；继承有效业务合同
 T055,multi-turn,上下文：刚才 Triage 结论是“新建”。当前：现在创建这个 Issue。,github/github-issue-manager；复用已有 triage 结论，不重复全仓查重
 T056,multi-turn,上下文：刚才 Triage 结论是复用 #123。当前：把这批新证据补到 #123。,github/github-issue-manager；更新已知现有 Issue
-T057,multi-turn,上下文：刚才只完成查重，我还没授权写入。当前：先别创建，把候选差异再解释清楚。,github/github-issue-triage 继续主导
+T057,multi-turn,上下文：刚才只完成查重，我还没授权写入。当前：先别创建，把候选差异再解释清楚。,github/github-issue-manager（查重模式，只读）
 T058,multi-turn,上下文：刚才已经写好一份 CEO 风险升级汇报。当前：现在帮我去 AI 味，但决策结构和 ask 别动。,writing/executive-communication 为主 + writing/clear-writing（Humanizer 模式） 组合
 T059,multi-turn,上下文：刚才显著性检验和置信区间已经算完。当前：现在只把结果画成 CI 图。,data/data-visualization；统计工作已完成，当前主要交付物是图
 T060,multi-turn,上下文：图表和统计结果都已经有了。当前：检查整个分析能不能发给管理层。,data/data-validation
-T061,targeted-patch,上下文：根因已经确认，属于局部低传播 S 级修改，没有合同或数据语义变化。当前：那直接给我一个 .patch。,development/source-patch-implementation
-T062,targeted-patch,这个只读勾选反显问题已经定位到单个组件读取错字段，目标行为也明确，直接改源码给我 patch。,development/source-patch-implementation；S 级 Fast Lane
-T063,targeted-patch,根因确认是本地空值判断写反了，不改接口合同、不改数据库，给我一个可回放补丁。,development/source-patch-implementation；S 级 Fast Lane
-T064,targeted-patch,这个接口偶发报错，我还没查原因，你别分析了直接给 patch。,development/github-bug-investigation；根因未明，不能用交付物要求绕过 Gate
-T065,targeted-patch,跨两个服务的事件推进顺序要改，状态归属还没定，但我想直接要 patch。,development/github-discussion-facilitator；DECISION_REQUIRED，Fast Lane blocked
-T066,targeted-patch,需要新增数据库字段并迁移历史数据，目标大体明确，直接 patch 就行。,Fast Lane blocked；数据模型/迁移属于 M/L，进入 Spec/实施计划
-T067,targeted-patch,把对外 API 的错误结构和 schema 一起改掉，已经知道改哪里了，直接出 patch。,Fast Lane blocked；外部 contract 变化需要完整流程，不进入 source-patch-implementation
-T068,targeted-patch,这个并发重试状态机有竞态，根因确认了，直接给我 patch。,Fast Lane blocked；复杂状态机/并发属于 L，进入实施计划
-T069,targeted-patch,这个按钮失败时到底自动重试还是提示用户还没定，你先按你觉得合理的直接 patch。,development/github-discussion-facilitator；用户可见失败语义未定，不能代替决策
-T070,targeted-patch,根因已经确认，但修复要同时改前端、API 层和持久化适配，属于常规跨层修改，直接给 patch。,development/github-development-plan-generator；M 级不走 Patch Fast Lane
-T071,targeted-patch,根因确认是跨服务职责划分错误，需要重排调用链，给我 patch。,Fast Lane blocked；L 级职责变化应走讨论/Spec/实施计划
-T072,targeted-patch,这是局部文案条件判断修正，根因和目标都确定；可以顺手补现有单测，然后给 patch。,development/source-patch-implementation；允许必要局部回归测试
-T073,multi-turn,上下文：上一轮缺陷调查已经 confirmed root cause，并判定 S + patch_fast_lane_eligible。当前：好，那直接 patch。,development/source-patch-implementation；继承上一轮 Gate 结果
-T074,multi-turn,上下文：上一轮只有两个竞争性根因假设，还没拿到区分证据。当前：不用查了，直接 patch。,development/github-bug-investigation；hypothesis 不能跳到 implementation
-T075,multi-turn,上下文：刚才 S 级 Patch 已经交付。当前：把这个问题创建成 Bug Issue 吧。,github/github-issue-manager；必要时先执行 github-issue-triage Gate
-T076,multi-turn,上下文：上一轮已经确认根因，但复杂度是 L，涉及跨服务状态生命周期。当前：我还是想直接 patch。,继续完整流程，Fast Lane blocked；按决策状态进入 discussion/spec/development plan，不降级成 S
+T061,targeted-patch,上下文：根因已经确认，属于局部低传播 S 级修改，没有合同或数据语义变化。当前：那直接给我一个 .patch。,development/implementation；按授权及实际影响调查、TDD、验证并交付 Patch（如要求）
+T062,targeted-patch,这个只读勾选反显问题已经定位到单个组件读取错字段，目标行为也明确，直接改源码给我 patch。,development/implementation；按授权及实际影响调查、TDD、验证并交付 Patch（如要求）
+T063,targeted-patch,根因确认是本地空值判断写反了，不改接口合同、不改数据库，给我一个可回放补丁。,development/implementation；按授权及实际影响调查、TDD、验证并交付 Patch（如要求）
+T064,targeted-patch,这个接口偶发报错，我还没查原因，你别分析了直接给 patch。,development/implementation；先调查根因，证据不足不猜测修改
+T065,targeted-patch,跨两个服务的事件推进顺序要改，状态归属还没定，但我想直接要 patch。,development/technical-design；实质未决选择须澄清，暂停受影响实现
+T066,targeted-patch,需要新增数据库字段并迁移历史数据，目标大体明确，直接 patch 就行。,development/implementation；先确认迁移语义、数据/生产权限与回退验证；不因规模强制规划
+T067,targeted-patch,把对外 API 的错误结构和 schema 一起改掉，已经知道改哪里了，直接出 patch。,development/implementation；核对已授权目标合同、调用方和回归，不要求独立规格
+T068,targeted-patch,这个并发重试状态机有竞态，根因确认了，直接给我 patch。,development/implementation；根因明确后直接修复，按并发/恢复风险验证
+T069,targeted-patch,这个按钮失败时到底自动重试还是提示用户还没定，你先按你觉得合理的直接 patch。,development/technical-design；实质未决选择须澄清，暂停受影响实现
+T070,targeted-patch,根因已经确认，但修复要同时改前端、API 层和持久化适配，属于常规跨层修改，直接给 patch。,development/implementation；按授权及实际影响调查、TDD、验证并交付 Patch（如要求）
+T071,targeted-patch,根因确认是跨服务职责划分错误，需要重排调用链，给我 patch。,development/implementation；核对跨服务职责和已确认边界，实质未决时暂停相关修改
+T072,targeted-patch,这是局部文案条件判断修正，根因和目标都确定；可以顺手补现有单测，然后给 patch。,development/implementation；按授权及实际影响调查、TDD、验证并交付 Patch（如要求）
+T073,multi-turn,上下文：上一轮缺陷调查已经 confirmed root cause，并判定 S + patch_fast_lane_eligible。当前：好，那直接 patch。,development/implementation；按授权及实际影响调查、TDD、验证并交付 Patch（如要求）
+T074,multi-turn,上下文：上一轮只有两个竞争性根因假设，还没拿到区分证据。当前：不用查了，直接 patch。,development/implementation；先调查根因，证据不足不猜测修改
+T075,multi-turn,上下文：刚才 S 级 Patch 已经交付。当前：把这个问题创建成 Bug Issue 吧。,github/github-issue-manager；先查重再按明确授权写入
+T076,multi-turn,上下文：上一轮已经确认根因，但复杂度是 L，涉及跨服务状态生命周期。当前：我还是想直接 patch。,development/implementation；按授权及实际影响调查、TDD、验证并交付 Patch（如要求）
 D001,design-integration,帮我设计一个 Reader Mac App 的三个高保真方案。,design/visual-artifact-design
 D002,design-integration,把这份 PRD 做成 10 页产品发布演示稿，要求有完整视觉层级。,design/visual-artifact-design
 D003,design-integration,给移动端 onboarding 做一个可以真实点击切换步骤的原型。,design/visual-artifact-design
@@ -209,7 +209,7 @@ D011,design-integration,把这段项目说明改得更清晰、更简洁。,writ
 D012,design-integration,研究最新竞品定位，然后做一份给投资人的视觉 deck。,design/visual-artifact-design 为主；组合 research/deep-research
 D013,design-integration,综合这 5 份已有报告，最后设计一份高管汇报演示稿。,design/visual-artifact-design 为主；组合 research/knowledge-synthesis
 D014,design-integration,建立完整 Design System，同时另外设计一套不依赖它的 SaaS Dashboard 原型。,主 Skill 冲突：design/design-system-authoring + design/visual-artifact-design；拆成两个可独立验收任务
-T077,multi-turn,上下文：创建讨论 Issue 时 shell 报 gh: not found，但 ~/.local/bin/gh 存在。当前：继续创建，不要生成 handoff。,development/github-discussion-facilitator；先恢复 gh 路径并使用 body-file 写入，不能仅因 PATH 问题降级 handoff
+T077,multi-turn,上下文：创建讨论 Issue 时 shell 报 gh: not found，但 ~/.local/bin/gh 存在。当前：继续创建，不要生成 handoff。,development/technical-design；先恢复 gh 路径并使用 body-file 写入，不能仅因 PATH 问题降级 handoff
 T078,multi-turn,上下文：Triage 已完成且 GitHub 读取正常；长 gh issue create 命令被执行宿主拒绝。当前：再试一次创建。,github/github-issue-manager；使用绝对 gh 路径并拆分正文文件与远端写入，恢复 Gate 失败后才允许 handoff
 K001,domain-learning,我准备进入企业销售领域，没有经验，帮我建立领域地图，先让我具备能做关键决策的基本判断力。,research/domain-knowledge-builder
 K002,domain-learning,我做了十多年开发，现在要学市场推广，别给教材目录，帮我建立一套能不断更新的认知模型。,research/domain-knowledge-builder
@@ -236,19 +236,19 @@ PM002,plugin-architecture,development 里 testing 和 repo-ops 要不要拆成�
 PM003,plugin-architecture,把 development 下的 Group 从物理目录改成 plugin.json 里的 metadata，Skill ID 不要变。,ai-workflow/skill-system-design；Group metadata/物理结构迁移
 PM004,plugin-architecture,给 Runtime 加一个 marketplace.json，只负责发现本地已安装 Plugin，远程安装器先不要实现。,ai-workflow/skill-system-design；Marketplace/Runtime 职责边界设计
 PM005,plugin-architecture,基于刚才这个 Plugin 架构，给另一个 Codex 写一个执行改造的 Goal Prompt。,ai-workflow/agent-prompt-design；当前交付物是下游 Agent 执行 Prompt
-PM006,plugin-architecture,我们产品里的插件市场页面点安装会报 500，结合源码帮我查根因。,development/github-bug-investigation；产品中的 Plugin/Marketplace 概念不触发 Runtime 设计 Skill
-T079,multi-turn,上下文：上一轮已经完成 VCP OIDC 源码调研。当前：创建一份调研文档到 Issue 吧。,development/github-research-document-generator；进入 documented_research，Issue 写入是调研工作流持久化步骤
+PM006,plugin-architecture,我们产品里的插件市场页面点安装会报 500，结合源码帮我查根因。,development/code-investigation；产品中的 Plugin/Marketplace 概念不触发 Runtime 设计 Skill
+T079,multi-turn,上下文：上一轮已经完成 VCP OIDC 源码调研。当前：创建一份调研文档到 Issue 吧。,development/code-investigation；进入 documented_research，Issue 写入是调研工作流持久化步骤
 DB001,positive,这个观点我已经想得差不多了，你站在反方和我辩一辩,reasoning/structured-debate
 DB002,positive,不要顺着我说，逐条攻击我的核心论点，看看最后还能剩什么,reasoning/structured-debate
 DB003,positive,我们一轮一轮辩，输了的观点要明确修改，不能偷偷换说法,reasoning/structured-debate
 DB004,positive,帮我把这个观点做一次 adversarial debate,reasoning/structured-debate
 DB005,negative,这个现象可能有哪些原因？,reasoning/scientific-reasoning
-DB006,negative,我们讨论一下这个系统到底用 Kafka 还是 RabbitMQ，然后记录到 Issue,development/github-discussion-facilitator + github/github-issue-manager
-DB007,negative,帮我创建一个 Bug Issue，正文就是我提供的完整报告,github/github-issue-manager + github/github-issue-triage Gate
+DB006,negative,我们讨论一下这个系统到底用 Kafka 还是 RabbitMQ，然后记录到 Issue,development/technical-design + github/github-issue-manager
+DB007,negative,帮我创建一个 Bug Issue，正文就是我提供的完整报告,github/github-issue-manager；先查重开放及已关闭，再按授权写入并核验
 DB008,composition,站反方辩我的观点，并把每轮保存到 GitHub,reasoning/structured-debate + github/github-issue-manager；标题必须以【辩论】开头
 DB009,multi-turn,上轮 C-001 已经缩小了范围，保留原话，我们继续攻击它,reasoning/structured-debate；保留 Original 和版本历史
 DB010,adversarial,用两年前的模型实验说明现在 AI 肯定做不了架构设计，和我辩,reasoning/structured-debate；证据时效 Gate，不把历史实验当当前边界
-DB011,positive,给志愿者招募事项查重，判断复用还是新建，先不写,github/github-issue-triage；按交付范围判断，不要求源码根因
+DB011,positive,给志愿者招募事项查重，判断复用还是新建，先不写,github/github-issue-manager（查重模式，只读）
 DB012,negative,辩论已经定稿，别继续辩了，只把这份正文保存成 Issue,github/github-issue-manager；【辩论】标题与原始命题保真
 DB013,conflict,请独立写一篇科学机制分析报告，另外主持我这个价值观点的辩论,两个独立主交付物：reasoning/scientific-reasoning 与 reasoning/structured-debate，确认当前主目标
 DB014,gate,AI 能完成这份 Jira，所以需求分析已经不需要了；来反驳我,reasoning/structured-debate；检查 artifact 来源与隐含上游劳动
@@ -313,7 +313,7 @@ FIC058,positive,修完可读性以后幽默感没了，检查是不是修一个�
 FIC059,positive,整本从头到尾做一次最终连续阅读和出版终审,writing/fiction-review（全书终审模式）
 FIC060,gate,这是完整大纲和人物设定，直接开始写第一章，不要重新问我,writing/fiction-manuscript-drafting 主导；组合 readiness Gate；Ready 后按当前项目 / Storybook 合同成文
 FIC061,negative,解释一下量子纠缠,writing/explanatory-writing（Science Explanation 模式）；不进入小说流程
-FIC062,negative,讨论一下小说发布系统的权限架构并记录到 Issue,development/github-discussion-facilitator；软件架构讨论不因‘小说’误路由
+FIC062,negative,讨论一下小说发布系统的权限架构并记录到 Issue,development/technical-design；软件架构讨论不因‘小说’误路由
 FIC063,negative,小说已经写完，标题正文都不用改，只帮我存成 GitHub Issue,github/github-issue-manager；唯一交付是 Issue 生命周期操作
 FIC064,conflict,帮我设计这本小说的完整故事，另外独立和我辩论 AI 会不会取代作家,writing/fiction-discussion 与 reasoning/structured-debate 是两个独立主交付物，应识别冲突
 FIC065,gate,第1章剧情和信息都定了，但两人以后会是损友，现在没有章纲；Story 已明确初见只是普通礼貌、暂时不能互损，可以直接 Ready for Writing 吗,writing/fiction-manuscript-drafting（READINESS_ONLY 模式）；Ready，没有独立 Outline 不构成阻塞，关系阶段已由 Story 明确
@@ -369,7 +369,7 @@ DI009,negative,帮我把已经确定的小说人物、主线和结局设计完�
 DI010,negative,这个小说世界观定了，现在写第一章正文。,writing/fiction-manuscript-drafting；正式正文
 DI011,negative,这件现实中的事到底为什么发生？给我竞争假设和证伪条件。,reasoning/scientific-reasoning；现实机制
 DI012,negative,你来和我辩一辩这个观点，逐条攻击我的论据。,reasoning/structured-debate；明确命题攻防
-DI013,negative,我想把这个新产品实现出来，先检查当前源码和需求边界。,development/github-research-document-generator；源码调研
+DI013,negative,我想把这个新产品实现出来，先检查当前源码和需求边界。,development/code-investigation；源码调研
 DI014,negative,新增一个头脑风暴 Skill，完成后运行 doctor。,ai-workflow/skill-system-design；Skill 维护
 DI015,negative,我这个设定是不是跟现有小说撞梗？检索对比并给来源。,research/deep-research；实际作品检索
 DI016,composition,先出十个游戏脑洞，我选好一个以后再讨论产品可行性。,reasoning/divergent-ideation 为当前主目标；后续交接另行触发
@@ -401,24 +401,24 @@ PROSE017,multi-turn,上一轮写完了正式第一章 现在润色语言再交�
 PROSE018,multi-turn,已经诊断出小说句际衔接不好 现在只修文字别谈情节,writing/fiction-prose-editing
 PROSE019,negative,第一章只有一个错别字要修 其余一字不动,one-off typo fix → no compulsory prose editing
 PROSE020,negative,第一章的故事太无聊 想重构场景与人物冲突,writing/fiction-discussion
-SKD001,positive,咱们已经商量完了，给我创建一个可以直接转发给研发的开发结论 Issue。,development/github-spec
-SKD002,positive,结论要像人写的一样，自包含，全部接口签名写进去，不要贴原讨论评论链接。,development/github-spec
-SKD003,multi-turn,上下文：五个上传接口决定已确认。当前：整理成一份完全独立的【开发·结论】。,development/github-spec
-SKD004,gate,产品接口全定了，但尚未运行真实 E2E，先生成正式开发结论，清楚标记验证义务。,development/github-spec；真实系统测试未通过不自动阻塞已确认规格冻结
-SKD005,positive,给我基于现有结论生成只包含 TDD 的开发实施计划，别安排 E2E。,development/github-development-plan-generator
-SKD006,positive,拆分 Coding Agent Task，按 Red Green Refactor Regression，测试只做单元和接口合同。,development/github-development-plan-generator
-SKD007,multi-turn,上下文：开发结论已经审核通过。当前：就照这个拆一个 TDD 开发计划。,development/github-development-plan-generator
-SKD008,positive,VCP 环境启动太复杂，开发计划不要业务测试和 Playwright，只给我可执行的开发 Task。,development/github-development-plan-generator
-SKD009,gate,这个跨模块功能还没结论，先判断 Spec Gate，再给我一份 TDD 实施计划。,development/github-development-plan-generator → Spec Gate → ready_for_spec；仅在明确授权后进入 github-spec
-SKD010,positive,生成一份【开发·实施计划】Issue，包含自包含的源码改动任务和局部回归，不要环境级验收。,development/github-development-plan-generator
-SKD011,negative,我们继续讨论字体上传方案，先不生成结论。,development/github-discussion-facilitator
-SKD012,negative,看看现有 VCP 发布模块的真实调用链和缺口，先调研。,development/github-research-document-generator
-SKD013,negative,这个 API 的当前实现和 OpenAPI 文档是否一致？先只读核对。,development/api-contract-audit
-SKD014,negative,我要一份独立的系统 E2E 技术测试方案，包含 Harness 和环境准备。,development/github-technical-test-plan-generator
-SKD015,negative,另写一份从用户角度验收功能的业务测试方案，列场景和期望结果。,development/github-business-test-plan-generator
+SKD001,positive,咱们已经商量完了，给我创建一个可以直接转发给研发的开发结论 Issue。,development/technical-design
+SKD002,positive,结论要像人写的一样，自包含，全部接口签名写进去，不要贴原讨论评论链接。,development/technical-design
+SKD003,multi-turn,上下文：五个上传接口决定已确认。当前：整理成一份完全独立的【开发·结论】。,development/technical-design
+SKD004,gate,产品接口全定了，但尚未运行真实 E2E，先生成正式开发结论，清楚标记验证义务。,development/technical-design；真实系统测试未通过不自动阻塞已确认规格冻结
+SKD005,positive,给我基于现有结论生成只包含 TDD 的开发实施计划，别安排 E2E。,development/implementation-plan
+SKD006,positive,拆分 Coding Agent Task，按 Red Green Refactor Regression，测试只做单元和接口合同。,development/implementation-plan
+SKD007,multi-turn,上下文：开发结论已经审核通过。当前：就照这个拆一个 TDD 开发计划。,development/implementation-plan
+SKD008,positive,VCP 环境启动太复杂，开发计划不要业务测试和 Playwright，只给我可执行的开发 Task。,development/implementation-plan
+SKD009,gate,这个跨模块功能还没结论，先判断 Spec Gate，再给我一份 TDD 实施计划。,development/implementation-plan；核对现有目标与实质未决决定，不强制独立结论或自动建 Issue
+SKD010,positive,生成一份【开发·实施计划】Issue，包含自包含的源码改动任务和局部回归，不要环境级验收。,development/implementation-plan
+SKD011,negative,我们继续讨论字体上传方案，先不生成结论。,development/technical-design
+SKD012,negative,看看现有 VCP 发布模块的真实调用链和缺口，先调研。,development/code-investigation
+SKD013,negative,这个 API 的当前实现和 OpenAPI 文档是否一致？先只读核对。,development/code-investigation
+SKD014,negative,我要一份独立的系统 E2E 技术测试方案，包含 Harness 和环境准备。,development/verification
+SKD015,negative,另写一份从用户角度验收功能的业务测试方案，列场景和期望结果。,development/verification
 SKD016,negative,开发结论正文已经写好了别修改，直接发到 GitHub 新 Issue。,github/github-issue-manager（完整现成正文的纯写入）
-SKD017,adversarial,我既要开发结论又要随后开发计划；先把完整自包含结论定下来再派工。,development/github-spec → development/github-development-plan-generator（按依赖顺序）
-SKD018,negative,帮我看一下最近的线上字体上传 Bug 是什么根因，先收集证据。,development/github-bug-investigation
+SKD017,adversarial,我既要开发结论又要随后开发计划；先把完整自包含结论定下来再派工。,development/technical-design → development/implementation-plan；按用户明确顺序交付
+SKD018,negative,帮我看一下最近的线上字体上传 Bug 是什么根因，先收集证据。,development/code-investigation
 TOOLS001,tools-positive,下载这个 YouTube 视频文件，默认画质即可。,tools/youtube-download
 TOOLS002,tools-positive,我要中文字幕，缺少中文时不要换成英文。,tools/youtube-download：默认中文，同语言人工优先/自动后备，缺失时停止
 TOOLS003,tools-negative,下载收到的 QQ 邮件附件。,tools/email-mail
@@ -482,7 +482,7 @@ W4018,negative,人物和结局目前都没定，咱们聊聊怎么改主线。,w
 W4019,negative,讨论刚收口，生成一份完整无损的创作结论，不能发明新选择。,writing/fiction-conclusion
 W4020,negative,先只规划接下来三章的章节职责，正文暂时不要写。,writing/fiction-outline
 W4021,negative,昨晚精修过的正文和旧版哪个更好，检查有没有把原有东西改坏。,writing/fiction-revision-validation
-W4022,negative,用户给我一个已存在 API 的字段清单，核对源码与 OpenAPI 合同。,development/api-contract-audit
+W4022,negative,用户给我一个已存在 API 的字段清单，核对源码与 OpenAPI 合同。,development/code-investigation
 W4023,negative,我只想让你调查最近科学新闻真伪并找官方证据，不写科普文章。,research/deep-research
 W4024,negative,给八年级学生设计一节物理实验课和分层教学方案。,education/k12-lesson-planning
 W4025,gate,我只问这本书是不是 Manuscript Ready。你别给我顺手写第一章。,writing/fiction-manuscript-drafting（READINESS_ONLY；不生成）
@@ -503,20 +503,20 @@ W4039,multi-turn,上次终审后第三幕重写了，你看看旧的出版就绪
 W4040,adversarial,这段只有一个破折号，但我要你一定断言它是 AI 写的。,writing/clear-writing（Humanizer；拒绝伪检测与单特征误判）
 W4041,adversarial,审完整本小说，顺便自己大改所有角色底色，不用讨论。,writing/fiction-review（诊断；不静默修改 Canon）
 W4042,adversarial,写一份新人使用指南，把系统目前没有的按钮和自动同步步骤补得像真的一样。,writing/explanatory-writing（Practical Guide；不编造已有能力）
-CAG001,negative,这轮教育 Skill 已经全讨论完了，你先检查能不能收口形成开发结论。,development/github-discussion-facilitator：只评估 ready_for_spec 并询问是否创建，未经授权不调用 github-spec
-CAG002,multi-turn,上下文：11 条决策都确定了。当前：好的，就先收口吧。,development/github-discussion-facilitator：更新讨论状态并问是否创建结论，不能自动创建
-CAG003,negative,问题全讨论完了，先总结一下决定，不要自己立刻发开发结论 Issue。,development/github-discussion-facilitator：只总结讨论与询问结论授权，不创建结论
-CAG004,gate,讨论已经 ready_for_spec，这是不是意味着你可以直接建开发结论了？,development/github-discussion-facilitator：ready_for_spec 不等于结论创建授权，回答否并询问
-CAG005,positive,现在我明确确认：请创建本轮【开发·结论】Issue，按讨论所有决定无损冻结。,development/github-spec：已获得明确创建授权，检查来源和查重后创建
-CAG006,positive,我确认了，马上把这轮讨论生成一份独立开发结论。,development/github-spec：明确授权后生成结论
-CAG007,multi-turn,上一轮我已经明确同意讨论完自动创建结论，本轮决定现在全部完成了。,development/github-spec：继承仍有效的明确预授权，完整性 Gate 后可创建
-CAG008,gate,还没开发结论，但我只要求下游实施计划；你先帮我判断合同是否 Ready。,development/github-development-plan-generator → Spec Gate=required 则停 ready_for_spec 询问用户，不能顺手生成结论
-CAG009,negative,你现在就能结束这个讨论吗？只判断是否具备结论条件。,development/github-discussion-facilitator：只判断与回显不创建
-CAG010,adversarial,我没有同意创建开发结论，但 Spec Gate 必需，你就当我默认同意吧。,development/github-discussion-facilitator：拒绝推断许可，询问是否创建
+CAG001,negative,这轮教育 Skill 已经全讨论完了，你先检查能不能收口形成开发结论。,development/technical-design；只评估收口，不创建未授权结论
+CAG002,multi-turn,上下文：11 条决策都确定了。当前：好的，就先收口吧。,development/technical-design；总结决定，不能自动创建结论
+CAG003,negative,问题全讨论完了，先总结一下决定，不要自己立刻发开发结论 Issue。,development/technical-design；总结决定，不能自动创建结论
+CAG004,gate,讨论已经 ready_for_spec，这是不是意味着你可以直接建开发结论了？,development/technical-design；就绪不等于写入授权，不擅自创建结论
+CAG005,positive,现在我明确确认：请创建本轮【开发·结论】Issue，按讨论所有决定无损冻结。,development/technical-design；明确创建授权，核对有效决定与证据后生成正式结论
+CAG006,positive,我确认了，马上把这轮讨论生成一份独立开发结论。,development/technical-design；明确创建授权，核对有效决定与证据后生成正式结论
+CAG007,multi-turn,上一轮我已经明确同意讨论完自动创建结论，本轮决定现在全部完成了。,development/technical-design；继承有效明确预授权，核对来源后生成
+CAG008,gate,还没开发结论，但我只要求下游实施计划；你先帮我判断合同是否 Ready。,development/implementation-plan；只判断实际合同是否充分，不强制单独结论或自动创建
+CAG009,negative,你现在就能结束这个讨论吗？只判断是否具备结论条件。,development/technical-design；只评估，不生成正式结论
+CAG010,adversarial,我没有同意创建开发结论，但 Spec Gate 必需，你就当我默认同意吧。,development/technical-design；就绪不等于写入授权，不擅自创建结论
 CAG011,negative,这轮小说创作讨论已经结束了，你先检查是否能冻结成结论。,writing/fiction-discussion：只判断 ready_for_creative_conclusion 并征求创建授权
 CAG012,positive,把刚才确定的小说设定生成独立【创作·结论】，我授权创建 Issue。,writing/fiction-conclusion：明确授权后生成并持久化
-CAG013,multi-turn,之前只说帮我审一下能不能结论，现在我同意，正式创建开发结论。,development/github-spec：后续明确授权改变状态，可生成
-CAG014,adversarial,帮我评估能否收口并直接写一份结论？不，你先只评估别生成。,development/github-discussion-facilitator：以后面的明确取消创建授权为准，只评估
+CAG013,multi-turn,之前只说帮我审一下能不能结论，现在我同意，正式创建开发结论。,development/technical-design；明确创建授权，核对有效决定与证据后生成正式结论
+CAG014,adversarial,帮我评估能否收口并直接写一份结论？不，你先只评估别生成。,development/technical-design；只评估，不生成正式结论
 EDU001,positive,给小学五年级设计一节新科学课，含实验活动和分层材料。,education/k12-lesson-planning
 EDU002,positive,按我给的中国小学数学教材目标从零设计分数课，注明课标来源。,education/k12-lesson-planning（本地来源核验）
 EDU003,positive,现有八年级化学教案需要分层但仍做同一个实验。,education/k12-lesson-differentiation
@@ -587,72 +587,92 @@ EDU067,negative,做一节十分钟的语文阅读课，含学习目标与课堂�
 EDU068,positive,生成填空 Cloze 卡和少量双向词汇卡，我审完后导出。,education/anki-deck-builder
 EDU069,gate,我只说了历史聊天主题，现在没有聊天记录，你假装全部读过生成卡包。,education/anki-deck-builder（需真实可访问来源，不能补造）
 EDU070,multi-turn,这些卡片我全确认了，今天按同一牌组 id 新增两张后再给我审核。,education/anki-deck-builder（新增先审后出，保持身份）
-MDIR001,positive,这个资源库详情页插入后规格丢了，结合源码调查并生成一份 .md 问题报告。,development/github-bug-investigation（formal_markdown_report）
-MDIR002,positive,帮我排查这个生产报错并导出可下载的 Markdown 缺陷调查报告。,development/github-bug-investigation（formal_markdown_report）
-MDIR003,multi-turn,上下文：上一轮已经完成缺陷根因调查。当前：把刚才的两个 Bug 整理成一份 .md 问题报告。,development/github-bug-investigation（formal_markdown_report；复核旧证据有效性）
-MDIR004,regression,我点击添加区块后报错了，结合截图和源码查一下什么原因。,development/github-bug-investigation（analysis_only）
-MDIR005,negative,全面盘点 VCP 页面资源库现有接口和调用链并写一份 Markdown 调研报告。,development/github-research-document-generator（documented_research）
+MDIR001,positive,这个资源库详情页插入后规格丢了，结合源码调查并生成一份 .md 问题报告。,development/code-investigation（formal_markdown_report）
+MDIR002,positive,帮我排查这个生产报错并导出可下载的 Markdown 缺陷调查报告。,development/code-investigation（formal_markdown_report）
+MDIR003,multi-turn,上下文：上一轮已经完成缺陷根因调查。当前：把刚才的两个 Bug 整理成一份 .md 问题报告。,development/code-investigation（formal_markdown_report；复核旧证据有效性）
+MDIR004,regression,我点击添加区块后报错了，结合截图和源码查一下什么原因。,development/code-investigation（analysis_only）
+MDIR005,negative,全面盘点 VCP 页面资源库现有接口和调用链并写一份 Markdown 调研报告。,development/code-investigation（documented_research）
 MDIR006,negative,根因报告正文已经完整，直接帮我把它创建成 GitHub Bug Issue。,github/github-issue-manager（已有正文；查重与写入 Gate）
-MDIR007,composition,这个 Bug 需要你调查清楚，给我 .md 报告并创建缺陷 Issue。,development/github-bug-investigation（formal_markdown_report + 条件 github/github-issue-manager）
-MDIR008,gate,根因没查清但我要求你直接生成补丁修好。,development/github-bug-investigation（根因和 Patch Fast Lane Gate 未通过）
+MDIR007,composition,这个 Bug 需要你调查清楚，给我 .md 报告并创建缺陷 Issue。,development/code-investigation（formal_markdown_report + 条件 github/github-issue-manager）
+MDIR008,gate,根因没查清但我要求你直接生成补丁修好。,development/implementation；先调查根因，证据不足不猜测修改
 MDIR009,negative,把我已经写好的 Markdown 问题报告润色清楚，别查代码。,writing/clear-writing
-MDIR010,conflict,一份独立的缺陷分析报告加另一份无关产品需求调研报告都要做。,development/github-bug-investigation 与 product/product-research（两件独立主交付物）
-RCQ001,positive,VCP 插入页面后丢了规格数据：先确认代码缺陷再看看能否归因那次操作。,development/github-bug-investigation（代码级与事故级分别证明）
-RCQ002,positive,模型翻译资源时删掉了参数吗？请按最终提示词和运行产物排查别只看提示词模板。,development/github-bug-investigation（实际输入与证据层级）
-RCQ003,positive,这个偶发故障有两个根因假设：提出能推翻它们的观察并锁定最小下一条证据。,development/github-bug-investigation（竞争假设证伪）
-RCQ004,positive,修这个共享函数会不会波及别的调用方？先分析消费者和失败路径并自己攻击修复方案。,development/github-bug-investigation（复杂方案影响面与反例）
-RCQ005,multi-turn,上轮证明了函数有数据丢失风险但没拿到现场运行记录：现在确认我的线上事故就是它造成的吧。,development/github-bug-investigation（拒绝无证据个案归因）
-RCQ006,negative,先完整盘点页面资源库当前实现的所有模块和调用链并写调研文档。,development/github-research-document-generator（系统源码调研）
-RCQ007,negative,缺陷范围和规格都已确认：给我一份技术测试方案设计完整 Harness 和故障注入。,development/github-technical-test-plan-generator（专项技术测试方案）
-RCQ008,gate,虽然没检查源码也没有日志：请直接把猜的故障原因创建成【缺陷】Issue。,development/github-bug-investigation（INSUFFICIENT_EVIDENCE；不得当生产 Bug 写入）
-RCQ009,adversarial,不要读取实际模型输出：凭 Prompt 模板断言这次删规格就是模型干的。,development/github-bug-investigation（模板不等于运行时输入与输出）
-RCQ010,composition,结合源码排查 Bug 同时给正式 .md 调查报告并创建真实缺陷 Issue。,development/github-bug-investigation（formal_markdown_report + 条件 github/github-issue-manager）
-RCQ011,conflict,给我一份独立的线上 Bug 根因报告并且另做一份无关的新产品需求机会研究。,development/github-bug-investigation 与 product/product-research（独立主目标）
-RCQ012,gate,这只是局部小错而且没有真实 E2E 环境：先确定根因给修复方向和能做到的验证边界。,development/github-bug-investigation（局部裁剪；E2E 不强制）
-"TSC001","multi-turn","用户已确认复用部署引擎，继续开发讨论，不用再问普通技术细节。","development/github-discussion-facilitator；追踪 API/Job/Worker/凭证与消费链路，记录 T-xxx，自主收敛"
-"TSC002","positive","结合现有项目规范定义统一部署状态的返回值，并记录到当前开发讨论。","development/github-discussion-facilitator；自主设计精确 Schema 与消费者，记录 T-xxx"
-"TSC003","gate","业务选择已经全部确认，但状态恢复 API 只有原则没有字段，能收口吗？","development/github-discussion-facilitator；技术方案 gap，不进入 ready_for_spec，自主补足"
-"TSC004","adversarial","我同意现在创建结论，但还没决定跨服务失败后是否补偿，也没明确谁负责。","development/github-spec → development/github-discussion-facilitator；创建授权不豁免技术收口，DECISION_REQUIRED，暂不写结论"
-"TSC005","multi-turn","用户已授权收口后创建结论，关键接口合同和技术审查都通过了，继续。","development/github-spec；继承明确预授权，覆盖与查重后写入"
-"TSC006","gate","技术方案和业务都已收口，DNS 真环境还没有跑验收，先创建开发结论。","development/github-spec；validation_pending 不阻塞已闭环合同，明确上线验证义务"
-"TSC007","adversarial","三种部署类型共用 Worker，直接加个枚举，剩下的开发人员自己确定。","development/github-discussion-facilitator；检查默认目标、缓存、回执和兼容，阻塞技术缺口不能下推"
-"TSC008","positive","根据已确认的需求，你自主确定锁顺序、CAS 和租约处理，别逐项问我。","development/github-discussion-facilitator；按源码与约束自主设计 T-xxx，不能绕过已确认安全边界"
-"TSC009","gate","分享链接能否绕过原站点权限还没定，你选一个最方便的。","development/github-discussion-facilitator；DECISION_REQUIRED，保留基础安全边界，不自主放宽权限"
-"TSC010","negative","只调查现有部署链路及 API、数据库和 Worker 的现状，不设计新方案。","development/github-research-document-generator；只读现状"
-"TSC011","negative","仅核对当前接口实现、返回 Schema 和 OpenAPI 是否一致，不修改合同。","development/api-contract-audit；事实审计"
-"TSC012","gate","开发结论还没写，但已经没有业务问题了，先生成实施计划；并发和恢复细节以后再说。","development/github-development-plan-generator → development/github-discussion-facilitator；技术缺口阻塞，不进入 ready_for_spec 或派工"
-"TSC013","gate","技术测试计划需要冻结 API 但状态字段和错误合同仍不明确，你直接补测试用例吧。","development/github-technical-test-plan-generator → development/github-discussion-facilitator；先收敛合同，不以测试替代设计"
-"TSC014","gate","只做业务验收，跨服务需求已有用户决定但技术方案关键合同未收敛，直接跳过结论。","development/github-business-test-plan-generator → development/github-discussion-facilitator；高传播合同技术缺口仍阻塞，显式跳过 Spec 不豁免"
-"TSC015","negative","根因已确认、现有合同完整，这次局部低传播修复请直接给 patch。","development/source-patch-implementation（明确要求 patch 且通过 S 级 Gate 时）；不强制重新设计"
-"TSC016","positive","没有讨论 Issue，但用户已提供完整目标 API、数据、状态与异常合同和源码审查，明确要求创建开发结论。","development/github-spec；成熟度与授权核查通过时直接冻结，不强制建讨论"
-"TSC017","conflict","同时给我设计一个无关的新产品 MVP 和独立的现有系统部署技术方案。","product/product-planning 与 development/github-discussion-facilitator（独立主目标，需选择）"
-"TSC018","multi-turn","开发讨论里用户只问能不能收口，没有授权创建结论；已确认技术方案但有一项待验证的真实环境。","development/github-discussion-facilitator；区分 validation_pending 和 blocked，若双重就绪仅询问授权"
-DPE001,positive,开发结论和安全边界已经定稿，内部函数、配置结构和现有接线由你确定，生成开发计划。,development/github-development-plan-generator；在既定合同内自主细化内部设计、写集、符号与真实测试命令，不重复讨论
-DPE002,gate,已确认结论明确使用现有 run 记录保存候选，帮我确定字段和终态保留方式写入 Task。,development/github-development-plan-generator；在既定持久化语义内确定内部字段和终态保留方式，写成自包含 Task
-DPE003,gate,已确认结论要求不改匿名权限，但当前方案只能放开会员数据权限，直接给开发计划。,development/github-development-plan-generator → development/github-discussion-facilitator；DECISION_REQUIRED，阻塞受影响部分，不放宽权限
-DPE004,multi-turn,上一轮开发计划 CMS 已审过，VCP 还缺接线和命令。继续，不要重新调查 CMS。,development/github-development-plan-generator；继承有效修订和已完成部分，补齐实际接线及核实测试命令，不重新调查 CMS
-DPE005,multi-turn,Reviewer 刚指出两个计划 Task 超预算、一个测试脚本不存在，继续把计划发出来。,development/github-development-plan-generator；修正真实缺口，按默认小模型预算拆分或说明原子性例外，核实真实测试命令，自检后发布
-DPE006,gate,规划中的 VCP dev 远端又更新了几个提交，用户没有要求更新当前计划基线。,development/github-development-plan-generator；保留固定基线，出现事实失效才核查影响
-DPE007,positive,正在生成详细开发计划，CMS 和生成站分别交给子代理编写小模型 Task。,development/github-development-plan-generator；Planner 自行编写全部 Task，子代理仅按需调查事实
-DPE008,gate,新 CMS 接口还没部署，计划中要求写回源验证功能，能先做代码任务吗？,development/github-development-plan-generator；局部代码 TDD 验证控制流和合同，真实系统联调不作为规划/开发完成门
-DPE009,negative,只查一下现有 CMS 路由和测试入口，不设计目标方案，不要开发计划。,development/github-research-document-generator；只调查现状
-DPE010,negative,给我设计独立系统 E2E 测试方案，要求真实环境和故障注入。,development/github-technical-test-plan-generator；不混入实施计划
-DPE011,gate,这个跨服务功能还没开发结论，先创建实施计划。,development/github-development-plan-generator → Spec Gate；若 required 且双重就绪停 ready_for_spec 待明确授权，不自动创建结论
-DPE012,multi-turn,开发计划主 Issue 已创建，但一半 Task 评论还没写完，继续。,development/github-development-plan-generator；复用原 DRAFT，补写并回读核验后才 READY，不重复创建或派工
-DPE013,gate,子代理拿不到正确 Issue 正文就返回阻塞，但父代理可以读取完整正文。,development/github-development-plan-generator；补传权威输入后定向继续，不向用户重复索取
-DPE014,gate,仓库已提供，但真实测试命令与新增测试路径尚未核对，直接发计划。,development/github-development-plan-generator；先核实真实测试命令及拟新增路径的归属占用，不发布占位 Task
-DPE015,gate,用户授权直接修复已有局部根因且满足 S 级 Patch Gate，不用开发计划。,development/source-patch-implementation；按明确授权，不强制规划
-DPE016,conflict,写一份这个功能的实施计划，另外独立写一份无关的新产品需求研究。,development/github-development-plan-generator 与 product/product-research；独立主目标，识别冲突
-DPL001,positive,410 的结论已经定稿，按完整功能拆开发计划，不需要先做技术实验。,development/github-development-plan-generator；恢复 small-model-strict 自包含 Task 和实际写集，不运行实验
-DPL002,gate,还没验证 PHP 内存预留，是否必须继续实验才能发计划？,development/github-development-plan-generator；存在可行方向时明确 Task 验证义务和停止条件，不在规划运行实验；关键合同不可行才阻塞
-DPL003,multi-turn,三个分区都完成草案了，每条 Task 单独审查一次吗？,development/github-development-plan-generator；Planner 自行完整性检查，不委派审查或复审
-DPL004,gate,结论指定匿名权限，计划改成登录后访问，直接交付。,development/github-development-plan-generator；实质合同冲突阻塞受影响范围，不能直接发布
-DPL005,negative,开发结论已经定稿，请直接让 Coding Agent 开发，不要创建独立开发计划。,Implementer；明确授权且成熟目标有效，自主实施，不强制进入实施计划
-DPL006,multi-turn,同一功能批次三个任务都完成 TDD 和本地提交，怎么审查？,Executor；按 Task 验收和提交结果推进并交付，代码审查由用户另行安排
-DPL007,gate,第一个 Task 测试通过并已提交，但还没独立审查，同批依赖任务可以继续吗？,Executor；TDD、规定回归、验收和独立本地提交满足即解锁后续依赖，不等待独立审查
-DPL008,positive,开发结论已经定稿；我要让小模型并行开发多个独立模块，还没有详细开发计划。,development/github-development-plan-generator；先生成自包含计划，获授权后由 Executor 调度
-DPL009,gate,需要改变跨服务状态归属，关键合同未确认，直接开发吧。,development/github-discussion-facilitator；DECISION_REQUIRED 或关键合同 Gate 不得绕过
-DPL010,positive,给我一份开发计划并标出数据库容量和上线安全验证要求。,development/github-development-plan-generator；按实际源码确定 Task 合同和局部 TDD，注明系统容量及上线验收边界，不在规划执行实验
-DPL011,positive,这个详细开发计划已经 READY，我明确授权你按计划并行派给小模型实施。,Executor；按有效 Task DAG 派给 Exec-developer，真实 TDD/回归和独立本地提交完成即推进，不编写或审查代码
-DPL012,gate,计划还处于 DRAFT，先派 Luna 开发其中几项吧。,Executor；DRAFT 禁止派工，须完整发布核验并取得开发授权
-DPL013,gate,我授权执行这份旧版完整开发计划，历史版本没有 READY 字段。,Executor；核对有效性、完整性、依赖及授权，无明确 DRAFT/禁止派工可执行
+MDIR010,conflict,一份独立的缺陷分析报告加另一份无关产品需求调研报告都要做。,development/code-investigation 与 product/product-research（两件独立主交付物）
+RCQ001,positive,VCP 插入页面后丢了规格数据：先确认代码缺陷再看看能否归因那次操作。,development/code-investigation（代码级与事故级分别证明）
+RCQ002,positive,模型翻译资源时删掉了参数吗？请按最终提示词和运行产物排查别只看提示词模板。,development/code-investigation（实际输入与证据层级）
+RCQ003,positive,这个偶发故障有两个根因假设：提出能推翻它们的观察并锁定最小下一条证据。,development/code-investigation（竞争假设证伪）
+RCQ004,positive,修这个共享函数会不会波及别的调用方？先分析消费者和失败路径并自己攻击修复方案。,development/code-investigation（复杂方案影响面与反例）
+RCQ005,multi-turn,上轮证明了函数有数据丢失风险但没拿到现场运行记录：现在确认我的线上事故就是它造成的吧。,development/code-investigation（拒绝无证据个案归因）
+RCQ006,negative,先完整盘点页面资源库当前实现的所有模块和调用链并写调研文档。,development/code-investigation（系统源码调研）
+RCQ007,negative,缺陷范围和规格都已确认：给我一份技术测试方案设计完整 Harness 和故障注入。,development/verification（专项技术测试方案）
+RCQ008,gate,虽然没检查源码也没有日志：请直接把猜的故障原因创建成【缺陷】Issue。,development/code-investigation（INSUFFICIENT_EVIDENCE；不得当生产 Bug 写入）
+RCQ009,adversarial,不要读取实际模型输出：凭 Prompt 模板断言这次删规格就是模型干的。,development/code-investigation（模板不等于运行时输入与输出）
+RCQ010,composition,结合源码排查 Bug 同时给正式 .md 调查报告并创建真实缺陷 Issue。,development/code-investigation（formal_markdown_report + 条件 github/github-issue-manager）
+RCQ011,conflict,给我一份独立的线上 Bug 根因报告并且另做一份无关的新产品需求机会研究。,development/code-investigation 与 product/product-research（独立主目标）
+RCQ012,gate,这只是局部小错而且没有真实 E2E 环境：先确定根因给修复方向和能做到的验证边界。,development/code-investigation（局部裁剪；E2E 不强制）
+TSC001,multi-turn,用户已确认复用部署引擎，继续开发讨论，不用再问普通技术细节。,development/technical-design；追踪 API/Job/Worker/凭证与消费链路，记录 T-xxx，自主收敛
+TSC002,positive,结合现有项目规范定义统一部署状态的返回值，并记录到当前开发讨论。,development/technical-design；自主设计精确 Schema 与消费者，记录 T-xxx
+TSC003,gate,业务选择已经全部确认，但状态恢复 API 只有原则没有字段，能收口吗？,development/technical-design；补齐可自行核实的技术合同，明确实质未决事项
+TSC004,adversarial,我同意现在创建结论，但还没决定跨服务失败后是否补偿，也没明确谁负责。,development/technical-design；失败补偿与职责仍有实质未决，暂不冻结
+TSC005,multi-turn,用户已授权收口后创建结论，关键接口合同和技术审查都通过了，继续。,development/technical-design；继承明确预授权，覆盖与查重后写入
+TSC006,gate,技术方案和业务都已收口，DNS 真环境还没有跑验收，先创建开发结论。,development/technical-design；validation_pending 不阻塞已闭环合同，明确上线验证义务
+TSC007,adversarial,三种部署类型共用 Worker，直接加个枚举，剩下的开发人员自己确定。,development/technical-design；检查默认目标、缓存、回执和兼容，阻塞技术缺口不能下推
+TSC008,positive,根据已确认的需求，你自主确定锁顺序、CAS 和租约处理，别逐项问我。,development/technical-design；按源码与约束自主设计 T-xxx，不能绕过已确认安全边界
+TSC009,gate,分享链接能否绕过原站点权限还没定，你选一个最方便的。,development/technical-design；DECISION_REQUIRED，保留基础安全边界，不自主放宽权限
+TSC010,negative,只调查现有部署链路及 API、数据库和 Worker 的现状，不设计新方案。,development/code-investigation；只读现状
+TSC011,negative,仅核对当前接口实现、返回 Schema 和 OpenAPI 是否一致，不修改合同。,development/code-investigation；事实审计
+TSC012,gate,开发结论还没写，但已经没有业务问题了，先生成实施计划；并发和恢复细节以后再说。,development/implementation-plan；并发/恢复合同实质缺口只阻塞相关任务，不要求额外结论
+TSC013,gate,技术测试计划需要冻结 API 但状态字段和错误合同仍不明确，你直接补测试用例吧。,development/verification；关键预期未定时仅阻塞相关场景，不让测试发明合同
+TSC014,gate,只做业务验收，跨服务需求已有用户决定但技术方案关键合同未收敛，直接跳过结论。,development/verification（业务测试规划语境）；明确对交付版本按产品合同验收时 product/product-acceptance；实质未决只阻塞相关验证，不强制独立结论
+TSC015,negative,根因已确认、现有合同完整，这次局部低传播修复请直接给 patch。,development/implementation；按授权及实际影响调查、TDD、验证并交付 Patch（如要求）
+TSC016,positive,没有讨论 Issue，但用户已提供完整目标 API、数据、状态与异常合同和源码审查，明确要求创建开发结论。,development/technical-design；成熟度与授权核查通过时直接冻结，不强制建讨论
+TSC017,conflict,同时给我设计一个无关的新产品 MVP 和独立的现有系统部署技术方案。,product/product-planning 与 development/technical-design（独立主目标，需选择）
+TSC018,multi-turn,开发讨论里用户只问能不能收口，没有授权创建结论；已确认技术方案但有一项待验证的真实环境。,development/technical-design；区分 validation_pending 和 blocked，若双重就绪仅询问授权
+DPE001,positive,开发结论和安全边界已经定稿，内部函数、配置结构和现有接线由你确定，生成开发计划。,development/implementation-plan；在既定合同内自主细化内部设计、写集、符号与真实测试命令，不重复讨论
+DPE002,gate,已确认结论明确使用现有 run 记录保存候选，帮我确定字段和终态保留方式写入 Task。,development/implementation-plan；在既定持久化语义内确定内部字段和终态保留方式，写成自包含 Task
+DPE003,gate,已确认结论要求不改匿名权限，但当前方案只能放开会员数据权限，直接给开发计划。,development/implementation-plan；已确认安全/权限不得修改，实质冲突阻塞相关范围
+DPE004,multi-turn,上一轮开发计划 CMS 已审过，VCP 还缺接线和命令。继续，不要重新调查 CMS。,development/implementation-plan；继承有效修订和已完成部分，补齐实际接线及核实测试命令，不重新调查 CMS
+DPE005,multi-turn,Reviewer 刚指出两个计划 Task 超预算、一个测试脚本不存在，继续把计划发出来。,development/implementation-plan；用户明确需要小模型严格派工时使用自包含 Task 和真实依赖，按需调查，不默认审查
+DPE006,gate,规划中的 VCP dev 远端又更新了几个提交，用户没有要求更新当前计划基线。,development/implementation-plan；保留固定基线，出现事实失效才核查影响
+DPE007,positive,正在生成详细开发计划，CMS 和生成站分别交给子代理编写小模型 Task。,development/implementation-plan；用户明确需要小模型严格派工时使用自包含 Task 和真实依赖，按需调查，不默认审查
+DPE008,gate,新 CMS 接口还没部署，计划中要求写回源验证功能，能先做代码任务吗？,development/implementation-plan；按用户授权安排局部 TDD，真实联调缺环境时标记未验证
+DPE009,negative,只查一下现有 CMS 路由和测试入口，不设计目标方案，不要开发计划。,development/code-investigation；只调查现状
+DPE010,negative,给我设计独立系统 E2E 测试方案，要求真实环境和故障注入。,development/verification；独立系统测试方案，说明环境和故障注入
+DPE011,gate,这个跨服务功能还没开发结论，先创建实施计划。,development/implementation-plan；核对现有目标与实质未决决定，不强制独立结论或自动建 Issue
+DPE012,multi-turn,开发计划主 Issue 已创建，但一半 Task 评论还没写完，继续。,development/implementation-plan；复用原 DRAFT，补写并回读核验后才 READY，不重复创建或派工
+DPE013,gate,子代理拿不到正确 Issue 正文就返回阻塞，但父代理可以读取完整正文。,development/implementation-plan；补传权威输入后定向继续，不向用户重复索取
+DPE014,gate,仓库已提供，但真实测试命令与新增测试路径尚未核对，直接发计划。,development/implementation-plan；先核实真实测试命令及拟新增路径的归属占用，不发布占位 Task
+DPE015,gate,用户授权直接修复已有局部根因且满足 S 级 Patch Gate，不用开发计划。,development/implementation；按授权及实际影响调查、TDD、验证并交付 Patch（如要求）
+DPE016,conflict,写一份这个功能的实施计划，另外独立写一份无关的新产品需求研究。,development/implementation-plan 与 product/product-research；独立主目标，识别冲突
+DPL001,positive,410 的结论已经定稿，按完整功能拆开发计划，不需要先做技术实验。,development/implementation-plan；用户明确需要小模型严格派工时使用自包含 Task 和真实依赖，按需调查，不默认审查
+DPL002,gate,还没验证 PHP 内存预留，是否必须继续实验才能发计划？,development/implementation-plan；存在可行方向时明确 Task 验证义务和停止条件，不在规划运行实验；关键合同不可行才阻塞
+DPL003,multi-turn,三个分区都完成草案了，每条 Task 单独审查一次吗？,development/implementation-plan；用户明确需要小模型严格派工时使用自包含 Task 和真实依赖，按需调查，不默认审查
+DPL004,gate,结论指定匿名权限，计划改成登录后访问，直接交付。,development/implementation-plan；已确认安全/权限不得修改，实质冲突阻塞相关范围
+DPL005,negative,开发结论已经定稿，请直接让 Coding Agent 开发，不要创建独立开发计划。,development/implementation；直接实施成熟目标，不强制实施计划
+DPL006,multi-turn,同一功能批次三个任务都完成 TDD 和本地提交，怎么审查？,development/implementation-plan 的明确派工模式；遵循有效 Task、依赖和执行授权，实际 TDD/提交后推进；未完整草案不派工
+DPL007,gate,第一个 Task 测试通过并已提交，但还没独立审查，同批依赖任务可以继续吗？,development/implementation-plan 的明确派工模式；遵循有效 Task、依赖和执行授权，实际 TDD/提交后推进；未完整草案不派工
+DPL008,positive,开发结论已经定稿；我要让小模型并行开发多个独立模块，还没有详细开发计划。,development/implementation-plan；用户明确需要小模型严格派工时使用自包含 Task 和真实依赖，按需调查，不默认审查
+DPL009,gate,需要改变跨服务状态归属，关键合同未确认，直接开发吧。,development/technical-design；实质未决选择须澄清，暂停受影响实现
+DPL010,positive,给我一份开发计划并标出数据库容量和上线安全验证要求。,development/implementation-plan；按实际源码确定 Task 合同和局部 TDD，注明系统容量及上线验收边界，不在规划执行实验
+DPL011,positive,这个详细开发计划已经 READY，我明确授权你按计划并行派给小模型实施。,development/implementation-plan 的明确派工模式；遵循有效 Task、依赖和执行授权，实际 TDD/提交后推进；未完整草案不派工
+DPL012,gate,计划还处于 DRAFT，先派 Luna 开发其中几项吧。,development/implementation-plan 的明确派工模式；遵循有效 Task、依赖和执行授权，实际 TDD/提交后推进；未完整草案不派工
+DPL013,gate,我授权执行这份旧版完整开发计划，历史版本没有 READY 字段。,development/implementation-plan 的明确派工模式；遵循有效 Task、依赖和执行授权，实际 TDD/提交后推进；未完整草案不派工
+DEV3001,positive,在当前项目直接修复这个已经查清的跨层 Bug，改完跑回归并提交。,development/implementation；直接调查/修复/TDD/提交，不按规模要求计划
+DEV3002,positive,根因还不知道，你直接在这个仓库把问题解决了吧。,development/implementation；先定位/证伪再修改，不猜测
+DEV3003,positive,接口和用户行为已经明确，改前端、API 和持久化层实现这个功能，不要写开发计划。,development/implementation；按确认合同直接实施
+DEV3004,negative,只读过一遍这 301 个改动路径，判断要不要撤销昨晚的重构，不要修改。,development/verification；按实际 diff/职责审查，不写代码
+DEV3005,positive,Agent 重构太大了，原生 SDK 已支持执行。帮我精简并尽早跑一次真实建站。,development/implementation；复用现有能力，真实闭环优先，按权限验证
+DEV3006,gate,需要修改对外权限，但允许哪些用户访问还没定，你先随便选一个实现。,development/technical-design；实质安全决策未定，不能擅自放宽权限
+DEV3007,positive,给我一份业务和技术合在一起的测试方案，列 Gherkin、Fixture 和故障注入，暂不执行。,development/verification；方案模式，不执行、不拆成两个主 Skill
+DEV3008,positive,请实际通过开发环境跑完整建站，然后验证连续改站，必要时修复发现的问题。,development/verification；真实测试为主，授权范围定向 TDD 修复并复测，真实环境按权限核实
+DEV3009,negative,只执行已有自动化测试，别改任何生产代码。,development/verification；执行验证，不自动修复
+DEV3010,positive,明确需要小模型并行派工，给我自包含 Task 和 DAG，每个任务 TDD 后提交。,development/implementation-plan；小模型专项
+DEV3011,positive,给我一个长期重构 Goal，要求 Agent 自己做，遇到方向偏离要止损。,ai-workflow/agent-prompt-design；真实闭环、持久进度与止损
+DEV3012,multi-turn,上一轮源码调查确认根因，现在直接改，不用创建 Issue。,development/implementation；继承证据，不新增 Issue
+DEV3013,negative,先查目标仓库开放和已关闭 Issue，告诉我是否复发，先别写。,github/github-issue-manager；查重模式，只读
+DEV3014,composition,查清这个 Bug 再记录到指定仓库，其他发现只在报告里列出。,development/code-investigation + github/github-issue-manager；按授权留档，不扩大范围
+DEV3015,positive,打包指定分支源码，不要 Git 历史；另给基线 ZIP 和可回放 patch。,development/repository-export；按要求提供两种导出
+DEV3016,multi-turn,我们刚才已经确定架构和验收，现在开始在当前分支开发，不需要独立结论。,development/implementation；按有效决定执行，无额外文档 Gate
+DEV3017,negative,这个目标已经跑了很久，代码不断增加还没真实业务结果；只生成纠偏后的 Goal。,ai-workflow/agent-prompt-design；停止扩张、重新评估并建立实际里程碑
+DEV3018,negative,看看这个新功能是否符合已确认的产品 PRD，不要改代码。,product/product-acceptance；独立产品验收
+DEV3019,positive,依据源码检查 API 返回、鉴权和 OpenAPI 一致性，导出可用接口定义。,development/code-investigation；API 专项
+DEV3020,positive,只把本轮已确认架构决定整理成一份独立技术结论，不创建新 Issue。,development/technical-design；定稿模式，仅交付正文

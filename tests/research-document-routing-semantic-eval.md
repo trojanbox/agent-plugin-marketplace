@@ -1,5 +1,8 @@
 # Research Document Routing Semantic Eval — 2026-09-10
 
+> 历史评估记录；其中 Development v2 / GitHub v1 的旧名称、路由和结果仅描述当时版本，不作为 v3 的当前合同或测试结果。
+
+
 本轮针对真实漏路由“上一轮已经完成源码调研，当前要求创建调研文档到 Issue”做最小修复。根因归类为 `TRIGGER_GAP`：`development` 顶层 Plugin description 对“调研文档 / 【开发·调研】Issue / 调研留档”的第一层召回不够显式；`github-research-document-generator` 已有 `documented_research`，本轮进一步收紧它与 `github-issue-manager` 的持久化边界。
 
 | ID | Bucket | Prompt / Context | Expected | Current decision | Result |

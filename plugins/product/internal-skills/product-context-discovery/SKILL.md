@@ -3,7 +3,7 @@ name: product-context-discovery
 description: "产品主 Skill 内部复用的事实与上下文调查：新老产品、源码必查、按影响面分级、来源/版本复核、项目隔离与证据缺口；不承担独立产品调研报告主路由，不自动持久化。"
 visibility: internal
 phase: context
-optional_uses: "research/deep-research,research/knowledge-synthesis,development/github-research-document-generator"
+optional_uses: "research/deep-research,research/knowledge-synthesis,development/code-investigation"
 ---
 
 # 产品事实调查（内部）
@@ -18,7 +18,7 @@ optional_uses: "research/deep-research,research/knowledge-synthesis,development/
 
 - 多来源外部证据是当前产品判断必需且宿主允许检索时，组合 `research/deep-research`；单一事实查证用现有工具即可，不启动全面研究。仅处理已给材料的任务不扩展检索。
 - 多份已有资料存在重复、矛盾或版本差异时，组合 `research/knowledge-synthesis`，保持 source-bounded。
-- 当前实现需跨模块追踪才能支撑产品结论时，组合 `development/github-research-document-generator` 的只读、`analysis_only` 调查，返回源码证据。用户的主目标若本来就是完整技术实现报告，直接交回该 Skill 主导。
+- 当前实现需跨模块追踪才能支撑产品结论时，组合 `development/code-investigation` 的只读、`analysis_only` 调查，返回源码证据。用户的主目标若本来就是完整技术实现报告，直接交回该 Skill 主导。
 - 依赖缺失时指出缺少的能力和受影响判断，不假装已调用、不安装额外工具、不扩大写权限。
 
 ## 工作流

@@ -45,7 +45,7 @@ visibility: internal
 - Runtime 维护、诊断或显式组合加载时，允许通过 `skill <category>/<skill>` 读取；
 - `internal` 不能用来隐藏两个真正的主工作流冲突；只有**没有独立用户主目标**的辅助能力才使用它。
 
-例如 `development/github-incidental-bug-capture` 只负责其它研发主任务途中发现已确认 Bug 后的查重与留痕，因此属于内部组合能力；调研仍由 `github-research-document-generator` 主导，讨论、规划、测试等也保持各自主 Skill。
+例如 `product/product-context-discovery` 只为产品任务补充事实，不是独立交付入口。
 
 ## 逻辑 Skill ID 与 Plugin Group Metadata
 
@@ -103,7 +103,7 @@ Skill Composition 只解决“一个主任务需要哪些辅助能力”。它�
 - `reasoning/scientific-reasoning` 在解释现实世界现象时，如果缺少外部证据，可按需加载 `research/deep-research`；Research 只负责找证据，Scientific Reasoning 保留假设、机制、预测、证伪与模型更新语义。
 - `reasoning/scientific-reasoning` 在存在可量化数据、需要检验某个预测时，可按需加载 `data/statistical-analysis`；统计结果用于更新假设，不把完整统计流程复制进 Reasoning。
 - `business/competitive-analysis` 在需要解释竞品增长、用户迁移或市场结果背后的多个竞争机制时，可按需加载 `reasoning/scientific-reasoning`；竞争格局和 Strategic Implications 仍由 Business Skill 决定。
-- `development/github-bug-investigation` 在存在多个实质性竞争根因、需要设计区分证据和证伪路径时，可按需加载 `reasoning/scientific-reasoning`；Bug 的源码证据、Issue、严重级别和修复验收仍由 Bug Skill 负责。
+- `development/code-investigation` 在存在多个实质性竞争根因、需要设计区分证据和证伪路径时，可按需加载 `reasoning/scientific-reasoning`；Bug 的源码证据、Issue、严重级别和修复验收仍由 Bug Skill 负责。
 
 ## Finance Composition 示例
 
@@ -119,18 +119,18 @@ Skill Composition 只解决“一个主任务需要哪些辅助能力”。它�
 - 产品内部调查按条件复用 Research 的外部检索/材料综合和 Development 的只读技术调查，保持当前产品主目标；专门技术实现报告仍归 Development，专门竞争战略仍归 Business。
 - 产品体验审查诊断实际流程，明确需要的辅助示意可组合 Design；完整新视觉稿/原型由 Design 主导，不能把两个独立交付物悄悄合并。
 - 产品验收依据已确认产品合同核对真实结果；业务测试方案定义业务场景，技术测试方案定义验证方法，缺证据不得报告验收通过。单张截图/源码存在不证明部署、持久化或整体流程。
-- 产品结论冻结业务规则；开发结论冻结工程合同。正式结论创建仍需用户明确授权，阶段就绪不替代授权；用户明确跳过独立结论并开发时保存有效决定/跳过记录，由下游研发执行其 Gate。
+- 产品结论冻结业务规则；开发结论冻结工程合同。正式结论创建仍需用户明确授权，阶段就绪不替代授权；研发直接消费有效决定和需求，不要求额外的独立技术结论。
 - 通用产品规范不绑定仓库/设备/工具，正式持久化按当前项目配置组合 GitHub Manager；查重、写后核对和失败恢复仍由通用 GitHub 能力负责。
 
 ## Development Composition 示例
 
-- `development/github-research-document-generator`、`development/github-discussion-facilitator`、`development/api-contract-audit`、`development/github-spec`、`development/github-development-plan-generator`、技术/业务测试方案生成与测试方案审计在读取当前源码/证据时，如果**旁路发现已经被证据确认的独立生产 Bug**，条件成立后必须组合 `development/github-incidental-bug-capture`。frontmatter 使用 `optional_uses` 只是为了避免在未发现 Bug 时无条件加载，并不表示确认 Bug 后可以静默跳过。原主 Skill 保留当前调研/讨论/规划/审计目标，Bug Capture 只负责查重、留痕和返回。
-- 如果用户这一轮的主要目标本来就是排查某个故障，直接以 `development/github-bug-investigation` 为主；不能用旁路捕获替代完整缺陷调查。
-- `development/github-business-test-plan-generator` 与 `development/github-technical-test-plan-generator` 是两个独立主目标：前者定义“业务应该验什么”，后者定义“技术上如何稳定证明”。不能用 Composition 把二者静默合并；用户明确只要其中一种时走对应 Skill。
-- 【开发·实施计划】、【开发·技术测试】、【开发·业务测试】进入最终生成前都必须消费同一套 Spec Gate：高传播合同需要当前有效【开发·结论】，低传播范围要记录 `spec_not_required` 与具体理由，仍未判断清楚时返回调研/讨论。测试路径不会因为名称里有“测试方案”就自动要求结论。
-- `development/source-patch-implementation` 是唯一受控的生产代码实施快车道：只有根因/目标已确认且通过共享 `S` 级 Patch Fast Lane Gate 时使用。用户说“直接 patch”不能绕过 Gate；根因未明先调查，高影响未决策先讨论/Spec，M/L 继续走实施计划与下游 Coding Agent。
-- Patch Fast Lane 可以随局部修复补必要的回归测试，但不承接测试体系设计、Harness 重构或完整真实环境测试执行；这些仍进入 Testing Skill / 下游 Test Agent。
-- 多轮续接时继承上一轮阶段：`根因 confirmed + S + fast-lane eligible → 那直接 patch` 直接进入 `source-patch-implementation`；`hypothesis / M / L / decision_required → 那直接 patch` 仍停留在对应上游 Gate。
+- 只读调查、Bug 根因、API 合同 → `development/code-investigation`；技术方案/正式技术结论 → `development/technical-design`。
+- 用户授权直接修复、开发、重构 → `development/implementation`，自行调查必要事实、复用现有能力、TDD、实际验证与提交。复杂度影响验证深度与里程碑；不要求独立 Spec 或实施计划，也不自动授权生产操作。
+- 代码/架构 Review、测试方案/审计、真实测试与联调 → `development/verification`；仅要求审查或测试方案时不改代码、不执行未授权测试；开发任务内可直接验证。
+- 明确需要独立开发计划或小模型派工 → `development/implementation-plan`；只需要自主 Agent Goal → `ai-workflow/agent-prompt-design`。二者可按明确要求顺序交付。
+- 开发、调查、审查等任务需要在授权范围留档时，组合 `github/github-issue-manager` 的查重/写入能力；独立缺陷记录不自动扩大实现范围。
+- 真正未决的重要产品、权限、数据所有权或外部合同变更需澄清；一般技术细节自主解决。无需为从调查到实现的自然续接重新建阶段文档。
+
 ## Data Composition 示例
 
 - `data/data-exploration` 首次理解数据时，如果用户同时要求画关键分布/缺失/异常概览，按需组合 `data/data-visualization`；探索保留 grain、profiling、质量和洞察语义。
@@ -167,11 +167,10 @@ Skill Composition 只解决“一个主任务需要哪些辅助能力”。它�
 - 创建 tokens/components/UI Kit/Design System → `design/design-system-authoring`；使用已有 Design System 设计普通页面 → `design/visual-artifact-design`。
 - baoyu-design 的 `built-in-skills/` 是 Design Skill 内部方法模块，不注册成 Runtime 顶层 Skill，避免与 Research/Data/Writing 重复主路由。
 
-## GitHub Issue Gate 示例
+## GitHub Issue 示例
 
-- 用户只问“有没有重复、这个是不是复发、应该重开还是新建” → `github/github-issue-triage` 为主。
-- 上游内容已经明确、用户当前只要求“创建/重开 Issue” → `github/github-issue-manager` 为主，并把 Triage 作为写前 Gate；Gate 未完成不构成两个主 Skill 冲突。
-- 如果 Issue 写入只是 Bug 调查、讨论、结论、计划或测试方案等领域主任务的持久化副作用，领域 Skill 保留主路由，Manager 不把“会写 GitHub”提升成第二个主任务。
+- 查重、复发判断、创建/更新/关闭等均由 `github/github-issue-manager`；只查重不写，创建执行类 Issue 先查重开放/已关闭，实际写入后核验。
+- 领域任务需要留档时按授权组合 Issue Manager，不抢主任务。离线批量交接用 `github/github-issue-handoff-sync`。
 
 ## Debate / GitHub Composition
 

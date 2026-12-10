@@ -1,5 +1,8 @@
 # Linux Ops 语义路由回归（2026-10-30）
 
+> 历史评估记录；其中 Development v2 / GitHub v1 的旧名称、路由和结果仅描述当时版本，不作为 v3 的当前合同或测试结果。
+
+
 ## 证据与方法
 
 当前源码和 Runtime 中以 `tools/linux-ops` **替换未提交、未经采用的 environment-preparation 原型**。用户已明确要独立 `.env` + 同级 `bin/`、脚本生成与复用、前缀注入、项目配置优先、完整 Shell 与原始输出；旧 profile/三个固定 DB 探针不再是目标。

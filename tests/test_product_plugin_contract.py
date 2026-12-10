@@ -251,7 +251,7 @@ class ProductQualityContractTests(unittest.TestCase):
     def test_persistence_uses_real_capabilities_and_explicit_repo(self):
         s = text('shared/references/delivery-and-handoff.md')
         for item in ('目标仓库', '授权', '写后', 'Markdown',
-                     'spec_skipped_by_user', '缺失', 'development'):
+                     '直接交接研发', '缺失', 'development'):
             self.assertIn(item, s)
         self.assertNotIn('trojanbox/project-documents', s)
 

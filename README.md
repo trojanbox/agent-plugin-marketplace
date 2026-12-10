@@ -111,9 +111,9 @@ claude plugin install tools@agent-plugin-marketplace
 
 6 个公开入口覆盖产品规划、产品调研、产品讨论、产品结论、体验审查与产品验收；内部共享事实调查按影响面核对相关源码、证据和项目版本。六项按任务独立使用，产品语义与研发实现/测试方案分开，缺少真实结果不报验收通过。详见 [`plugins/product/README.md`](plugins/product/README.md)。
 
-### Development
+### Development v3
 
-12 个公开 Skill 覆盖研发 Issue 文档、讨论、结论与交接规格、实施计划与 TDD 任务、业务测试与系统/E2E 测试设计、独立 Bug 根因调查及用户明确要求的可下载 Markdown 问题报告，以及 S 级局部源码 Patch Fast Lane；另有 1 个 internal Skill（`github-incidental-bug-capture`）只由自用 Runtime 发现。普通 Bug 调查默认在对话中回答，不自动生成文件或 Issue；只有 S 级 Patch 可直接实施源码修改，M/L 开发由下游 Coding Agent 执行；现成 Issue 的纯 GitHub 写操作走 `github` Plugin。
+6 个公开能力：`code-investigation`、`technical-design`、`implementation`、`verification`、`implementation-plan`、`repository-export`。日常调查、设计、直接开发和验证按用户目标选择；成熟需求不强制阶段文档或限制修改规模。TDD、真实业务闭环、复用与范围控制、权限和证据要求保留；小模型派工与仓库导出按需使用。旧入口不保留别名；Issue 操作归 github Plugin。
 
 ### Writing
 
@@ -134,7 +134,7 @@ claude plugin install tools@agent-plugin-marketplace
 
 ### GitHub 与 Reasoning 边界
 
-`github` 提供 Issue 管理、查重与交接同步；三个 Skill 的 canonical ID 统一为 `github/github-issue-manager`、`github/github-issue-triage`、`github/github-issue-handoff-sync`，不保留旧 Development 实现。跨 Plugin 资源按已安装 Skill 路径定位。
+`github` 提供 Issue 管理、查重与交接同步；两个 Skill 的 canonical ID 为 `github/github-issue-manager`（含查重）与 `github/github-issue-handoff-sync`。跨 Plugin 资源按已安装 Skill 路径定位。
 
 `reasoning/divergent-ideation` 负责跨领域创意发散；`scientific-reasoning` 负责事实、竞争假设、因果机制与预测；`first-principles` 负责从基本事实和约束重新构建方案；`systems-thinking` 负责反馈回路、反身性和动态演化；`structured-debate` 负责观点攻防与命题版本。选定小说后进入 Writing 的创作讨论；仅在要求 GitHub 留档时组合 github Plugin，辩论 Issue 必须使用 `【辩论】` 前缀。研发源码、决策、测试与 Patch 规则仍由 Development 持有。
 
@@ -150,7 +150,7 @@ claude plugin install tools@agent-plugin-marketplace
 node skill-runtime.js list
 node skill-runtime.js list development
 node skill-runtime.js catalog
-node skill-runtime.js skill development/github-bug-investigation
+node skill-runtime.js skill development/code-investigation
 node skill-runtime.js doctor
 ```
 

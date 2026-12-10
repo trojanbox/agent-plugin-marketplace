@@ -1,5 +1,8 @@
 # Structured Debate / GitHub Extraction 语义回归
 
+> 历史评估记录；其中 Development v2 / GitHub v1 的旧名称、路由和结果仅描述当时版本，不作为 v3 的当前合同或测试结果。
+
+
 2026-09-16；基线 `c5043a5`。当前模型在加载本轮 Skill、Plugin description 和 Composition 规则后逐条人工判定 33 个样本（19 个历史样本、14 个新样本）。这是单次规则语义一致性检查，不是 Runtime 自动分类器测试、独立模型评估或准确率统计。自动测试另验证 discovery、引用、安装隔离和 CLI 行为。
 
 变更前缺口：明确攻防目标没有独立 Skill（TRIGGER_GAP）；通用 GitHub 持久化位于 Development 且读取研发公共 Gate（COMPOSITION_GAP）。变更后，辩论与机制分析、研发决策和纯 Issue 写入各有明确所有权。

@@ -1,7 +1,7 @@
 {
   "name": "github",
-  "version": "1.0.0",
-  "description": "用于跨领域的 GitHub Issue 生命周期管理、查重与复发判断、离线交接同步和远端写入恢复。内容、证据与领域决定由调用方负责；不承担源码调查、研发审批或辩论方法。",
+  "version": "2.0.0",
+  "description": "GitHub Issue 生命周期管理（内置查重/复发判断）、离线交接同步和远端写入恢复；内容及领域决定由当前任务负责。",
   "author": {
     "name": "trojanbox",
     "url": "https://github.com/trojanbox"
@@ -10,8 +10,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Github",
-    "shortDescription": "用于跨领域的 GitHub Issue 生命周期管理、查重与复发判断、离线交接同步和远端写入恢复。内容、证据与领域决定由调用方负责；不承担源码调查、研发审批或辩论方法。",
-    "longDescription": "用于跨领域的 GitHub Issue 生命周期管理、查重与复发判断、离线交接同步和远端写入恢复。内容、证据与领域决定由调用方负责；不承担源码调查、研发审批或辩论方法。",
+    "shortDescription": "GitHub Issue 生命周期管理（内置查重/复发判断）、离线交接同步和远端写入恢复；内容及领域决定由当前任务负责。",
+    "longDescription": "GitHub Issue 生命周期管理（内置查重/复发判断）、离线交接同步和远端写入恢复；内容及领域决定由当前任务负责。",
     "developerName": "trojanbox",
     "category": "Productivity",
     "capabilities": [

@@ -1,5 +1,8 @@
 # Bug Investigation · 正式 Markdown 报告路由语义回归（2026-10-30）
 
+> 历史评估记录；其中 Development v2 / GitHub v1 的旧名称、路由和结果仅描述当时版本，不作为 v3 的当前合同或测试结果。
+
+
 ## 变更与方法
 
 - 修改类型：`WORKFLOW_GAP + DELIVERY_GAP + TRIGGER_GAP`。既有 `development/github-bug-investigation` 的调查目标不变，新增用户明确要求的 `formal_markdown_report`，主内容按需加载 `references/markdown-investigation-report.md`。

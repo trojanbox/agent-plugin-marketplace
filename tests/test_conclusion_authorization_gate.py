@@ -16,23 +16,14 @@ def read(p):
 
 
 class ConclusionAuthorizationGateTests(unittest.TestCase):
-    def test_development_gate_requires_separate_permission(self):
-        discussion = read(DEV / "skills/github-discussion-facilitator/SKILL.md")
-        closure = read(DEV / "skills/github-discussion-facilitator/references/closure-and-spec-gate.md")
-        spec = read(DEV / "skills/github-spec/SKILL.md")
-        issue = read(DEV / "skills/github-spec/references/delivery-and-issue.md")
-        policy = read(DEV / "shared/github-core/references/collaboration-policy.md")
-        self.assertIn("明确询问用户是否创建独立【开发·结论】", discussion)
-        self.assertIn("未经用户明确同意", discussion)
-        self.assertIn("ready_for_spec", closure)
-        self.assertIn("不构成", closure)
-        self.assertIn("不能把问题本身当“同意创建”", closure)
-        self.assertIn("spec_creation_not_authorized", closure)
-        self.assertIn("明确创建授权 Gate", spec)
-        self.assertIn("开始写入", spec) if "开始写入" in spec else self.assertIn("写入结论 Issue", spec)
-        self.assertIn("均不是创建【开发·结论】的授权", policy)
-        self.assertIn("此处所有“创建/更新【开发·结论】”操作都必须先通过", issue)
-        self.assertIn("只有通过用户明确授权 Gate", closure)
+    def test_development_formal_conclusion_requires_authorization(self):
+        design=read(DEV/"skills/technical-design/SKILL.md")
+        reference=read(DEV/"skills/technical-design/references/design-and-decisions.md")
+        self.assertIn("仅问能否收口",design)
+        self.assertIn("不自动生成正式结论或创建 Issue",design)
+        self.assertIn("正式结论仅在明确授权后生成",design)
+        self.assertIn("不创建未经授权的正式结论",reference)
+        self.assertIn("不要求独立 Spec",design)
 
     def test_creative_discussion_is_also_non_automatic(self):
         discussion = read(WRITING / "skills/fiction-discussion/SKILL.md")

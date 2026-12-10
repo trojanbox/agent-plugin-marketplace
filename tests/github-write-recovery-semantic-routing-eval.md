@@ -1,5 +1,8 @@
 # GitHub Remote Write Recovery Semantic Routing Eval
 
+> 历史评估记录；其中 Development v2 / GitHub v1 的旧名称、路由和结果仅描述当时版本，不作为 v3 的当前合同或测试结果。
+
+
 本轮验证 `github-remote-write-recovery` Gate 只改变 GitHub 远端写失败后的恢复/降级行为，不改变主 Skill 所有权。
 
 | ID | Bucket | Prompt / Context | Expected | Current decision | Result |

@@ -57,7 +57,7 @@ class RuntimeContractTests(unittest.TestCase):
         self.assertEqual(catalog["publicSkillCount"], doctor["publicSkillCount"])
         self.assertEqual(len(catalog["skills"]), doctor["publicSkillCount"])
         self.assertEqual(catalog["internalSkillCount"], doctor["internalSkillCount"])
-        self.assertEqual(development["internalSkillCount"], 1)
+        self.assertEqual(development["internalSkillCount"], 0)
         development_plugin = next(
             item for item in listing["plugins"] if item["name"] == "development"
         )
@@ -88,10 +88,10 @@ class RuntimeContractTests(unittest.TestCase):
         listing = runtime_json("list")
         self.assertEqual(listing["architecture"], "marketplace-plugin-skill")
         self.assertEqual(listing["pluginCount"], len(listing["plugins"]))
-        direct = runtime_json("skill", "development/github-bug-investigation")
+        direct = runtime_json("skill", "development/code-investigation")
         self.assertEqual(direct["skill"]["plugin"], "development")
         self.assertTrue(direct["skill"]["path"].endswith(
-            "plugins/development/skills/github-bug-investigation/SKILL.md"
+            "plugins/development/skills/code-investigation/SKILL.md"
         ))
 
     def test_list_output_omits_redundant_aliases_and_derived_counts(self) -> None:
@@ -122,7 +122,7 @@ class RuntimeContractTests(unittest.TestCase):
             sum(len(group["skills"]) for group in plugin["groups"])
             + len(plugin["ungroupedSkills"]),
         )
-        self.assertEqual(plugin["internalSkillCount"], 1)
+        self.assertEqual(plugin["internalSkillCount"], 0)
 
     def test_catalog_and_skill_outputs_omit_duplicated_metadata(self) -> None:
         catalog = runtime_json("catalog")
@@ -136,7 +136,7 @@ class RuntimeContractTests(unittest.TestCase):
             self.assertEqual(separator, "/")
             self.assertTrue(plugin_name and skill_name)
 
-        direct = runtime_json("skill", "development/github-bug-investigation")["skill"]
+        direct = runtime_json("skill", "development/code-investigation")["skill"]
         self.assertNotIn("category", direct)
         self.assertEqual(direct["plugin"], "development")
 
@@ -156,21 +156,21 @@ class RuntimeContractTests(unittest.TestCase):
         self.assertTrue(listing.startswith(f"# Plugin List · {expected_plugins} plugins"))
         for name in ("ai-workflow", "development", "writing"):
             self.assertIn(f"**{name}**", listing)
-        self.assertIn("v2.0.4", listing)
+        self.assertIn("v3.0.0", listing)
         self.assertIn("Development", listing)
 
         plugin = raw("list", "development")
-        self.assertTrue(plugin.startswith("# development · v2.0.4"))
-        self.assertIn("12 public skills", plugin)
-        self.assertIn("1 internal", plugin)
-        self.assertIn("## testing", plugin)
+        self.assertTrue(plugin.startswith("# development · v3.0.0"))
+        self.assertIn("6 public skills", plugin)
+        self.assertNotIn("1 internal", plugin)
+        self.assertIn("## specialized", plugin)
         self.assertIn("用于软件研发", plugin)
 
         catalog = raw("catalog")
         expected_public = runtime_json("catalog")["publicSkillCount"]
         self.assertTrue(catalog.startswith(f"# Catalog · {expected_plugins} plugins · {expected_public} public skills"))
         self.assertIn("## development", catalog)
-        self.assertIn("`development/github-bug-investigation`", catalog)
+        self.assertIn("`development/code-investigation`", catalog)
 
         json_listing = json.loads(raw("list", "--json"))
         self.assertEqual(json_listing["pluginCount"], len(json_listing["plugins"]))
@@ -316,7 +316,7 @@ class RuntimeContractTests(unittest.TestCase):
                     "node",
                     str(relocated / "skill-runtime.js"),
                     "skill",
-                    "development/github-bug-investigation",
+                    "development/code-investigation",
                 ],
                 cwd=Path(td),
                 check=True,
@@ -538,12 +538,10 @@ class HostManifestContractTests(unittest.TestCase):
             self.assertTrue(codex["interface"]["defaultPrompt"])
 
     def test_internal_skills_are_physically_excluded_from_host_discovery(self) -> None:
-        internal_root = PLUGINS / "development/internal-skills"
-        internal = internal_root / "github-incidental-bug-capture/SKILL.md"
+        internal = PLUGINS / "product/internal-skills/product-context-discovery/SKILL.md"
         self.assertTrue(internal.is_file())
-        self.assertFalse(
-            (PLUGINS / "development/skills/github-incidental-bug-capture").exists()
-        )
+        self.assertFalse((PLUGINS / "product/skills/product-context-discovery").exists())
+        self.assertFalse((PLUGINS / "development/internal-skills").exists())
         for path in [
             ROOT / ".claude-plugin/marketplace.json",
             ROOT / ".agents/plugins/marketplace.json",
@@ -555,157 +553,15 @@ class HostManifestContractTests(unittest.TestCase):
 
 
 class DevelopmentWorkflowContractTests(unittest.TestCase):
-    def test_unified_issue_title_vocabulary_has_no_legacy_aliases(self) -> None:
-        documents = [ROOT / "AI_USAGE.md", ROOT / "SKILL_COMPOSITION.md"]
-        documents.extend(sorted((PLUGINS / "development").rglob("*.md")))
-        corpus = "\n".join(path.read_text(encoding="utf-8") for path in documents)
-
-        legacy_prefixes = [
-            "【调研文档】",
-            "【规格】",
-            "【开发计划】",
-            "【测试计划】",
-            "【BUG】",
-        ]
-        for prefix in legacy_prefixes:
-            self.assertNotIn(prefix, corpus)
-
-        removed_skill_ids = [
-            "github-patch-review",
-            "github-tdd-implementation",
-            "github-system-e2e-test-plan-generator",
-        ]
-        for skill_id in removed_skill_ids:
-            self.assertNotIn(skill_id, corpus)
-
-        policy = (
-            PLUGINS
-            / "development/shared/github-core/references/collaboration-policy.md"
-        ).read_text(encoding="utf-8")
-        for prefix in (
-            "【开发·讨论】",
-            "【开发·调研】",
-            "【开发·结论】",
-            "【开发·实施计划】",
-            "【开发·技术测试】",
-            "【开发·业务测试】",
-            "【缺陷】P0|P1|P2|P3",
-        ):
+    def test_project_issue_titles_remain_optional_and_current(self) -> None:
+        policy = (PLUGINS / "development/shared/references/engineering-principles.md").read_text()
+        for prefix in ("【开发·讨论】","【开发·调研】","【开发·结论】","【开发·实施计划】","【开发·技术测试】","【开发·业务测试】","【缺陷】"):
             self.assertIn(prefix, policy)
+        self.assertIn("标题按项目约定", policy)
+        self.assertIn("仅在需要对应产物时使用", policy)
 
-    def test_incidental_bug_capture_is_the_only_development_internal_skill(self) -> None:
-        doctor = runtime_json("doctor")
-        internal = [
-            skill
-            for skill in doctor["skills"]
-            if skill.get("visibility") == "internal"
-            and skill.get("plugin") == "development"
-        ]
-        self.assertEqual(len(internal), 1)
-        self.assertEqual(internal[0]["name"], "github-incidental-bug-capture")
-        self.assertEqual(
-            internal[0]["uses"],
-            ["github/github-issue-triage", "github/github-issue-manager"],
-        )
-        self.assertEqual(internal[0]["rootKind"], "internal")
-        self.assertIn(
-            "plugins/development/internal-skills/github-incidental-bug-capture/SKILL.md",
-            internal[0]["path"].replace("\\", "/"),
-        )
-        self.assertFalse(
-            (PLUGINS / "development/skills/github-incidental-bug-capture").exists()
-        )
 
-        expected_consumers = {
-            "api-contract-audit",
-            "github-development-plan-generator",
-            "github-discussion-facilitator",
-            "github-research-document-generator",
-            "github-spec",
-            "github-business-test-plan-generator",
-            "github-technical-test-plan-generator",
-            "github-test-plan-audit",
-        }
-        actual_consumers = {
-            skill["name"]
-            for skill in doctor["skills"]
-            if "development/github-incidental-bug-capture"
-            in skill.get("optionalUses", [])
-        }
-        self.assertEqual(actual_consumers, expected_consumers)
 
-    def test_source_patch_fast_lane_is_bounded_to_s_level(self) -> None:
-        doctor = runtime_json("doctor")
-        by_name = {skill["name"]: skill for skill in doctor["skills"]}
-        patch = by_name["source-patch-implementation"]
-        self.assertEqual(patch["phase"], "implementation")
-
-        skill = (
-            PLUGINS
-            / "development/skills/source-patch-implementation/SKILL.md"
-        ).read_text(encoding="utf-8")
-        policy = (
-            PLUGINS
-            / "development/shared/github-core/references/collaboration-policy.md"
-        ).read_text(encoding="utf-8")
-        category = (PLUGINS / "development/plugin.json").read_text(encoding="utf-8")
-        bug = (
-            PLUGINS / "development/skills/github-bug-investigation/SKILL.md"
-        ).read_text(encoding="utf-8")
-
-        self.assertIn("Patch Fast Lane Gate", skill)
-        self.assertIn("用户说“直接 patch”只表达期望交付物", skill)
-        self.assertIn("patch_fast_lane_eligible", policy)
-        self.assertIn("用户点名“直接 patch”不豁免 Gate", policy)
-        for blocked in ("数据模型", "外部 API", "复杂状态机", "DECISION_REQUIRED"):
-            self.assertIn(blocked, policy)
-        self.assertIn("S 级局部源码 Patch", category)
-        self.assertIn("默认**不自动创建 GitHub Issue**", bug)
-        self.assertIn("S/M/L", bug)
-
-    def test_spec_gate_covers_all_downstream_plan_types(self) -> None:
-        policy = (
-            PLUGINS
-            / "development/shared/github-core/references/collaboration-policy.md"
-        ).read_text(encoding="utf-8")
-        quality = (
-            PLUGINS
-            / "development/shared/testing-core/test-plan-quality-contract.md"
-        ).read_text(encoding="utf-8")
-        discussion = (
-            PLUGINS
-            / "development/skills/github-discussion-facilitator/SKILL.md"
-        ).read_text(encoding="utf-8")
-        spec = (
-            PLUGINS / "development/skills/github-spec/SKILL.md"
-        ).read_text(encoding="utf-8")
-        business = (
-            PLUGINS
-            / "development/skills/github-business-test-plan-generator/SKILL.md"
-        ).read_text(encoding="utf-8")
-        technical = (
-            PLUGINS
-            / "development/skills/github-technical-test-plan-generator/SKILL.md"
-        ).read_text(encoding="utf-8")
-        audit = (
-            PLUGINS / "development/skills/github-test-plan-audit/SKILL.md"
-        ).read_text(encoding="utf-8")
-
-        closure = (
-            PLUGINS
-            / "development/skills/github-discussion-facilitator/references/closure-and-spec-gate.md"
-        ).read_text(encoding="utf-8")
-
-        for document in (policy, discussion, spec, closure):
-            for title in ("实施计划", "技术测试方案", "业务测试方案"):
-                self.assertIn(title, document)
-
-        self.assertIn("对所有下游计划执行 Spec Gate", discussion)
-        self.assertNotIn("仅当下一阶段是开发计划时", closure)
-        self.assertIn("Spec Gate 与合同权威状态", quality)
-        self.assertIn("Spec Gate 与权威输入（强制）", business)
-        self.assertIn("Spec Gate 与权威输入（强制）", technical)
-        self.assertIn("Spec Gate / 权威来源审计", audit)
 
 
     def test_data_common_workflows_have_explicit_composition_ownership(self) -> None:
@@ -807,51 +663,27 @@ class DevelopmentWorkflowContractTests(unittest.TestCase):
         self.assertFalse((PLUGINS / "writing/shared/horror").exists())
 
     def test_github_remote_write_recovery_precedes_handoff(self) -> None:
-        recovery = (
-            PLUGINS
-            / "github/shared/references/github-remote-write-recovery.md"
-        ).read_text(encoding="utf-8")
-        handoff = (
-            PLUGINS
-            / "github/shared/references/handoff-protocol.md"
-        ).read_text(encoding="utf-8")
-        manager = (
-            PLUGINS / "github/skills/github-issue-manager/SKILL.md"
-        ).read_text(encoding="utf-8")
-        discussion = (
-            PLUGINS
-            / "development/skills/github-discussion-facilitator/SKILL.md"
-        ).read_text(encoding="utf-8")
-
-        self.assertIn("$HOME/.local/bin/gh", recovery)
-        self.assertIn("--body-file", recovery)
-        self.assertIn("不能单独判定为 GitHub 不可写", recovery)
-        self.assertIn("最多两次", recovery)
-        self.assertIn("用户明确要求不要生成 handoff", recovery)
+        recovery = (PLUGINS / "github/shared/references/github-remote-write-recovery.md").read_text()
+        handoff = (PLUGINS / "github/shared/references/handoff-protocol.md").read_text()
+        manager = (PLUGINS / "github/skills/github-issue-manager/SKILL.md").read_text()
+        for term in ("$HOME/.local/bin/gh","--body-file","不能单独判定为 GitHub 不可写","最多两次","用户明确要求不要生成 handoff"):
+            self.assertIn(term,recovery)
         self.assertIn("github-remote-write-recovery.md", handoff)
         self.assertIn("不能直接触发 handoff", handoff)
         self.assertIn("github-remote-write-recovery.md", manager)
-        self.assertIn("github-remote-write-recovery.md", discussion)
-        self.assertIn("复杂命令被宿主拒绝不能直接触发 handoff", discussion)
+        self.assertIn("只有确实不可用且用户未禁止时", manager)
 
-    def test_issue_write_gate_has_single_route_owner(self) -> None:
+    def test_issue_write_has_single_route_owner(self) -> None:
         doctor = runtime_json("doctor")
-        by_name = {skill["name"]: skill for skill in doctor["skills"]}
-        self.assertIn(
-            "github/github-issue-triage",
-            by_name["github-issue-manager"].get("optionalUses", []),
-        )
-        manager = (
-            PLUGINS / "github/skills/github-issue-manager/SKILL.md"
-        ).read_text(encoding="utf-8")
-        triage = (
-            PLUGINS / "github/skills/github-issue-triage/SKILL.md"
-        ).read_text(encoding="utf-8")
-        self.assertIn("本 Skill 拥有主路由", manager)
-        self.assertIn("领域工作流的持久化步骤", manager)
-        self.assertIn("`github-issue-manager` 是主 Skill", triage)
-        self.assertIn("Issue Write Gate", manager)
-        self.assertIn("不抢主路由", manager)
+        github = {s["name"] for s in doctor["skills"] if s["plugin"]=="github"}
+        self.assertEqual(github, {"github-issue-manager","github-issue-handoff-sync"})
+        manager = (PLUGINS / "github/skills/github-issue-manager/SKILL.md").read_text()
+        triage = (PLUGINS / "github/skills/github-issue-manager/references/triage.md").read_text()
+        self.assertIn("只查重", manager)
+        self.assertIn("已关闭", manager)
+        self.assertIn("只读请求不得写入", manager)
+        self.assertIn("领域内容由上游决定", manager)
+        self.assertIn("无读取权限不能宣称查重完成", triage)
 
     def test_skill_system_design_requires_semantic_routing_eval(self) -> None:
         skill = (
@@ -924,44 +756,19 @@ class DevelopmentWorkflowContractTests(unittest.TestCase):
         research_issue_case = next(row for row in rows if row["id"] == "T079")
         self.assertIn("创建一份调研文档到 Issue", research_issue_case["prompt"])
         self.assertIn(
-            "development/github-research-document-generator",
+            "development/code-investigation",
             research_issue_case["expected"],
         )
 
     def test_research_document_route_is_visible_at_plugin_and_skill_levels(self) -> None:
-        plugin = json.loads(
-            (PLUGINS / "development/plugin.json").read_text(encoding="utf-8")
-        )
-        self.assertIn("调研文档/【开发·调研】Issue", plugin["description"])
-        self.assertIn("把刚才调研留档到 Issue", plugin["description"])
-
-        skill = (
-            PLUGINS / "development/skills/github-research-document-generator/SKILL.md"
-        ).read_text(encoding="utf-8")
-        self.assertIn("创建/生成调研文档", skill)
+        plugin = json.loads((PLUGINS / "development/plugin.json").read_text())
+        self.assertIn("源码调查", plugin["description"])
+        skill = (PLUGINS / "development/skills/code-investigation/SKILL.md").read_text()
         self.assertIn("【开发·调研】Issue", skill)
-        self.assertIn("Issue 创建/更新属于持久化步骤", skill)
+        self.assertIn("正式源码调研报告", skill)
+        self.assertIn("默认只读", skill)
+        self.assertIn("用户/项目授权", skill)
 
-    def test_spec_side_bug_uses_incidental_capture(self) -> None:
-        spec = (
-            PLUGINS / "development/skills/github-spec/SKILL.md"
-        ).read_text(encoding="utf-8")
-        self.assertIn(
-            "development/github-incidental-bug-capture",
-            spec,
-        )
-        delivery = (
-            PLUGINS
-            / "development/skills/github-spec/references/delivery-and-issue.md"
-        ).read_text(encoding="utf-8")
-        self.assertIn(
-            "组合 `github-incidental-bug-capture` 完成查重与留痕",
-            delivery,
-        )
-        self.assertNotIn(
-            "生成结论时发现独立缺陷：使用 `github-bug-investigation`",
-            spec + delivery,
-        )
 
 
 if __name__ == "__main__":

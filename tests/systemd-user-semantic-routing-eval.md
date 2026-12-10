@@ -1,5 +1,8 @@
 # Linux systemd 用户服务 Skill 语义路由评估（2026-10-29）
 
+> 历史评估记录；其中 Development v2 / GitHub v1 的旧名称、路由和结果仅描述当时版本，不作为 v3 的当前合同或测试结果。
+
+
 ## 范围与方法
 
 已读取当前 Runtime 的 `list tools`、`skill tools/linux-systemd-user`、既有 tools/onedrive-files/email-mail、development/github-* 与 github/github-issue-manager 的职责摘要。以下是基于用户口语表达及新增 description 的**单次人工语义路由判断**，不冒称 Runtime 自带自动意图分类器或独立模型的统计准确率；结构测试由 `doctor` / Node / Python 单独验证。

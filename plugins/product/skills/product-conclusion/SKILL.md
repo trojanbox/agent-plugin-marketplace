@@ -24,7 +24,7 @@ optional_uses: "product/product-context-discovery,github/github-issue-manager"
 - Runtime 通过已发现的逻辑 ID 加载内部能力；原生宿主直接读取同一实现 `../../internal-skills/product-context-discovery/SKILL.md`，不要注册成第七个公开 Skill，也不要要求宿主自动解释组合元数据。
 - 用户明确要求 GitHub 留档时组合 `github/github-issue-manager`，持久化前读取 `../../shared/references/delivery-and-handoff.md`；未安装/无写权限时准确交付 Markdown 和阻塞原因，不假装写入。
 
-需要进入研发交接时读取 `../../shared/references/delivery-and-handoff.md`，不得把产品结论当作自动通过研发 Spec Gate 的凭证。
+需要进入研发交接时读取 `../../shared/references/delivery-and-handoff.md`，研发可直接消费已确认产品合同；技术实现需遵守实际源码、安全与授权边界。
 
 ## 工作流
 

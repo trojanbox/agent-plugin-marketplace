@@ -144,7 +144,7 @@ Skill C：功能介绍
 
 弱于：
 
-> 使用 `github-discussion-facilitator` Skill。
+> 使用 `development/technical-design` Skill。
 
 如果读者是 Runtime 维护者，可以在正文后附一张“用户说法 ↔ 内部 Skill”对照表；普通使用者不需要先学习内部目录。
 

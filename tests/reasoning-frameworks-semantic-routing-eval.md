@@ -1,5 +1,8 @@
 # 第一性原理与系统思维 Skill 语义路由回归
 
+> 历史评估记录；其中 Development v2 / GitHub v1 的旧名称、路由和结果仅描述当时版本，不作为 v3 的当前合同或测试结果。
+
+
 2026-10-26。基于新增两套 Skill 的 frontmatter、reasoning Plugin 描述、SKILL_COMPOSITION.md、邻接 Skill 的现有路由合同进行**一次人工语义判读**。本次没有运行独立模型分类器，也没有用户真实命中率数据；PASS 只表示按当前规则可以清楚判断相应 Owner，不能当作模型线上分发成功率。
 
 ## 邻接能力与独立性

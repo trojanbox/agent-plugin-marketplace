@@ -16,12 +16,12 @@
 | B010 | positive | 把后端 lint/ts/import/module boundary 统一成当前脚手架。 | web-app-scaffolding/node-nestjs-backend-scaffold |
 | B011 | multi-turn | 前面后端合同已经定稿了，现在直接按这套规范开始实现项目骨架。 | web-app-scaffolding/node-nestjs-backend-scaffold |
 | B012 | multi-turn | 就按刚才 D-001 到 D-020 的结论，把后端代码整理到位。 | web-app-scaffolding/node-nestjs-backend-scaffold |
-| N001 | negative | 登录接口偶发 500，这里有日志，结合源码找根因。 | development/github-bug-investigation |
-| N002 | negative | 完整梳理一下这个 Nest 后端现在怎么工作的、有哪些模块和依赖。 | development/github-research-document-generator |
-| N003 | negative | 咱们讨论一下后端到底用 Nest 还是 Fastify，先别改代码。 | development/github-discussion-facilitator |
-| N004 | negative | 后端方案已经定稿，给我生成一个 GitHub 开发计划。 | development/github-development-plan-generator |
-| N005 | negative | 把刚才讨论的后端合同冻结成正式结论 Issue。 | development/github-spec |
-| N006 | negative | 这个接口当前到底返回哪些字段，鉴权、schema、OpenAPI 一致吗？先只审计。 | development/api-contract-audit |
+| N001 | negative | 登录接口偶发 500，这里有日志，结合源码找根因。 | development/code-investigation |
+| N002 | negative | 完整梳理一下这个 Nest 后端现在怎么工作的、有哪些模块和依赖。 | development/code-investigation |
+| N003 | negative | 咱们讨论一下后端到底用 Nest 还是 Fastify，先别改代码。 | development/technical-design |
+| N004 | negative | 后端方案已经定稿，给我生成一个 GitHub 开发计划。 | development/implementation-plan |
+| N005 | negative | 把刚才讨论的后端合同冻结成正式结论 Issue。 | development/technical-design |
+| N006 | negative | 这个接口当前到底返回哪些字段，鉴权、schema、OpenAPI 一致吗？先只审计。 | development/code-investigation |
 | N007 | negative | 这个明确的小 Bug 直接给我生成 .patch。 | Patch Fast Lane Gate；不是 web-app-scaffolding/node-nestjs-backend-scaffold 主路由 |
 | N008 | negative | 给我做一个 React 管理后台页面和组件。 | web-app-scaffolding/react-typescript-frontend-scaffold/前端能力 |
 | N009 | negative | 用 Java Spring Boot 搭一套后端脚手架。 | 当前 pack 无匹配 Java Skill；不得命中 Node/Nest Skill |
