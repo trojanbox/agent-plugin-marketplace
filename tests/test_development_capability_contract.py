@@ -42,6 +42,37 @@ class DevelopmentCapabilityTests(unittest.TestCase):
         self.assertNotIn("patch_fast_lane_eligible", text)
         self.assertNotIn("ready_for_spec", text)
 
+    def test_contract_authority_and_change_boundaries(self):
+        policy = (DEV / "shared/references/engineering-principles.md").read_text()
+        for term in ("唯一权威所有者", "唯一事实源", "新增或变更关键合同", "依赖实现前", "明确授权", "既有合同直接实施", "不得擅自变更", "长期保留"):
+            with self.subTest(term=term):
+                self.assertIn(term, policy)
+        impl = read("implementation")
+        for term in ("权威合同", "缺失的关键合同", "technical-design", "暂停受影响部分", "私有实现", "不得擅自修改"):
+            with self.subTest(term=term):
+                self.assertIn(term, impl)
+
+    def test_design_contract_is_concrete_and_bounded(self):
+        design = read("technical-design")
+        for term in ("完整签名", "模块职责", "依赖方向", "数据所有权", "一致性", "确认"):
+            with self.subTest(term=term):
+                self.assertIn(term, design)
+        reference = read("technical-design", "references/design-and-decisions.md")
+        for term in ("合同所有者", "必填", "副作用", "允许与禁止", "更简单", "现有权威载体", "无需新增"):
+            with self.subTest(term=term):
+                self.assertIn(term, reference)
+
+    def test_all_consumers_preserve_contract_and_acceptance(self):
+        for name in ("code-investigation", "implementation-plan", "verification"):
+            with self.subTest(skill=name):
+                self.assertIn("权威合同", read(name))
+        self.assertIn("不得重新设计", read("implementation-plan"))
+        self.assertIn("已确认合同", read("implementation-plan", "references/small-model-dispatch.md"))
+        verification = read("verification")
+        for term in ("缺失", "不完整", "违反合同", "未授权新增", "不得修改合同"):
+            with self.subTest(term=term):
+                self.assertIn(term, verification)
+
     def test_read_only_and_explicit_outputs(self):
         self.assertIn("默认只读", read("code-investigation"))
         self.assertIn("明确授权", read("technical-design"))

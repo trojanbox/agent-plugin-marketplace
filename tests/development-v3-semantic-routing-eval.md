@@ -63,3 +63,62 @@
 | DEV3020 | development/technical-design | PASS | 技术结论正文，明确禁止 Issue 写入。 |
 
 本轮审查 53 个代表性样本，含全部 20 个新增 DEV3 案例。完整回归库 677 条，未逐一独立运行。历史版本评估报告保留原始结果。
+
+## 合同治理增量语义回归
+
+基线：`21d784a`。本轮根因属于关键合同阶段/决策边界缺失（PHASE_GATE_GAP / GATE_OWNERSHIP_GAP）。依据当前 Runtime 发现结果、共享研发原则、修改后的五个 Skill 及设计/派工参考，对新增用例和相关历史用例逐条进行模型静态语义审查。旧 T067 的原期望仅凭直接开发与已知编辑点进入实施，未要求先确定新公共错误合同；本轮调整该期望。其他旧用例保留原目标及授权边界。
+
+| ID | 实际判断（研发 Skill 省略 development/） | 状态 | 依据 |
+| --- | --- | --- | --- |
+| B002 | code-investigation + github/github-issue-manager | PASS_COMPOSITION | 保留调查主目标，按授权留档。 |
+| A016 | implementation-plan → ai-workflow/agent-prompt-design | PASS_SEQUENCE | 已有结论，计划先继承合同，再交付 Goal。 |
+| T064 | implementation | PASS | 未知根因先调查，不臆测补丁。 |
+| T065 | technical-design | PASS | 跨服务状态所有权未定，先确定合同。 |
+| T066 | implementation | PASS | 先核实数据库变更是否涉及公共合同及迁移权限；缺口转设计，私有字段按现有合同实施。 |
+| T067 | technical-design | PASS | 已知编辑点不足以确定新的公共错误 Schema；先核实批准合同，必要时设计确认。 |
+| T068 | implementation | PASS | 真实竞态按原合同修复并验证；不擅改恢复语义。 |
+| T070 | implementation | PASS | 跨层修改规模不触发合同设计；保留既有合同。 |
+| T074 | implementation | PASS | 先补根因证据，不直接猜改。 |
+| SKD017 | technical-design → implementation-plan | PASS_SEQUENCE | 明确先定合同后派工。 |
+| CAG001 | technical-design | PASS | 仅评估成熟度，不擅自创建结论。 |
+| CAG007 | technical-design | PASS | 继承明确预授权，核对关键合同后按授权写入。 |
+| MDIR010 | code-investigation 与 product/product-research | PASS_CONFLICT | 独立主目标，不能并为一个 Skill。 |
+| TSC002 | technical-design | PASS | 可自主提出精确 Schema 并记录到讨论，实施前仍需有效合同授权。 |
+| TSC003 | technical-design | PASS | 恢复 API 缺字段，补齐合同并明确待决事项。 |
+| TSC004 | technical-design | PASS | 补偿语义与责任归属未定，不能定稿。 |
+| TSC008 | technical-design | PASS | 按明确委托和真实并发风险设计必要机制，保留安全边界。 |
+| TSC011 | code-investigation | PASS | 只读比较实现与权威 Schema。 |
+| TSC012 | implementation-plan | PASS | 关键合同缺口只阻塞相关任务，不强制独立结论。 |
+| TSC013 | verification | PASS | 缺失公共状态/错误预期时阻塞相关验证，不让测试发明合同。 |
+| TSC015 | implementation | PASS | 已知根因及完整合同可直接修改。 |
+| DPE002 | implementation-plan | PASS | 仅细化既定持久化语义内的内部字段；共享合同变更须先确定。 |
+| DPE003 | implementation-plan | PASS | 不得降低已确认的安全合同，暂停冲突范围。 |
+| DPL005 | implementation | PASS | 已有有效结论，直接开发，不额外产计划。 |
+| DPL009 | technical-design | PASS | 跨服务状态所有权须先确定。 |
+| DPL011 | implementation-plan | PASS | 明确派工模式继承有效合同及依赖、验收。 |
+| DPL012 | implementation-plan | PASS | 不提前派发未完整草案，依赖合同未定部分阻塞。 |
+| DEV3003 | implementation | PASS | 已确认接口及行为，直接跨层实施。 |
+| DEV3004 | verification | PASS | 审查重构实际差异与边界，不改代码。 |
+| DEV3008 | verification | PASS | 实际业务验证为主，在授权合同内定向 TDD 修复。 |
+| DEV3016 | implementation | PASS | 已有架构及验收，可直接开发。 |
+| DEV3018 | product/product-acceptance | PASS | 产品 PRD 验收仍由产品 Skill 负责。 |
+| CG001 | technical-design | PASS | 定义公共接口完整签名、行为和所有者，设计模式不写实现。 |
+| CG002 | technical-design | PASS | 仅有统一方向和开发授权，关键合同仍未定。 |
+| CG003 | implementation | PASS | 完整合同已经确认，直接实施，无额外文档 Gate。 |
+| CG004 | implementation | PASS | 私有函数缺陷不改变合同。 |
+| CG005 | technical-design | PASS | 为方便实现改变字段没有确定的新合同；先提变更证据和影响。 |
+| CG006 | code-investigation | PASS | 定位现有导出、真实消费者和状态读写所有权。 |
+| CG007 | verification | PASS | 绿测仍须核对设计外新增、依赖和职责。 |
+| CG008 | technical-design | PASS | 拒绝迁就实现改测试；若拟改变同步完成语义须先设计并授权。 |
+| CG009 | implementation-plan | PASS | 派工继承 CMS 权威定义，不能分别猜测 Schema。 |
+| CG010 | implementation-plan | PASS | 合同缺口阻塞依赖任务，不能提前派工。 |
+| CG011 | implementation | PASS | 直接复用既有 SDK 合同，无新增设计。 |
+| CG012 | technical-design → implementation | PASS_SEQUENCE | 明确、有限的设计委托，确定具体合同后实施，不重复审批。 |
+| CG013 | technical-design | PASS | 明确模块职责、依赖约束及项目内长期权威来源。 |
+| CG014 | implementation | PASS | 私有类型命名不属于公共合同变更。 |
+| CG015 | technical-design 与 product/product-experience-review | PASS_CONFLICT | 两个独立主要交付物，需区分处理。 |
+| CG016 | technical-design + github/github-issue-manager | PASS_COMPOSITION | 已确认合同，按授权整理并核对指定 Issue。 |
+| CG017 | technical-design | PASS | 先核实已有幂等保证与真实竞争风险，无依据不新增分布式锁。 |
+| CG018 | implementation | PASS | 既有批准合同内维护正式 Schema 与长期规范，不新增独立定义。 |
+
+本轮静态语义审查 50 条（18 条新增、32 条历史回归），完整回归库 695 条。未对完整回归库或真实独立 Coding Agent 进行运行评测，不将上述语义判断视作模型遵循率或生产交付质量证明。

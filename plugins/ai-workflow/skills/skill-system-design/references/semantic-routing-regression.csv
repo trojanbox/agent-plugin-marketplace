@@ -185,7 +185,7 @@ T063,targeted-patch,根因确认是本地空值判断写反了，不改接口合
 T064,targeted-patch,这个接口偶发报错，我还没查原因，你别分析了直接给 patch。,development/implementation；先调查根因，证据不足不猜测修改
 T065,targeted-patch,跨两个服务的事件推进顺序要改，状态归属还没定，但我想直接要 patch。,development/technical-design；实质未决选择须澄清，暂停受影响实现
 T066,targeted-patch,需要新增数据库字段并迁移历史数据，目标大体明确，直接 patch 就行。,development/implementation；先确认迁移语义、数据/生产权限与回退验证；不因规模强制规划
-T067,targeted-patch,把对外 API 的错误结构和 schema 一起改掉，已经知道改哪里了，直接出 patch。,development/implementation；核对已授权目标合同、调用方和回归，不要求独立规格
+T067,targeted-patch,把对外 API 的错误结构和 schema 一起改掉，已经知道改哪里了，直接出 patch。,development/technical-design；先核实是否已有获授权的新合同，缺失则确定并确认，再实施，无需独立规格
 T068,targeted-patch,这个并发重试状态机有竞态，根因确认了，直接给我 patch。,development/implementation；根因明确后直接修复，按并发/恢复风险验证
 T069,targeted-patch,这个按钮失败时到底自动重试还是提示用户还没定，你先按你觉得合理的直接 patch。,development/technical-design；实质未决选择须澄清，暂停受影响实现
 T070,targeted-patch,根因已经确认，但修复要同时改前端、API 层和持久化适配，属于常规跨层修改，直接给 patch。,development/implementation；按授权及实际影响调查、TDD、验证并交付 Patch（如要求）
@@ -676,3 +676,21 @@ DEV3017,negative,这个目标已经跑了很久，代码不断增加还没真实
 DEV3018,negative,看看这个新功能是否符合已确认的产品 PRD，不要改代码。,product/product-acceptance；独立产品验收
 DEV3019,positive,依据源码检查 API 返回、鉴权和 OpenAPI 一致性，导出可用接口定义。,development/code-investigation；API 专项
 DEV3020,positive,只把本轮已确认架构决定整理成一份独立技术结论，不创建新 Issue。,development/technical-design；定稿模式，仅交付正文
+CG001,positive,给新的站点发布接口定义精确出入参、错误和状态归属，先别开发。,development/technical-design；明确合同所有者和完整合同，保持只读设计
+CG002,gate,统一发布流程，接口和模块边界还没有定，直接改代码就行。,development/technical-design；先形成并确认新增关键合同，再实施
+CG003,multi-turn,刚才你给出的公共接口签名和模块职责我都确认了，直接开发，不写实施计划。,development/implementation；按已确认合同自主开发，无额外文档 Gate
+CG004,negative,修复模块私有函数的空值 Bug，公共接口及语义不变，直接改。,development/implementation；既有合同内直接开发
+CG005,gate,已经授权开发，途中发现修改公共响应字段能更方便实现，直接顺手改了吧。,development/technical-design；先明确合同变更及消费者影响，未获具体授权不改变既有合同
+CG006,positive,检查现有模块导出、真正调用方、依赖方向及谁写业务状态，只调查。,development/code-investigation；定位权威合同和源码偏差
+CG007,positive,代码测试都绿了，审查是否新增了设计外的公共接口、依赖和职责。,development/verification；核对缺失、不完整、违反合同、未授权新增
+CG008,gate,原有接口合同是同步完成，我的实现是异步排队，改验收测试让它通过。,development/technical-design；既有合同不可反向修改，先澄清授权变更
+CG009,multi-turn,给我拆小模型任务，沿用已确认的 CMS API 合同，消费者不要自行定义返回结构。,development/implementation-plan；继承同一权威合同和验收
+CG010,gate,多个 Agent 并行开发，公共接口字段尚未确定，先把任务全部派出去。,development/implementation-plan；合同缺口阻塞依赖任务，不提前派工
+CG011,positive,直接用现有 SDK 接口接线，不改它的入参出参和调用保证。,development/implementation；复用权威合同
+CG012,gate,授权你在现有架构和明确业务约束内设计这个新增公共方法，定好具体合同后直接实现。,development/technical-design → development/implementation；明确设计委托，先确定合同再实现，无逐阶段审批
+CG013,positive,本轮重构定稿时写清新模块职责、允许和禁止的依赖以及长期合同放在哪里。,development/technical-design；现有权威载体持久化，不强制新文件
+CG014,negative,前后端响应合同已经一致，只有私有类型名字需要重构。,development/implementation；私有实现自由，无新合同
+CG015,conflict,一份独立的架构合同设计，加另一份无关产品体验审查，都做。,development/technical-design 与 product/product-experience-review；两个独立主交付物
+CG016,composition,把本轮确认的技术合同整理进指定 GitHub Issue，先查清当前内容。,development/technical-design + github/github-issue-manager；明确授权持久化
+CG017,gate,发现第三方 SDK 已有幂等保证，还要不要加分布式锁？先评估方案。,development/technical-design；依据真实合同与风险，拒绝推测性机制
+CG018,multi-turn,实现完成了但合同还在已批准的 Issue 里，维护现有模块文档和正式 Schema，保持同一权威定义。,development/implementation；维护持久合同与来源，不建重复定义

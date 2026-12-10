@@ -2,7 +2,7 @@
   "name": "development",
   "displayName": "Development",
   "version": "3.0.0",
-  "description": "用于软件研发：源码调查与根因定位、技术设计、直接开发与重构、代码审查和真实验证；按需提供小模型实施计划与仓库导出。不强制阶段文档或按复杂度限制开发。产品需求归 product，Issue 生命周期归 github。",
+  "description": "用于软件研发：源码调查与根因定位、架构与技术合同设计、合同内直接开发与重构、代码审查和真实验证；按需提供小模型实施计划与仓库导出。不强制阶段文档或按复杂度限制开发。产品需求归 product，Issue 生命周期归 github。",
   "author": {
     "name": "trojanbox",
     "url": "https://github.com/trojanbox"
