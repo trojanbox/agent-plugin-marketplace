@@ -1,6 +1,6 @@
-# Product v1 方法来源与决定覆盖
+# Product 方法来源与决定覆盖
 
-> 下列 Development v2 源路径和哈希为历史来源记录；v3 能力收敛后不作为当前 Skill 加载路径。
+> 下列 Development v2 源路径、哈希及 Product v1/v1.1 的入口与决定映射均为历史来源记录；不作为当前 Skill 加载路径。Product v2 的迁移说明见下文与 README。
 
 维护资料，只有核对设计来源/变更依据时读取；不作为每次产品任务的前置。使用 Product 不要求源码仓库存在这些兄弟 Plugin 文件，也不把方法参考当具体产品事实。
 
@@ -55,3 +55,14 @@
 产品结论只冻结产品行为；开发结论的技术专用 Gate 由 Development 自身持有。产品调研不能从代码推出用户价值；产品验收依赖真实交付证据。当前交付的是 Skill 工作合同和路由集成，不包含自动研究代理、测试执行平台或资料同步服务。
 
 静态测试证明结构/引用与关键规则，当前模型的逐条语义审查仅证明这些样例的规则一致性。真实新/老产品任务的持续表现仍需使用反馈验证，不能据此宣称总体准确率、产品商业成功或所有环境已验收。
+
+## v2.0 规格驱动精简（2026-12-10）
+
+基线 `1473c8a`；当前用户明确同意合并 Product 入口并吸收此前讨论的 GitHub Spec Kit 方法。保留新产品广度优先、已有产品影响范围、共享决策账本、证据/授权和验收边界；用户本轮授权替代 v1/v1.1 的入口拆分决定，不替代历史产品业务决定。
+
+- Idea Assessment：product-research 支持推进、澄清或放弃的证据判断。
+- Specify / Clarify / Checklist：product-design 明确实际业务规则，product-specification 无损形成规格并检查需求质量。
+- Converge：product-verification 按已确认规格核对缺失、不完整、违反规格和未授权新增，开放体验建议独立标注。
+- 长期规格、唯一权威来源与技术合同分工：共享 product-policy、delivery-and-handoff，以及 Development 的公共研发原则。
+
+方法参考：[Spec Kit 官方仓库](https://github.com/github/spec-kit)、[Contract-Driven Development 指南](https://github.github.com/spec-kit/how-to/contract-driven-development.html)。仅吸收此前已讨论的产品方法，不复制上游模板、命令体系或完整阶段流程。现有实现及回归范围以当前文件和本轮验证记录为准。

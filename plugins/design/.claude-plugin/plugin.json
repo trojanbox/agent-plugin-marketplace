@@ -2,7 +2,7 @@
   "name": "design",
   "displayName": "Design",
   "version": "1.0.1",
-  "description": "用于交付高保真 UI、可点击原型、线框图、演示稿、移动端界面及设计系统/UI Kit。开放式体验和操作流程诊断归 product/product-experience-review；按需求核对真实交付归 product/product-acceptance。视觉产物保持 design 主路由，生产代码归 development。",
+  "description": "用于交付高保真 UI、可点击原型、线框图、演示稿、移动端界面及设计系统/UI Kit。开放式体验诊断及按需求核对真实交付归 product/product-verification。视觉产物保持 design 主路由，生产代码归 development。",
   "author": {
     "name": "trojanbox",
     "url": "https://github.com/trojanbox"

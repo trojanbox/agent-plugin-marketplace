@@ -45,7 +45,7 @@ visibility: internal
 - Runtime 维护、诊断或显式组合加载时，允许通过 `skill <category>/<skill>` 读取；
 - `internal` 不能用来隐藏两个真正的主工作流冲突；只有**没有独立用户主目标**的辅助能力才使用它。
 
-例如 `product/product-context-discovery` 只为产品任务补充事实，不是独立交付入口。
+仅共享调查方法、无需独立 Skill 身份时，直接放入同一 Plugin 的 shared references。Product 的事实调查即采用此方式。
 
 ## 逻辑 Skill ID 与 Plugin Group Metadata
 
@@ -114,13 +114,12 @@ Skill Composition 只解决“一个主任务需要哪些辅助能力”。它�
 
 ## Product Composition 示例
 
-- Product 六个公开入口分别负责新产品规划、产品调研、产品讨论、产品结论、体验审查、真实交付验收；按当前主交付物路由，不强制顺次执行。
-- `product/product-context-discovery` 是内部共享事实调查。首次/切换产品/证据缺失或变化/交付复核时触发；源码可访问时必须核查相关实现，其他时候可在版本复核后复用已有事实。原生宿主由公开 Skill 相对读取同包内部实现，不要求额外公开入口。
-- 产品内部调查按条件复用 Research 的外部检索/材料综合和 Development 的只读技术调查，保持当前产品主目标；专门技术实现报告仍归 Development，专门竞争战略仍归 Business。
-- 产品体验审查诊断实际流程，明确需要的辅助示意可组合 Design；完整新视觉稿/原型由 Design 主导，不能把两个独立交付物悄悄合并。
-- 产品验收依据已确认产品合同核对真实结果；业务测试方案定义业务场景，技术测试方案定义验证方法，缺证据不得报告验收通过。单张截图/源码存在不证明部署、持久化或整体流程。
-- 产品结论冻结业务规则；开发结论冻结工程合同。正式结论创建仍需用户明确授权，阶段就绪不替代授权；研发直接消费有效决定、需求及权威技术合同；新增或变更关键合同须先确定，不要求额外的独立技术结论。
-- 通用产品规范不绑定仓库/设备/工具，正式持久化按当前项目配置组合 GitHub Manager；查重、写后核对和失败恢复仍由通用 GitHub 能力负责。
+- Product 四个公开入口：`product/product-research`（调研与价值判断）、`product/product-design`（新产品规划/讨论及已有产品迭代）、`product/product-specification`（正式规格及质量审查）、`product/product-verification`（体验审查及规格验收）。按主交付物路由，不强制顺次执行。
+- 产品事实调查由共享 context-contract 提供；首次/切换产品/证据缺失或变化/交付复核时触发，相关源码可访问时必查。按需组合 Research 的外部检索/材料综合及 Development 的只读调查；独立技术报告仍归 Development，独立竞争战略归 Business。
+- product-design 内部区分新产品整体骨架和已有产品影响范围；product-verification 区分开放体验建议与独立规格验收。辅助视觉示意可组合 Design，完整视觉稿/原型仍由 Design 主导。
+- 关键业务行为新增/改变先确定并确认产品规格，技术设计继承该规格；正式结论创建仍需明确授权，阶段就绪不替代授权。已有有效规格/可追溯决定直接用于研发，不要求额外独立结论。
+- 产品规格控制业务行为，技术合同控制架构及接口；各自维护唯一权威来源。产品验收对照已确认规格核对实际交付，不用实现反推需求；业务测试方案、工程验证和代码修复仍归 Development。
+- 通用产品规范不绑定仓库/设备/工具，按项目授权组合 GitHub Manager；查重、写后核对和失败恢复由通用 GitHub 能力负责。
 
 ## Development Composition 示例
 
@@ -129,7 +128,7 @@ Skill Composition 只解决“一个主任务需要哪些辅助能力”。它�
 - 代码/架构 Review、测试方案/审计、真实测试与联调 → `development/verification`；仅要求审查或测试方案时不改代码、不执行未授权测试；开发任务内可直接验证。
 - 明确需要独立开发计划或小模型派工 → `development/implementation-plan`；只需要自主 Agent Goal → `ai-workflow/agent-prompt-design`。二者可按明确要求顺序交付。
 - 开发、调查、审查等任务需要在授权范围留档时，组合 `github/github-issue-manager` 的查重/写入能力；独立缺陷记录不自动扩大实现范围。
-- 新增或变更关键合同（公共接口、模块职责、依赖方向、数据所有权等）须先由 technical-design 确定并获得必要授权；既有合同内的实施直接进行，私有实现自主决定。无需为自然续接重新建阶段文档。
+- 新增或改变关键业务行为须先由 Product 明确并确认规格；新增或变更关键技术合同（公共接口、模块职责、依赖方向、数据所有权等）须由 technical-design 确定并获得必要授权。既有规格/合同内直接实施，私有实现自主决定，无需重建阶段文档。
 
 ## Data Composition 示例
 

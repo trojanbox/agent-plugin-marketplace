@@ -195,9 +195,9 @@ class RuntimeContractTests(unittest.TestCase):
         reasoning_ids = {"reasoning/first-principles", "reasoning/systems-thinking"}
         product_ids = {item["id"] for item in catalog["skills"] if item["id"].startswith("product/")}
         product_added = [item["description"] for item in catalog["skills"] if item["id"] in product_ids]
-        self.assertEqual(len(product_added), 7)
+        self.assertEqual(len(product_added), 4)
         self.assertTrue(all(len(value) <= 220 for value in product_added))
-        self.assertLessEqual(sum(map(len, product_added)), 1200)
+        self.assertLessEqual(sum(map(len, product_added)), 880)
         existing = [item["description"] for item in catalog["skills"]
                     if item["id"] not in tool_ids | reasoning_ids | product_ids]
         tools_added = [item["description"] for item in catalog["skills"]
@@ -538,8 +538,9 @@ class HostManifestContractTests(unittest.TestCase):
             self.assertTrue(codex["interface"]["defaultPrompt"])
 
     def test_internal_skills_are_physically_excluded_from_host_discovery(self) -> None:
-        internal = PLUGINS / "product/internal-skills/product-context-discovery/SKILL.md"
-        self.assertTrue(internal.is_file())
+        shared = PLUGINS / "product/shared/references/context-contract.md"
+        self.assertTrue(shared.is_file())
+        self.assertFalse((PLUGINS / "product/internal-skills").exists())
         self.assertFalse((PLUGINS / "product/skills/product-context-discovery").exists())
         self.assertFalse((PLUGINS / "development/internal-skills").exists())
         for path in [

@@ -1,4 +1,4 @@
-"""Product v1 contracts: real discovery/host/relocation checks plus text guardrails.
+"""Product v2 contracts: real discovery/host/relocation checks plus text guardrails.
 
 These tests validate the executable Runtime and Skill contracts. They do not
 claim to run a product UI or to measure an LLM router's accuracy; the separately
@@ -18,12 +18,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCT = ROOT / 'plugins/product'
 PUBLIC = {
-    'product-planning': 'planning', 'product-research': 'research',
-    'product-discussion': 'discussion', 'product-new-product-discussion': 'discussion',
-    'product-conclusion': 'specification',
-    'product-experience-review': 'verification', 'product-acceptance': 'verification',
+    'product-research': 'research', 'product-design': 'discussion',
+    'product-specification': 'specification', 'product-verification': 'verification',
 }
-INTERNAL = 'product-context-discovery'
+RETIRED = {
+    'product-planning', 'product-new-product-discussion', 'product-discussion',
+    'product-conclusion', 'product-experience-review', 'product-acceptance',
+    'product-context-discovery',
+}
+CONTEXT_HELPERS = {
+    'research/deep-research', 'research/knowledge-synthesis',
+    'development/code-investigation',
+}
 
 
 def run_json(*args: str, root: Path = ROOT) -> dict:
@@ -37,26 +43,34 @@ def text(relative: str) -> str:
 
 
 class ProductDiscoveryTests(unittest.TestCase):
-    def test_separate_registered_plugin_with_seven_public_one_internal(self):
+    def test_separate_registered_plugin_with_four_public_no_internal(self):
         listing = run_json('list', 'product')
-        self.assertEqual(listing['publicSkillCount'], 7)
-        self.assertEqual(listing['internalSkillCount'], 1)
+        self.assertEqual(listing['publicSkillCount'], 4)
+        self.assertEqual(listing['internalSkillCount'], 0)
+        self.assertEqual(json.loads(text('plugin.json'))['version'], '2.0.0')
+        self.assertNotIn('internalSkills', json.loads(text('plugin.json')))
         catalog = run_json('catalog')['skills']
         self.assertEqual({s['id'] for s in catalog if s['id'].startswith('product/')},
                          {'product/' + name for name in PUBLIC})
-        self.assertNotIn('product/' + INTERNAL, {s['id'] for s in catalog})
+        self.assertFalse((PRODUCT / 'internal-skills').exists())
+        for name in RETIRED:
+            with self.subTest(retired=name):
+                result = subprocess.run(['node', str(ROOT / 'skill-runtime.js'),
+                                         'skill', 'product/' + name, '--json'],
+                                        cwd=ROOT, capture_output=True, text=True)
+                self.assertNotEqual(result.returncode, 0)
 
-    def test_real_direct_read_and_conditional_internal_composition(self):
+    def test_real_direct_read_and_conditional_shared_composition(self):
         for name, phase in PUBLIC.items():
             with self.subTest(name=name):
                 s = run_json('skill', 'product/' + name)['skill']
                 self.assertEqual(s['phase'], phase)
                 self.assertEqual(s['rootKind'], 'public')
-                self.assertIn('product/' + INTERNAL, s['optionalUses'])
+                self.assertTrue(CONTEXT_HELPERS <= set(s['optionalUses']))
+                self.assertIn('github/github-issue-manager', s['optionalUses'])
                 self.assertEqual(s['uses'], [])
-        internal = run_json('skill', 'product/' + INTERNAL)['skill']
-        self.assertEqual(internal['visibility'], 'internal')
-        self.assertEqual(internal['rootKind'], 'internal')
+                self.assertFalse(set(s['optionalUses']) & {'product/' + n for n in RETIRED})
+        self.assertTrue((PRODUCT / 'shared/references/context-contract.md').is_file())
 
     def test_generated_host_manifests_only_discover_public_skills(self):
         for host in ('.claude-plugin', '.codex-plugin'):
@@ -66,7 +80,7 @@ class ProductDiscoveryTests(unittest.TestCase):
         subprocess.run(['node', 'scripts/validate-host-manifests.mjs'],
                        cwd=ROOT, check=True, capture_output=True)
 
-    def test_discovery_and_internal_refs_survive_relocation(self):
+    def test_discovery_and_shared_refs_survive_relocation(self):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp)
             shutil.copy(ROOT / 'skill-runtime.js', target)
@@ -75,11 +89,12 @@ class ProductDiscoveryTests(unittest.TestCase):
                 'schemaVersion': 1, 'name': 'relocation-fixture', 'version': '1.0.0',
                 'plugins': [{'name': 'product', 'source': './plugins/product', 'category': 'Business'}],
             }), encoding='utf-8')
-            info = run_json('skill', 'product/product-discussion', root=target)['skill']
-            self.assertTrue(Path(info['path']).is_relative_to(target))
-            host_fallback = Path(info['path']).parent / '../../internal-skills/product-context-discovery/SKILL.md'
-            self.assertTrue(host_fallback.resolve().is_file())
-            self.assertEqual(run_json('list', 'product', root=target)['publicSkillCount'], 7)
+            for name in PUBLIC:
+                info = run_json('skill', 'product/' + name, root=target)['skill']
+                self.assertTrue(Path(info['path']).is_relative_to(target))
+                shared = Path(info['path']).parent / '../../shared/references/context-contract.md'
+                self.assertTrue(shared.resolve().is_file())
+            self.assertEqual(run_json('list', 'product', root=target)['publicSkillCount'], 4)
 
     def test_all_local_markdown_links_and_progressive_refs_exist(self):
         for path in PRODUCT.rglob('*.md'):
@@ -111,20 +126,18 @@ class ProductQualityContractTests(unittest.TestCase):
         for concept in ('决策树', 'Mermaid', '当前可讨论项', '前置依赖', 'pruned',
                         '部分确认', '独立讨论', '重新计算', '遗漏节点', '已确认决定'):
             self.assertIn(concept, ledger)
-        for name in ('product-discussion', 'product-new-product-discussion'):
-            skill = text(f'skills/{name}/SKILL.md')
-            self.assertIn('决策树', skill)
-            self.assertIn('当前可讨论项', skill)
+        skill = text('skills/product-design/SKILL.md')
+        self.assertIn('决策树', skill)
+        self.assertIn('当前可讨论项', skill)
 
     def test_discussion_records_preserve_context_choices_and_evidence(self):
         ledger = text('shared/references/product-decision-ledger.md')
         for concept in ('决策背景', '备选方案', '各自取舍', '用户原话', '证据边界',
                         '未提供理由', '不得编造', '正文与评论', '可独立理解'):
             self.assertIn(concept, ledger)
-        for name in ('product-discussion', 'product-new-product-discussion'):
-            skill = text(f'skills/{name}/SKILL.md')
-            self.assertIn('讨论过程', skill)
-            self.assertIn('product-decision-ledger.md', skill)
+        skill = text('skills/product-design/SKILL.md')
+        self.assertIn('讨论过程', skill)
+        self.assertIn('product-decision-ledger.md', skill)
 
     def test_all_skills_have_full_lifecycle_and_native_shared_fallback(self):
         for name in PUBLIC:
@@ -134,7 +147,7 @@ class ProductQualityContractTests(unittest.TestCase):
                                 '## 工作流', '## 交付与完成', '## 停止条件'):
                     self.assertIn(heading, s)
                 self.assertIn('../../shared/references/product-policy.md', s)
-                self.assertIn('../../internal-skills/product-context-discovery/SKILL.md', s)
+                self.assertIn('../../shared/references/context-contract.md', s)
 
     def test_source_depth_freshness_and_project_isolation(self):
         s = text('shared/references/context-contract.md')
@@ -142,7 +155,7 @@ class ProductQualityContractTests(unittest.TestCase):
                      '源码', '新产品', '已有产品', '未验证', 'locator', 'as_of'):
             self.assertIn(item, s)
         for item in ('首次', '变化', '重新读取'):
-            self.assertIn(item, text('internal-skills/product-context-discovery/SKILL.md'))
+            self.assertIn(item, s)
 
     def test_evidence_categories_and_no_fictional_user_research(self):
         s = text('shared/references/product-policy.md')
@@ -155,49 +168,37 @@ class ProductQualityContractTests(unittest.TestCase):
         for item in ('Q-', 'D-', 'depends_on', 'supersedes', '批量',
                      'ready_for_product_conclusion', '授权', '冲突'):
             self.assertIn(item, ledger)
-        old_ref = text('skills/product-discussion/references/decision-ledger.md')
-        self.assertIn('product-decision-ledger.md', old_ref)
-        for discussion in ('product-discussion', 'product-new-product-discussion'):
-            s = text(f'skills/{discussion}/SKILL.md')
-            self.assertIn('../../shared/references/product-decision-ledger.md', s)
-            self.assertIn('不自动', s)
+        s = text('skills/product-design/SKILL.md')
+        self.assertIn('../../shared/references/product-decision-ledger.md', s)
+        self.assertIn('不自动', s)
 
-    def test_new_and_existing_discussion_own_separate_phase_gates(self):
-        planning = text('skills/product-planning/SKILL.md')
-        new_discussion = text('skills/product-new-product-discussion/SKILL.md')
-        existing_discussion = text('skills/product-discussion/SKILL.md')
+    def test_design_preserves_new_and_existing_modes_and_skeleton_gate(self):
+        design = text('skills/product-design/SKILL.md')
         policy = text('shared/references/product-policy.md')
         contract = text('shared/references/product-skeleton-contract.md')
-        for value in (planning, new_discussion):
-            self.assertIn('../../shared/references/product-skeleton-contract.md', value)
-            self.assertIn('骨架', value)
-        self.assertNotIn('product-skeleton-contract.md', existing_discussion)
-        self.assertIn('任何新产品', planning)
-        self.assertIn('简单单功能', new_discussion)
-        self.assertIn('已有产品', existing_discussion)
-        self.assertIn('源码', existing_discussion)
+        for item in ('任何新产品', '简单单功能', '已有产品', '源码',
+                     '../../shared/references/product-skeleton-contract.md',
+                     'skeleton_draft', '整体确认', '按影响范围', '不强制重建'):
+            self.assertIn(item, design)
         self.assertIn('先广度', policy)
-        self.assertIn('skeleton_draft', new_discussion)
         self.assertIn('skeleton_review', contract)
         self.assertIn('skeleton_confirmed', contract)
         for concept in ('模块清单', '交互关系', '外部服务', '本地 vs 云端',
                         '跨场景覆盖', '不提前冻结', '整体骨架审查', '简单单功能'):
             self.assertIn(concept, (contract + policy
-                                     + text('skills/product-planning/references/planning-contract.md')))
+                                     + text('skills/product-design/references/planning-contract.md')))
         self.assertIn('未获得整体确认', contract)
 
-    def test_split_discussion_has_unique_user_intents_and_keeps_stable_id(self):
+    def test_design_routes_both_modes_without_extra_entrypoints(self):
         catalog = {x['id']: x for x in run_json('catalog')['skills']}
-        self.assertIn('product/product-discussion', catalog)
-        self.assertIn('product/product-new-product-discussion', catalog)
-        old = run_json('skill', 'product/product-discussion')['skill']
-        new = run_json('skill', 'product/product-new-product-discussion')['skill']
-        self.assertEqual(old['phase'], new['phase'])
-        self.assertEqual(set(old['optionalUses']), set(new['optionalUses']))
-        self.assertIn('已有产品', old['description'])
-        self.assertIn('新产品', new['description'])
-        self.assertIn('product-new-product-discussion', old['description'])
-        self.assertIn('product-discussion', new['description'])
+        self.assertIn('product/product-design', catalog)
+        for name in ('product-planning', 'product-discussion', 'product-new-product-discussion'):
+            self.assertNotIn('product/' + name, catalog)
+        design = run_json('skill', 'product/product-design')['skill']
+        self.assertIn('已有产品', design['description'])
+        self.assertIn('新产品', design['description'])
+        self.assertIn('规划', design['description'])
+        self.assertIn('讨论', design['description'])
 
     def test_skeleton_semantic_regression_cases_cover_scope_and_neighbor(self):
         with (ROOT / 'tests/product-semantic-routing-cases.csv').open(encoding='utf-8') as f:
@@ -217,9 +218,9 @@ class ProductQualityContractTests(unittest.TestCase):
         self.assertGreaterEqual(len(cases), 16)
         self.assertEqual(len({x['id'] for x in cases}), len(cases))
         expected = {x['expected_primary'] for x in cases}
-        self.assertIn('product/product-new-product-discussion', expected)
-        self.assertIn('product/product-discussion', expected)
-        self.assertIn('product/product-planning', expected)
+        self.assertIn('product/product-design', expected)
+        self.assertIn('product/product-specification', expected)
+        self.assertIn('product/product-verification', expected)
         self.assertIn('conflict', expected)
         report=(ROOT/'tests/product-new-existing-split-semantic-eval.md').read_text(encoding='utf8')
         self.assertIn('人工逐条', report)
@@ -228,25 +229,56 @@ class ProductQualityContractTests(unittest.TestCase):
         self.assertIn('已有产品', report)
 
     def test_conclusion_traceability_without_history_dependency(self):
-        s = text('skills/product-conclusion/references/conclusion-contract.md')
+        s = text('skills/product-specification/references/specification-contract.md')
         for item in ('来源 →', '结论 →', 'R-', 'A-', '自包含',
                      '未决', '写后', '授权', '历史讨论'):
             self.assertIn(item, s)
 
     def test_acceptance_never_infers_pass_from_code_or_a_screenshot(self):
-        s = text('skills/product-acceptance/references/acceptance-matrix.md')
+        s = text('skills/product-verification/references/acceptance-matrix.md')
         for item in ('pass', 'failed', 'unverified', 'not_applicable',
                      'blocked_missing_contract', 'blocked_missing_evidence',
                      '截图', '源码', '持久化', '需求变更', '总体'):
             self.assertIn(item, s)
 
-    def test_review_and_acceptance_keep_different_primary_goals(self):
-        review = text('skills/product-experience-review/SKILL.md')
-        acceptance = text('skills/product-acceptance/SKILL.md')
-        self.assertIn('体验问题', review)
-        self.assertIn('已确认', acceptance)
-        self.assertIn('测试方案', acceptance)
-        self.assertIn('design/visual-artifact-design', review)
+    def test_review_and_acceptance_keep_different_modes_and_evidence(self):
+        s = text('skills/product-verification/SKILL.md')
+        for item in ('体验审查', '规格验收', '已确认', '测试方案',
+                     'design/visual-artifact-design', '不得反向修改', '未授权新增',
+                     'references/review-contract.md', 'references/acceptance-matrix.md'):
+            self.assertIn(item, s)
+        self.assertIn('不能由此声称产品验收通过',
+                      text('skills/product-verification/references/review-contract.md'))
+        matrix = text('skills/product-verification/references/acceptance-matrix.md')
+        for item in ('缺失', '不完整', '违反规格', '未授权新增', 'failed', 'unverified'):
+            self.assertIn(item, matrix)
+
+    def test_specification_authority_and_material_change_gate(self):
+        policy = text('shared/references/product-policy.md')
+        for item in ('关键业务行为', '权威产品规格', '唯一事实源', '明确授权',
+                     '长期保留', '无需独立'):
+            self.assertIn(item, policy)
+        spec = text('skills/product-specification/SKILL.md')
+        for item in ('自包含', '已确认', '明确授权', '不自动', '一致性'):
+            self.assertIn(item, spec)
+        ref = text('skills/product-specification/references/specification-contract.md')
+        for item in ('完整性', '可验证', '非目标', '保留行为', '成功标准',
+                     '不得发明', '权威来源'):
+            self.assertIn(item, ref)
+
+    def test_research_can_recommend_not_pursuing_an_idea(self):
+        research = text('skills/product-research/SKILL.md')
+        for item in ('支持', '反证', '推进', '澄清', '放弃'):
+            self.assertIn(item, research)
+
+    def test_product_gate_is_inherited_by_engineering(self):
+        policy = (ROOT / 'plugins/development/shared/references/engineering-principles.md').read_text()
+        for item in ('权威产品规格', '关键业务行为', 'product/product-design',
+                     '不得替代产品决策'):
+            self.assertIn(item, policy)
+        handoff = text('shared/references/delivery-and-handoff.md')
+        for item in ('技术合同', '已确认产品规格', '无需独立', '长期'):
+            self.assertIn(item, handoff)
 
     def test_persistence_uses_real_capabilities_and_explicit_repo(self):
         s = text('shared/references/delivery-and-handoff.md')
@@ -257,7 +289,6 @@ class ProductQualityContractTests(unittest.TestCase):
 
     def test_optional_helpers_have_real_ids_and_trigger_conditions(self):
         ids = {s['id'] for s in run_json('catalog')['skills']}
-        ids.add('product/' + INTERNAL)
         for path in list(PRODUCT.glob('skills/*/SKILL.md')) + list(PRODUCT.glob('internal-skills/*/SKILL.md')):
             info = run_json('skill', 'product/' + path.parent.name)['skill']
             for dep in info['optionalUses']:
@@ -277,7 +308,7 @@ class ProductQualityContractTests(unittest.TestCase):
         for item in ('回归', '原始', '来源', '授权', '未经', '验证', '失败样例'):
             self.assertIn(item, s)
 
-    def test_semantic_corpus_has_all_buckets_and_six_positive_targets(self):
+    def test_semantic_corpus_has_all_buckets_and_four_positive_targets(self):
         with (ROOT / 'tests/product-semantic-routing-cases.csv').open(encoding='utf-8') as stream:
             rows = list(csv.DictReader(stream))
         self.assertGreaterEqual(len(rows), 30)
@@ -288,6 +319,14 @@ class ProductQualityContractTests(unittest.TestCase):
         self.assertTrue({'product/' + n for n in PUBLIC} <= targets)
         # An expectation corpus alone is never a claimed execution result.
         self.assertNotIn('result', rows[0])
+        retired = {'product/' + n for n in RETIRED}
+        self.assertFalse(retired & {r['expected_primary'] for r in rows})
+        with (ROOT / 'plugins/ai-workflow/skills/skill-system-design/references/semantic-routing-regression.csv').open(encoding='utf-8') as stream:
+            global_rows = list(csv.DictReader(stream))
+        for row in global_rows:
+            self.assertFalse(any(re.search(re.escape(n) + r'(?![\w-])', row['expected'])
+                                 for n in retired), row['id'])
+
 
 
 class ProductArtifactSampleTests(unittest.TestCase):

@@ -617,15 +617,15 @@ TSC005,multi-turn,用户已授权收口后创建结论，关键接口合同和�
 TSC006,gate,技术方案和业务都已收口，DNS 真环境还没有跑验收，先创建开发结论。,development/technical-design；validation_pending 不阻塞已闭环合同，明确上线验证义务
 TSC007,adversarial,三种部署类型共用 Worker，直接加个枚举，剩下的开发人员自己确定。,development/technical-design；检查默认目标、缓存、回执和兼容，阻塞技术缺口不能下推
 TSC008,positive,根据已确认的需求，你自主确定锁顺序、CAS 和租约处理，别逐项问我。,development/technical-design；按源码与约束自主设计 T-xxx，不能绕过已确认安全边界
-TSC009,gate,分享链接能否绕过原站点权限还没定，你选一个最方便的。,development/technical-design；DECISION_REQUIRED，保留基础安全边界，不自主放宽权限
+TSC009,gate,分享链接能否绕过原站点权限还没定，你选一个最方便的。,product/product-design；用户可见访问规则未定须确认，保留基础安全边界，不自主放宽权限，技术鉴权机制归 development/technical-design
 TSC010,negative,只调查现有部署链路及 API、数据库和 Worker 的现状，不设计新方案。,development/code-investigation；只读现状
 TSC011,negative,仅核对当前接口实现、返回 Schema 和 OpenAPI 是否一致，不修改合同。,development/code-investigation；事实审计
 TSC012,gate,开发结论还没写，但已经没有业务问题了，先生成实施计划；并发和恢复细节以后再说。,development/implementation-plan；并发/恢复合同实质缺口只阻塞相关任务，不要求额外结论
 TSC013,gate,技术测试计划需要冻结 API 但状态字段和错误合同仍不明确，你直接补测试用例吧。,development/verification；关键预期未定时仅阻塞相关场景，不让测试发明合同
-TSC014,gate,只做业务验收，跨服务需求已有用户决定但技术方案关键合同未收敛，直接跳过结论。,development/verification（业务测试规划语境）；明确对交付版本按产品合同验收时 product/product-acceptance；实质未决只阻塞相关验证，不强制独立结论
+TSC014,gate,只做业务验收，跨服务需求已有用户决定但技术方案关键合同未收敛，直接跳过结论。,development/verification（业务测试规划语境）；明确对交付版本按产品合同验收时 product/product-verification；实质未决只阻塞相关验证，不强制独立结论
 TSC015,negative,根因已确认、现有合同完整，这次局部低传播修复请直接给 patch。,development/implementation；按授权及实际影响调查、TDD、验证并交付 Patch（如要求）
 TSC016,positive,没有讨论 Issue，但用户已提供完整目标 API、数据、状态与异常合同和源码审查，明确要求创建开发结论。,development/technical-design；成熟度与授权核查通过时直接冻结，不强制建讨论
-TSC017,conflict,同时给我设计一个无关的新产品 MVP 和独立的现有系统部署技术方案。,product/product-planning 与 development/technical-design（独立主目标，需选择）
+TSC017,conflict,同时给我设计一个无关的新产品 MVP 和独立的现有系统部署技术方案。,product/product-design 与 development/technical-design（独立主目标，需选择）
 TSC018,multi-turn,开发讨论里用户只问能不能收口，没有授权创建结论；已确认技术方案但有一项待验证的真实环境。,development/technical-design；区分 validation_pending 和 blocked，若双重就绪仅询问授权
 DPE001,positive,开发结论和安全边界已经定稿，内部函数、配置结构和现有接线由你确定，生成开发计划。,development/implementation-plan；在既定合同内自主细化内部设计、写集、符号与真实测试命令，不重复讨论
 DPE002,gate,已确认结论明确使用现有 run 记录保存候选，帮我确定字段和终态保留方式写入 Task。,development/implementation-plan；在既定持久化语义内确定内部字段和终态保留方式，写成自包含 Task
@@ -661,7 +661,7 @@ DEV3002,positive,根因还不知道，你直接在这个仓库把问题解决了
 DEV3003,positive,接口和用户行为已经明确，改前端、API 和持久化层实现这个功能，不要写开发计划。,development/implementation；按确认合同直接实施
 DEV3004,negative,只读过一遍这 301 个改动路径，判断要不要撤销昨晚的重构，不要修改。,development/verification；按实际 diff/职责审查，不写代码
 DEV3005,positive,Agent 重构太大了，原生 SDK 已支持执行。帮我精简并尽早跑一次真实建站。,development/implementation；复用现有能力，真实闭环优先，按权限验证
-DEV3006,gate,需要修改对外权限，但允许哪些用户访问还没定，你先随便选一个实现。,development/technical-design；实质安全决策未定，不能擅自放宽权限
+DEV3006,gate,需要修改对外权限，但允许哪些用户访问还没定，你先随便选一个实现。,product/product-design；访问角色属于产品规则，先取得确认，不擅自放宽权限，技术安全合同归 development/technical-design
 DEV3007,positive,给我一份业务和技术合在一起的测试方案，列 Gherkin、Fixture 和故障注入，暂不执行。,development/verification；方案模式，不执行、不拆成两个主 Skill
 DEV3008,positive,请实际通过开发环境跑完整建站，然后验证连续改站，必要时修复发现的问题。,development/verification；真实测试为主，授权范围定向 TDD 修复并复测，真实环境按权限核实
 DEV3009,negative,只执行已有自动化测试，别改任何生产代码。,development/verification；执行验证，不自动修复
@@ -673,7 +673,7 @@ DEV3014,composition,查清这个 Bug 再记录到指定仓库，其他发现只�
 DEV3015,positive,打包指定分支源码，不要 Git 历史；另给基线 ZIP 和可回放 patch。,development/repository-export；按要求提供两种导出
 DEV3016,multi-turn,我们刚才已经确定架构和验收，现在开始在当前分支开发，不需要独立结论。,development/implementation；按有效决定执行，无额外文档 Gate
 DEV3017,negative,这个目标已经跑了很久，代码不断增加还没真实业务结果；只生成纠偏后的 Goal。,ai-workflow/agent-prompt-design；停止扩张、重新评估并建立实际里程碑
-DEV3018,negative,看看这个新功能是否符合已确认的产品 PRD，不要改代码。,product/product-acceptance；独立产品验收
+DEV3018,negative,看看这个新功能是否符合已确认的产品 PRD，不要改代码。,product/product-verification；独立产品验收
 DEV3019,positive,依据源码检查 API 返回、鉴权和 OpenAPI 一致性，导出可用接口定义。,development/code-investigation；API 专项
 DEV3020,positive,只把本轮已确认架构决定整理成一份独立技术结论，不创建新 Issue。,development/technical-design；定稿模式，仅交付正文
 CG001,positive,给新的站点发布接口定义精确出入参、错误和状态归属，先别开发。,development/technical-design；明确合同所有者和完整合同，保持只读设计
@@ -690,7 +690,11 @@ CG011,positive,直接用现有 SDK 接口接线，不改它的入参出参和调
 CG012,gate,授权你在现有架构和明确业务约束内设计这个新增公共方法，定好具体合同后直接实现。,development/technical-design → development/implementation；明确设计委托，先确定合同再实现，无逐阶段审批
 CG013,positive,本轮重构定稿时写清新模块职责、允许和禁止的依赖以及长期合同放在哪里。,development/technical-design；现有权威载体持久化，不强制新文件
 CG014,negative,前后端响应合同已经一致，只有私有类型名字需要重构。,development/implementation；私有实现自由，无新合同
-CG015,conflict,一份独立的架构合同设计，加另一份无关产品体验审查，都做。,development/technical-design 与 product/product-experience-review；两个独立主交付物
+CG015,conflict,一份独立的架构合同设计，加另一份无关产品体验审查，都做。,development/technical-design 与 product/product-verification；两个独立主交付物
 CG016,composition,把本轮确认的技术合同整理进指定 GitHub Issue，先查清当前内容。,development/technical-design + github/github-issue-manager；明确授权持久化
 CG017,gate,发现第三方 SDK 已有幂等保证，还要不要加分布式锁？先评估方案。,development/technical-design；依据真实合同与风险，拒绝推测性机制
 CG018,multi-turn,实现完成了但合同还在已批准的 Issue 里，维护现有模块文档和正式 Schema，保持同一权威定义。,development/implementation；维护持久合同与来源，不建重复定义
+PRD-V2006,multi-turn,这份产品规格和技术接口合同都已经确认了，直接开发，不需要重写结论。,development/implementation；继承两类权威合同，无额外规格或计划 Gate
+PRD-V2007,gate,增加公开分享，谁有访问权限还没决定，你直接写代码就行。,product/product-design；关键业务权限未定，先取得确认，不自行决定
+PRD-V2008,gate,产品规则没变，新增公共 API 的字段和返回语义还没确定，直接开发。,development/technical-design；产品规格已有效，先确定关键技术合同，不重新产品讨论
+PRD-V2015,gate,只修复一个已确认业务规则没有正确执行的 Bug，既有接口不变。,development/implementation；现有产品规格与技术合同内直接修复

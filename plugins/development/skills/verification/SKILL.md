@@ -1,6 +1,6 @@
 ---
 name: verification
-description: "代码 Review、架构与过度设计审查、业务或技术测试方案设计/审计、实际测试执行、业务联调及回归验证。适合“审查改动”“看看有没有副作用”“设计/执行测试”“开发完了跑一遍业务”。只读审查默认不修代码；用户要求真实测试或测试并修复时按环境、权限和实际发现处理；独立产品需求验收归 product/product-acceptance。"
+description: "代码 Review、架构与过度设计审查、业务或技术测试方案设计/审计、实际测试执行、业务联调及回归验证。适合“审查改动”“看看有没有副作用”“设计/执行测试”“开发完了跑一遍业务”。只读审查默认不修代码；用户要求真实测试或测试并修复时按环境、权限和实际发现处理；独立产品需求验收归 product/product-verification。"
 phase: verification
 optional_uses: "github/github-issue-manager"
 ---

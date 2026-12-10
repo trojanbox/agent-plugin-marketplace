@@ -65,7 +65,7 @@ codex plugin remove development
 
 | Plugin | 版本 | 分类 | Public Skills | 用途 |
 | --- | --- | --- | --- | --- |
-| `product` | 1.0.0 | Business | 6（+1 internal） | 通用新老产品规划、调研、讨论、结论、体验审查与真实交付验收 |
+| `product` | 2.0.0 | Business | 4 | 产品价值调研、设计与讨论、产品规格、体验与真实交付验收 |
 | `development` | 2.0.4 | Development | 12（+1 internal） | 软件研发：调研/讨论/结论/实施计划 Issue、TDD 任务、测试设计、Bug 根因调查与按需 Markdown 问题报告、S 级 Patch |
 | `writing` | 4.0.2 | Documents | 10 | 小说流程、清晰化与去 AI 味、管理层沟通、原理科普与操作指南 |
 | `finance` | 1.2.0 | Finance | 7 | 公司研究、财报与估值、组合风险、标的筛选、市场雷达、个人财务规划、宏观分析 |
@@ -109,7 +109,7 @@ claude plugin install tools@agent-plugin-marketplace
 
 ### Product
 
-6 个公开入口覆盖产品规划、产品调研、产品讨论、产品结论、体验审查与产品验收；内部共享事实调查按影响面核对相关源码、证据和项目版本。六项按任务独立使用，产品语义与研发实现/测试方案分开，缺少真实结果不报验收通过。详见 [`plugins/product/README.md`](plugins/product/README.md)。
+4 个公开入口：`product-research`、`product-design`、`product-specification`、`product-verification`。新产品先整体骨架，已有产品按影响面迭代；共享事实调查由 reference 提供。关键产品行为先确定规格，已有有效规格直接复用；产品验收与工程验证分开，不强制阶段文档。旧入口迁移见插件说明。详见 [`plugins/product/README.md`](plugins/product/README.md)。
 
 ### Development v3
 
