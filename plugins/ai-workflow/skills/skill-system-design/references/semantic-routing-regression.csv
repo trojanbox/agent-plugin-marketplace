@@ -698,3 +698,15 @@ PRD-V2006,multi-turn,这份产品规格和技术接口合同都已经确认了�
 PRD-V2007,gate,增加公开分享，谁有访问权限还没决定，你直接写代码就行。,product/product-design；关键业务权限未定，先取得确认，不自行决定
 PRD-V2008,gate,产品规则没变，新增公共 API 的字段和返回语义还没确定，直接开发。,development/technical-design；产品规格已有效，先确定关键技术合同，不重新产品讨论
 PRD-V2015,gate,只修复一个已确认业务规则没有正确执行的 Bug，既有接口不变。,development/implementation；现有产品规格与技术合同内直接修复
+DM001,multi-turn,上一轮已创建开发讨论 Issue，刚才那个接口方案不要了，统一使用原生接口。继续讨论。,development/technical-design + github/github-issue-manager；同轮更新正文，替换失效接口及依赖验收，不创建结论
+DM002,multi-turn,上轮 #433 的正文已经写好，我确认 RequestContext 要贯穿整个 Loop，原来那个全局 Context 方案废弃。,development/technical-design + github/github-issue-manager；继承维护授权，正文同步决定与受影响约束，标明历史替代
+DM003,multi-turn,继续原来的产品讨论，订单取消规则改成支付前可取消，支付后不行。,product/product-design + github/github-issue-manager；更新已确认规则、决策树、流程和验收，不新增 Issue
+DM004,multi-turn,这条辩论 Issue 继续，C-001 我接受缩小后的版本，原话要留着。,reasoning/structured-debate + github/github-issue-manager；保留 Original、修订历史，正文同步当前账本
+DM005,gate,只读审查一下这个开发讨论，先别改 Issue，看看正文和评论是否冲突。,development/technical-design；可读取原记录与评论，禁止远端写入
+DM006,negative,这只是聊天里的技术想法，别记录 Issue，帮我比较两个方案。,development/technical-design；普通讨论不创建或更新 Issue
+DM007,multi-turn,接着上次已留档的正式开发讨论。上次那个方案我还没决定，只是你推荐过。,development/technical-design + github/github-issue-manager；读取正文和全部评论，建议仍标为待确认，无实质变化不重复写入
+DM008,multi-turn,继续已有授权的开发讨论。旧评论是同事提出的方案，现在我明确否决了它。,development/technical-design + github/github-issue-manager；更新正文，引用旧评论标记替代，不篡改同事原文
+DM009,positive,我已经写好了新的完整 Issue 正文，你只把它覆盖到 #433，别替我分析。,github/github-issue-manager；纯代发，核对目标与授权，保留评论历史，写后验证
+DM010,gate,这个讨论可以收口了吗？先看看还有没有没确定的接口。,development/technical-design；检查当前有效合同，若只询问就绪不创建结论
+DM011,multi-turn,继续已有授权的产品讨论。原 Issue 我已经让同事改过了，继续同步咱们的方案，别覆盖他新加的约束。,product/product-design + github/github-issue-manager；复读正文及评论并安全合并，未决冲突不得覆盖
+DM012,multi-turn,继续原来的创作讨论 Issue，我确认删除这个人物设定，故事其他内容保持不变。,writing/fiction-discussion + github/github-issue-manager；维护当前正文及替代关系，保留 Book Canon Owner 权威，不自动生成结论

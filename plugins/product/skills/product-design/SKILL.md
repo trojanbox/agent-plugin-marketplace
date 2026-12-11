@@ -14,12 +14,12 @@ optional_uses: "research/deep-research,research/knowledge-synthesis,development/
 
 ## 输入与前置
 
-每次启动读取 `../../shared/references/product-policy.md`，核对产品、任务范围、有效决定和授权。首次、切换产品、证据缺失/变化、任务恢复或重要交付前，按 `../../shared/references/context-contract.md` 建立或复核事实；相关源码可访问时必须核查实际实现，不跨产品复用证据。 继续正式讨论时重读同轮正文、全部有效评论和用户补充，保留有效决定，复用原记录。
+每次启动读取 `../../shared/references/product-policy.md`，核对产品、任务范围、有效决定和授权。首次、切换产品、证据缺失/变化、任务恢复或重要交付前，按 `../../shared/references/context-contract.md` 建立或复核事实；相关源码可访问时必须核查实际实现，不跨产品复用证据。 继续正式讨论时恢复同轮记录、评论及用户补充，保留有效决定和领域权威来源。
 
 ## Skill Composition
 
 - 仅在当前判断需要多源外部证据时组合 `research/deep-research`，需要综合已有材料时组合 `research/knowledge-synthesis`，需要跨模块技术证据时组合 `development/code-investigation` 的只读调查；详细触发条件按共享 context-contract，产品主目标不变。
-- 需要获授权的 GitHub 留档时组合 `github/github-issue-manager`，写入前读取 `../../shared/references/delivery-and-handoff.md`，同轮复用、写后核验。工具缺失或无写权限时交付 Markdown 并说明限制。
+- GitHub 留档按项目授权组合 `github/github-issue-manager`；创建或续接已获授权的正式讨论 Issue 时必须加载该 Skill，执行其“正式讨论的持续维护”；写入前读取 `../../shared/references/delivery-and-handoff.md`。本 Skill 负责同步受影响的产品规则、决策树和验收，通用正文/评论维护由 GitHub Manager 负责。工具缺失或无写权限时交付 Markdown 并说明限制。
 - 竞争证据确实影响当前产品判断时组合 `business/competitive-analysis`；独立竞争战略仍归 Business。
 
 ## 工作流

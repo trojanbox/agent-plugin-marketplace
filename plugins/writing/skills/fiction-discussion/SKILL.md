@@ -45,7 +45,7 @@ optional_uses: "github/github-issue-manager"
 
 ## Issue 与 Composition
 
-聊天构思不强制建 Issue。用户明确“记录一下 / 创建讨论 / 后面继续”，或跨会话长期协作需要持久化时，组合 `github/github-issue-manager`，使用 `【创作·讨论】【书名】<主题>`；同一轮未结束时续用原 Issue。
+聊天构思不强制建 Issue。用户明确“记录一下 / 创建讨论 / 后面继续”，或按项目授权需要持久化时，组合 `github/github-issue-manager`，使用 `【创作·讨论】【书名】<主题>`；同一轮未结束时续用原 Issue。创建或续接已获授权的正式讨论 Issue 时，必须执行其“正式讨论的持续维护”，同步当前决定与历史替代；Book 的 Canon Owner 仍拥有作品长期事实。
 
 ## 停止边界
 

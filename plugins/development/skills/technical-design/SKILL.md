@@ -20,4 +20,4 @@ optional_uses: "github/github-issue-manager"
 
 ## Skill Composition
 
-- GitHub 留档仅按项目授权组合 `github/github-issue-manager`，写后核验。
+- GitHub 留档按项目授权组合 `github/github-issue-manager`；创建或续接已获授权的正式讨论 Issue 时必须加载该 Skill，执行其“正式讨论的持续维护”，每轮恢复当前方案，按领域决定同步正文与历史；不得等到收口才清理冲突。GitHub 仅负责持久化，技术合同、影响和确认状态由本 Skill 决定。普通对话或只读任务不自动写入。
