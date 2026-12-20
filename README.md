@@ -1,6 +1,6 @@
 # Agent Plugin Marketplace
 
-可被 Claude Code / Codex 直接安装的 Plugin Marketplace：14 个 Plugin、73 个 Public Skill（另有 2 个 internal Skill 只由自用 Runtime 发现），按领域分包；同时保留独立的 `AI_USAGE.md + skill-runtime.js` 自用 Runtime。
+可被 Claude Code / Codex 直接安装的 Plugin Marketplace：14 个 Plugin、65 个 Public Skill，按领域分包；同时保留独立的 `AI_USAGE.md + skill-runtime.js` 自用 Runtime。
 
 ```text
 Marketplace
@@ -65,7 +65,7 @@ codex plugin remove development
 
 | Plugin | 版本 | 分类 | Public Skills | 用途 |
 | --- | --- | --- | --- | --- |
-| `product` | 2.0.0 | Business | 4 | 产品价值调研、设计与讨论、产品规格、体验与真实交付验收 |
+| `product` | 2.1.0 | Business | 5 | 产品价值调研、需求收集、设计与讨论、产品规格、体验与真实交付验收 |
 | `development` | 2.0.4 | Development | 12（+1 internal） | 软件研发：调研/讨论/结论/实施计划 Issue、TDD 任务、测试设计、Bug 根因调查与按需 Markdown 问题报告、S 级 Patch |
 | `writing` | 4.0.2 | Documents | 10 | 小说流程、清晰化与去 AI 味、管理层沟通、原理科普与操作指南 |
 | `finance` | 1.2.0 | Finance | 7 | 公司研究、财报与估值、组合风险、标的筛选、市场雷达、个人财务规划、宏观分析 |
@@ -74,7 +74,7 @@ codex plugin remove development
 | `data` | 1.0.0 | Data | 4 | 数据集探索、统计分析、分析结果 QA、数据可视化 |
 | `research` | 1.0.2 | Research | 4 | 外部资料检索、证据综合、领域知识构建、社区调研 |
 | `tools` | 2.6.0 | Productivity | 8 | 邮件、媒体下载、OneDrive、systemd 服务/Timer、磁盘清理、独立 Linux 运维脚本与环境注入 |
-| `github` | 1.0.0 | Productivity | 3 | Issue 生命周期、查重与复发判断、交接同步与远端写入恢复 |
+| `github` | 2.0.0 | Productivity | 2 | Issue 生命周期、查重与复发判断、交接同步与远端写入恢复 |
 | `web-app-scaffolding` | 1.4.2 | Development | 3 | React+TS、Node+NestJS 与全栈脚手架创建、扩展和审查 |
 | `ai-workflow` | 1.0.0 | Development | 2 | Skill Runtime/路由/组合设计与 Agent 目标提示词 |
 | `business` | 1.0.1 | Business | 2 | 长期业务上下文与竞争战略分析 |
@@ -109,7 +109,7 @@ claude plugin install tools@agent-plugin-marketplace
 
 ### Product
 
-4 个公开入口：`product-research`、`product-design`、`product-specification`、`product-verification`。新产品先整体骨架，已有产品按影响面迭代；共享事实调查由 reference 提供。关键产品行为先确定规格，已有有效规格直接复用；产品验收与工程验证分开，不强制阶段文档。旧入口迁移见插件说明。详见 [`plugins/product/README.md`](plugins/product/README.md)。
+5 个公开入口：`product-research`、`product-requirement`、`product-design`、`product-specification`、`product-verification`。新产品先整体骨架，已有产品按影响面迭代；共享事实调查由 reference 提供。关键产品行为先确定规格，已有有效规格直接复用；产品验收与工程验证分开，不强制阶段文档。旧入口迁移见插件说明。详见 [`plugins/product/README.md`](plugins/product/README.md)。
 
 ### Development v3
 
@@ -134,7 +134,7 @@ claude plugin install tools@agent-plugin-marketplace
 
 ### GitHub 与 Reasoning 边界
 
-`github` 提供 Issue 管理、查重与交接同步；两个 Skill 的 canonical ID 为 `github/github-issue-manager`（含查重）与 `github/github-issue-handoff-sync`。跨 Plugin 资源按已安装 Skill 路径定位。
+`product/product-requirement` 把想法整理成待讨论的【需求】单；授权后组合 `github/github-issue-manager` 查重及写入。后续可用“基于需求 #编号 开始产品讨论”转入 `product/product-design`，不自动进入开发。已有完整正文的操作直接用 `github/github-issue-manager`；离线交接同步用 `github/github-issue-handoff-sync`。跨 Plugin 资源按已安装 Skill 路径定位。
 
 `reasoning/divergent-ideation` 负责跨领域创意发散；`scientific-reasoning` 负责事实、竞争假设、因果机制与预测；`first-principles` 负责从基本事实和约束重新构建方案；`systems-thinking` 负责反馈回路、反身性和动态演化；`structured-debate` 负责观点攻防与命题版本。选定小说后进入 Writing 的创作讨论；仅在要求 GitHub 留档时组合 github Plugin，辩论 Issue 必须使用 `【辩论】` 前缀。研发源码、决策、测试与 Patch 规则仍由 Development 持有。
 

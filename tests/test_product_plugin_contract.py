@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCT = ROOT / 'plugins/product'
 PUBLIC = {
+    'product-requirement': 'intake',
     'product-research': 'research', 'product-design': 'discussion',
     'product-specification': 'specification', 'product-verification': 'verification',
 }
@@ -43,11 +44,11 @@ def text(relative: str) -> str:
 
 
 class ProductDiscoveryTests(unittest.TestCase):
-    def test_separate_registered_plugin_with_four_public_no_internal(self):
+    def test_separate_registered_plugin_with_five_public_no_internal(self):
         listing = run_json('list', 'product')
-        self.assertEqual(listing['publicSkillCount'], 4)
+        self.assertEqual(listing['publicSkillCount'], len(PUBLIC))
         self.assertEqual(listing['internalSkillCount'], 0)
-        self.assertEqual(json.loads(text('plugin.json'))['version'], '2.0.0')
+        self.assertEqual(json.loads(text('plugin.json'))['version'], '2.1.0')
         self.assertNotIn('internalSkills', json.loads(text('plugin.json')))
         catalog = run_json('catalog')['skills']
         self.assertEqual({s['id'] for s in catalog if s['id'].startswith('product/')},
@@ -94,7 +95,7 @@ class ProductDiscoveryTests(unittest.TestCase):
                 self.assertTrue(Path(info['path']).is_relative_to(target))
                 shared = Path(info['path']).parent / '../../shared/references/context-contract.md'
                 self.assertTrue(shared.resolve().is_file())
-            self.assertEqual(run_json('list', 'product', root=target)['publicSkillCount'], 4)
+            self.assertEqual(run_json('list', 'product', root=target)['publicSkillCount'], len(PUBLIC))
 
     def test_all_local_markdown_links_and_progressive_refs_exist(self):
         for path in PRODUCT.rglob('*.md'):
@@ -308,7 +309,7 @@ class ProductQualityContractTests(unittest.TestCase):
         for item in ('回归', '原始', '来源', '授权', '未经', '验证', '失败样例'):
             self.assertIn(item, s)
 
-    def test_semantic_corpus_has_all_buckets_and_four_positive_targets(self):
+    def test_semantic_corpus_has_all_buckets_and_five_positive_targets(self):
         with (ROOT / 'tests/product-semantic-routing-cases.csv').open(encoding='utf-8') as stream:
             rows = list(csv.DictReader(stream))
         self.assertGreaterEqual(len(rows), 30)

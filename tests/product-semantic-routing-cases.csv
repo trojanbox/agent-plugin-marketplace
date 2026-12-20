@@ -100,3 +100,6 @@ PRD-V2013,composition,已有产品讨论中已经选定了方案，请将决定�
 PRD-V2014,conflict,我要一份完整的新产品 PRD，同时另做一个无关系统的技术架构设计，先后顺序未定。,conflict,两个独立主目标，不能因产品设计合并而合并研发交付
 PRD-V2015,gate,只修复一个已确认业务规则没有正确执行的 Bug，既有接口不变。,development/implementation,现有产品规格与技术合同内直接修复
 PRD-V2016,positive,验收这个功能时另外把观察到的体验改进建议列一栏，不要用建议影响通过判定。,product/product-verification,两种相关模式同报告分开；不把未授权建议变验收条件
+REQ001,positive,把刚才那个询盘小功能记成一条需求，后面再讨论。,product/product-requirement,只交付待讨论的需求草稿，不自动写远端
+REQ002,composition,把这个想法整理成需求并发到指定 GitHub 仓库。,product/product-requirement,组合 github/github-issue-manager 查重写后回读
+REQ003,multi-turn,基于需求单继续讨论历史询盘的处理规则。,product/product-design,继承原需求而非重复建单

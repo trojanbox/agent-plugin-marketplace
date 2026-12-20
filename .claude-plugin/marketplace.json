@@ -166,8 +166,8 @@
     {
       "name": "product",
       "source": "./plugins/product",
-      "description": "产品研发：价值调研、产品设计与需求澄清、产品规格、体验审查与规格验收。新产品先广度后深度，已有产品按影响范围迭代；关键业务行为先确定，已有规格直接复用；架构和技术合同归 development。",
-      "version": "2.0.0",
+      "description": "产品研发：价值调研、待讨论需求单、产品设计与讨论、产品规格、体验审查与规格验收。新产品先广度后深度，已有产品按影响范围迭代；关键业务行为先确定，已有规格直接复用；架构和技术合同归 development。",
+      "version": "2.1.0",
       "author": {
         "name": "trojanbox",
         "url": "https://github.com/trojanbox"
